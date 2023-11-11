@@ -1,0 +1,16 @@
+<nb-card style="width:700px;">
+  <nb-card-header><span>Suprimmer</span></nb-card-header>
+  <nb-card-body class="container">
+    <span>Êtes-vous sûr de vouloir supprimer ce enregistrement ?</span>
+  </nb-card-body>
+  <nb-card-footer>
+    <div class="row">
+      <div class="col-11 mb-5 d-flex flex-row justify-content-end">
+        <button type="push" class="btn btn-sm border border-danger text-danger" (click)="dismiss()">Quitter</button>
+        <button (click)="onDelete()" type="submit" class=" mx-4 btn px-4 btn-sm bg-danger text-white">
+          Confirmer
+        </button>
+      </div>
+    </div>
+  </nb-card-footer>
+</nb-card>

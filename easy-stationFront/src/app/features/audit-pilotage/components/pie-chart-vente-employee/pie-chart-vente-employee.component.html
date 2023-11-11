@@ -1,0 +1,22 @@
+<nb-card>
+  <nb-card-header>
+  </nb-card-header>
+  <nb-card-body>
+    <div #screen class="row m-2">
+      <div class="col-md-8 col-lg-8 col-sm-12">
+        <nb-card>
+          <nb-card-header>Vente par type de paiment</nb-card-header>
+          <nb-card-body>
+            <canvas baseChart class="chart"
+                    [data]="pieChartData"
+                    [options]="pieChartOptions"
+                    [type]="pieChartType">
+            </canvas>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+  </nb-card-body>
+
+</nb-card>
+

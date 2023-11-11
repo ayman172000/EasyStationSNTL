@@ -1,0 +1,319 @@
+<ng-container *ngIf="loading">
+  <easyy-station-loading></easyy-station-loading>
+</ng-container>
+<nb-card>
+  <nb-card-header class="d-flex flex-row justify-content-between">
+    <h5 class="title-animation title-heading text-uppercase my-auto p-2">List des Vignettes</h5>
+    <div>
+    </div>
+  </nb-card-header>
+  <nb-card-body>
+    <table class="table" aria-describedby="mydesc">
+      <thead>
+      <tr class="bg-primary fw-bold text-light border border-primary">
+        <td (click)="sortBy('date')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Numero de bon
+            </div>
+            <div [ngClass]="(sortValue=='date')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('montant')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Date
+            </div>
+            <div [ngClass]="(sortValue=='montant')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('client.nomComplet')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Matricule
+            </div>
+            <div [ngClass]="(sortValue=='client.nomComplet')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('commande.dateCommande')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Kilometrage
+            </div>
+            <div [ngClass]="(sortValue=='commande.dateCommande')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('commande.dateCommande')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Produit
+            </div>
+            <div [ngClass]="(sortValue=='commande.dateCommande')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('commande.dateCommande')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Quantite
+            </div>
+            <div [ngClass]="(sortValue=='commande.dateCommande')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('commande.dateCommande')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Factured
+            </div>
+            <div [ngClass]="(sortValue=='commande.dateCommande')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('commande.dateCommande')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Timber
+            </div>
+            <div [ngClass]="(sortValue=='commande.dateCommande')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+              <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+            </div>
+
+          </div>
+        </td>
+        <td (click)="sortBy('commande.dateCommande')" class=" p-3 border border-end-white">
+          <div class="d-flex justify-content-between">
+            <div>
+              Actions
+            </div>
+          </div>
+        </td>
+      </tr>
+      </thead>
+
+      <tbody>
+
+      <tr>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="NULERO_BON"
+              class="form-control"
+              placeholder="Numero Bon"
+              (keyup)="onSearch()"
+            >
+          </form>
+        </td>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="DATE_BON"
+              class="form-control"
+              placeholder="Date">
+          </form>
+        </td>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="MATRICULE"
+              class="form-control"
+              placeholder="Matricule">
+          </form>
+        </td>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="KILOMETRAGE"
+              class="form-control"
+              placeholder="Kilometrage">
+          </form>
+        </td>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="QUANTITE"
+              class="form-control"
+              placeholder="Qte">
+          </form>
+        </td>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="PRODUIT"
+              class="form-control"
+              placeholder="Produit">
+          </form>
+        </td>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="factured"
+              class="form-control"
+              placeholder="factured">
+          </form>
+        </td>
+        <td>
+          <form [formGroup]="searchFormGroup">
+            <input
+              formControlName="avecTimber"
+              class="form-control"
+              placeholder="avecTimber">
+          </form>
+        </td>
+        <td></td>
+      </tr>
+
+      <tr *ngFor="let c of data$" class="text-truncate">
+        <td class="px-4 text-capitalize text-center">{{c.nulero_BON}}</td>
+        <td class="px-4 text-center">{{c.date_BON}}</td>
+        <td class="px-4 text-center">{{c.matricule}}</td>
+        <td class="px-4 text-capitalize text-center">{{c.kilometrage}}</td>
+        <td class="px-4 text-capitalize text-center">{{c.quantite}}</td>
+        <td class="px-4 text-capitalize text-center">{{c.produit}}</td>
+        <td class="px-4 text-capitalize text-center">
+          <div *ngIf="c.factured; else elseBlock">
+            <nb-icon icon="checkbox-circle-fill" style="color: green;cursor:pointer" (click)="setFactured(c)"></nb-icon>
+          </div>
+          <ng-template #elseBlock>
+            <nb-icon icon="close-circle-fill" style="color: red;cursor:pointer" (click)="setFactured(c)"></nb-icon>
+          </ng-template>
+        </td>
+        <td class="px-4 text-capitalize text-center">
+          <div *ngIf="c.avecTimber">
+            <nb-icon icon="checkbox-circle-fill" style="color: green"></nb-icon>
+          </div>
+          <div *ngIf="!c.avecTimber">
+            <nb-icon icon="close-circle-fill" style="color: red"></nb-icon>
+          </div>
+        </td>
+        <td class="deleteIcon text-center">
+          <div class="custom-context-menu">
+            <div class="icons-container">
+              <nb-icon
+                icon="delete-bin-5-fill"
+                style="color: red; cursor: pointer"
+                (click)="delete(c)"
+              ></nb-icon>
+              <nb-icon
+                icon="edit-2-fill"
+                style="color: darkorange; cursor: pointer"
+                (click)="edit(c)"
+              ></nb-icon>
+            </div>
+          </div>
+        </td>
+
+
+      </tr>
+      </tbody>
+    </table>
+  </nb-card-body>
+<!--  <nb-card-footer class="d-flex justify-content-center">-->
+<!--    <ul class="list-group list-group-horizontal">-->
+<!--      <li class="list-group-item">-->
+<!--        <button (click)="onPageNumberChange(0)"-->
+<!--                [ngClass]="pageNumber===0 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">-->
+<!--          <span><<</span>-->
+<!--        </button>-->
+<!--      </li>-->
+<!--      <li class="list-group-item">-->
+<!--        <button (click)="onPageNumberChange(pageNumber-1)"-->
+<!--                [ngClass]="pageNumber===0 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">-->
+<!--          <nb-icon icon="arrow-left-s-line"></nb-icon>-->
+<!--        </button>-->
+<!--      </li>-->
+<!--      <li class="list-group-item text-truncate"-->
+<!--          *ngFor='let nbr of toTotalPages(data$.length <9 ? data$.length : 9) ;let i = index'>-->
+
+<!--            <span-->
+<!--              *ngIf="(pageNumber <= data$.length-9) || (data$.length <9);else printlastPages">-->
+<!--              <button (click)="onPageNumberChange(pageNumber < 5 ? i : pageNumber-4+i)"-->
+<!--                      [ngClass]="pageNumber==(pageNumber < 5 ? i : pageNumber-4 + i) ?'text-light bg-primary' : 'text-primary'"-->
+<!--                      class="btn ">-->
+<!--                {{(pageNumber < 5 ? 1 + i : pageNumber - 3 + i)}}-->
+<!--              </button>-->
+<!--            </span>-->
+<!--        <ng-template #printlastPages>-->
+<!--          <button (click)="onPageNumberChange(data$.length - 9 + i)"-->
+<!--                  [ngClass]="pageNumber==(data$.length - 9 + i) ?'text-light bg-primary' : 'text-primary'"-->
+<!--                  class="btn ">-->
+<!--            {{(data$.length - 8 + i)}}-->
+<!--          </button>-->
+<!--        </ng-template>-->
+
+<!--      </li>-->
+<!--      <li class="list-group-item">-->
+<!--        <button (click)="onPageNumberChange(pageNumber+1)"-->
+<!--                [ngClass]="data$.length===pageNumber+1 ? 'text-gray disabled border-light' : 'text-primary'"-->
+<!--                class="btn">-->
+<!--          <nb-icon icon="arrow-right-s-line"></nb-icon>-->
+<!--        </button>-->
+<!--      </li>-->
+<!--      <li class="list-group-item">-->
+<!--        <button (click)="onPageNumberChange(data$.length -1 )"-->
+<!--                [ngClass]="data$.length===pageNumber+1 ? 'text-gray disabled border-light' : 'text-primary'"-->
+<!--                class="btn">-->
+<!--          <span>>></span>-->
+<!--        </button>-->
+<!--      </li>-->
+<!--    </ul>-->
+<!--  </nb-card-footer>-->
+</nb-card>

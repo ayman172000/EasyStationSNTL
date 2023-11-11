@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Facture</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 10mm 10mm 10mm 10mm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .invoice {
+            display: flex;
+            flex-direction: column;
+            margin: 0 10%;
+            page-break-before: auto; /* Déclenche un saut de page avant l'élément .invoice */
+        }
+
+        .invoice-header {
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 10%;
+            right: 10%;
+        }
+
+        .invoice-details {
+            margin-top: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #000;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: center;
+        }
+
+        .invoice-total {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #fff;
+            position: fixed;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+        }
+        @font-face {
+            font-family: SourceSansPro;
+            src: url(SourceSansPro-Regular.ttf);
+        }
+
+        .clearfix:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        a {
+            color: #0087C3;
+            text-decoration: none;
+        }
+
+
+
+
+        #logo {
+            float: left;
+            margin-top: 8px;
+        }
+
+        #logo img {
+            height: 70px;
+        }
+
+        #company {
+            float: right;
+            text-align: right;
+        }
+
+
+        #details {
+            margin-bottom: 50px;
+        }
+
+        #client {
+            padding-left: 6px;
+            border-left: 6px solid #0087C3;
+            float: left;
+        }
+
+        #client .to {
+            color: #777777;
+        }
+
+        h2.name {
+            font-size: 1.4em;
+            font-weight: normal;
+            margin: 0;
+        }
+        #invoice {
+            float: right;
+            text-align: right;
+        }
+        #notices{
+            padding-left: 6px;
+            border-left: 6px solid #0087C3;
+        }
+
+        #notices .notice {
+            font-size: 1.2em;
+        }
+
+
+
+
+    </style>
+
+</head>
+
+<body>
+<div class="header">
+    <div><h2 style="text-align: center;"><span th:text="${companyName}"></span></h2></div> </div>
+<div class="invoice">
+    <div class="invoice-header">
+    </div>
+    <div id="details" class="clearfix">
+        <div id="client">
+            <div class="to">FACTURE À:</div>
+            <h2 class="name"><span th:text="${clientName}"></span></h2>
+            <div class="address"><span th:text="${clientAddress}"></span></div>
+            <div class="email"><span th:text="${clientEmail}"></span></div>
+        </div>
+        <div id="invoice">
+            <h2>Facture N°:<span th:text="${invoiceNumber}"></span></h2>
+            <div class="date">Date de facturation: <span th:text="${invoiceDate}"></span></div>
+            <div class="date">Date d'échéance: <span th:text="${invoiceDate}"></span></div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Description</th>
+            <th>Quantité</th>
+            <th>Prix unitaire</th>
+            <th>Total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${invoice}">
+            <td th:text="${item.product.ref}"></td>
+            <td th:text="${item.quantite}"></td>
+            <td th:text="${item.product.prix}"></td>
+            <td th:text="${item.quantite*item.product.prix}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="invoice-total">
+        <p><strong>TVA: </strong><span th:text="${tva}"></span></p>
+        <p><strong>HT: </strong><span th:text="${totalHT}"></span></p>
+        <p><strong>TOTAL TTC: </strong><span th:text="${totalTTC}"></span></p>
+    </div>
+    <div>
+        <p>
+            <strong>La presente facture à ete arreter à la somme :</strong>
+            <span th:text="${totalText}"></span>
+        </p>
+    </div>
+    <div id="notices">
+        <div>AVIS:</div>
+        <div class="notice">Des frais financiers de 1,5 % seront facturés sur les soldes impayés après 30 jours.</div>
+    </div>
+</div>
+<footer>
+    <p><strong>ICE:</strong><span  th:text="${ice}"></span>
+    <strong>RC:</strong><span  th:text="${rc}"></span>
+    <strong>patente:</strong><span  th:text="${patente}"></span>
+    <strong>cnss:</strong><span  th:text="${cnss}"></span>
+    <strong>if:</strong><span  th:text="${idenIf}"></span>
+    <strong>Compte bancaire:</strong><span  th:text="${compte}"></span>
+    <strong>Siege social:</strong><span  th:text="${siege}"></span>
+    <strong>tele:</strong><span  th:text="${tele}"></span>
+    <strong>fix/Fax:</strong><span  th:text="${fix}"></span>
+    </p>
+</footer>
+</body>
+
+</html>

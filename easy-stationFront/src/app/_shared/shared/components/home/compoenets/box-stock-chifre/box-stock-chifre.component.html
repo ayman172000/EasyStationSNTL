@@ -1,0 +1,25 @@
+<div class="d-flex flex-row justify-content-between overflow-hidden">
+  <div class="mx-3">
+    <p class="textContent fw-bold py-3">{{title}}</p>
+    <p class="piloteValue fw-bold" *ngIf="title==='Stock Pieces huiles' || title==='Stock Carburant' || title=== 'Caisse fournisseur' || title==='Client dibiteur' || title==='Client criditeur'">{{ value |  number}} MAD</p>
+    <p class="piloteValue fw-bold" *ngIf="title==='Commande en cours'">{{ value |  number}}</p>
+  </div>
+  <div class="pilotageIcon my-auto mx-3">
+    <br/>
+    <ng-container *ngIf="title==='Stock Pieces huiles'">
+      <i class="ri-stock-line"></i>
+    </ng-container>
+    <ng-container *ngIf="title==='Stock Carburant'">
+      <i class="ri-gas-station-line"></i>
+    </ng-container>
+    <ng-container *ngIf="title==='Commande en cours' || title=== 'Caisse fournisseur'">
+      <i class="ri-shopping-basket-2-line"></i>
+    </ng-container>
+    <ng-container *ngIf="title==='Client dibiteur'">
+      <i class="ri-user-unfollow-line"></i>
+    </ng-container>
+    <ng-container *ngIf="title==='Client criditeur'">
+      <i class="ri-user-add-line"></i>
+    </ng-container>
+  </div>
+</div>

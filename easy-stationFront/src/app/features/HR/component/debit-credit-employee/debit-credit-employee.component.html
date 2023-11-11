@@ -1,0 +1,38 @@
+<nb-card>
+  <nb-card-header>
+    <h6 class="title-animation title-heading text-uppercase my-auto p-2">Sauvegarder une operation</h6>
+  </nb-card-header>
+  <nb-card-body>
+    <form [formGroup]="debitCreditForm">
+      <div class="form-group">
+        <label for="typeOperation">Type Operation</label>
+        <select placeholder="Debit/Credit" id="typeOperation" formControlName="typeOperation"
+                class="form-control w-100" selected="1">
+          <option  value="CREDIT">CREDIT</option>
+          <option  value="DEBIT">DEBIT</option>
+        </select>
+        <div *ngIf="debitCreditForm.get('typeOperation')?.invalid && debitCreditForm.get('typeOperation')?.touched" class="text-danger">
+          Champs obligatoire.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="montant">Montant</label>
+        <input type="number" id="montant" formControlName="montant" class="form-control">
+        <div *ngIf="debitCreditForm.get('montant')?.invalid && debitCreditForm.get('montant')?.touched" class="text-danger">
+          Champs obligatoire.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <input type="text" id="description" formControlName="description" class="form-control">
+        <div *ngIf="debitCreditForm.get('description')?.invalid && debitCreditForm.get('description')?.touched" class="text-danger">
+          Champs obligatoire.
+        </div>
+      </div>
+    </form>
+  </nb-card-body>
+  <nb-card-footer>
+    <button nbButton class="btn btn-primary" (click)="initForm()">Vider</button>
+    <button type="submit" [disabled]="debitCreditForm.invalid" class="btn btn-primary m-2" (click)="onSubmit()">Sauvegarder</button>
+  </nb-card-footer>
+</nb-card>

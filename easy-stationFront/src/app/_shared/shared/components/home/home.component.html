@@ -1,0 +1,212 @@
+<nb-card accent="primary" class="">
+    <!--<ng-container *ngIf="listProcess$" [ngSwitch]="listProcess$.dataState">
+      <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+        <easy-station-loading></easy-station-loading>
+      </ng-container>
+      <ng-container *ngSwitchCase="DataStateEnum.ERROR">
+        <nb-card-body>
+          <div class="alert alert-danger" role="alert">
+            {{ listProcess$.errorMessage }}
+          </div>
+        </nb-card-body>
+      </ng-container>
+      <ng-container *ngSwitchCase="DataStateEnum.LOADED">-->
+    <nb-card-header>
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Home</h5>
+      <!--<button (click)="openPdf()">testPdf</button>-->
+    </nb-card-header>
+    <nb-card-body>
+<!--      <nb-card>-->
+<!--        <nb-card-header>Stock en Chifre</nb-card-header>-->
+<!--        <nb-card-body></nb-card-body>-->
+<!--      </nb-card>-->
+      <nb-card size="small" style="height: auto">
+        <nb-card-header><em>Stock et commandes</em></nb-card-header>
+        <nb-card-body>
+          <div class="row d-flex flex-row justify-content m-3">
+            <div class="col-sm-6 col-lg-4 mt-2">
+              <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+                <ng-container *ngIf="loading">
+                  <!--<easyy-station-loading-skeleton></easyy-station-loading-skeleton>-->
+                </ng-container>
+                <ng-container *ngIf="!loading">
+                  <easy-station-box-stock-commande [value]="stockHuilePiece" title="Stock Pieces huiles"
+                  ></easy-station-box-stock-commande>
+                </ng-container>
+
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 mt-2" >
+              <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+                <ng-container *ngIf="loading">
+                  <!--<easyy-station-loading-skeleton></easyy-station-loading-skeleton>-->
+                </ng-container>
+                <ng-container *ngIf="!loading">
+                  <easy-station-box-stock-commande [value]="stockCarburant" title="Stock Carburant"
+                  ></easy-station-box-stock-commande>
+                </ng-container>
+
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 mt-2">
+              <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+                <ng-container *ngIf="loading">
+                  <!--<easyy-station-loading-skeleton></easyy-station-loading-skeleton>-->
+                </ng-container>
+                <ng-container *ngIf="!loading">
+                  <easy-station-box-stock-commande [value]="commandeCount" title="Commande en cours"
+                  ></easy-station-box-stock-commande>
+                </ng-container>
+
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 mt-2">
+              <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+                <ng-container *ngIf="loading">
+                  <!--<easyy-station-loading-skeleton></easyy-station-loading-skeleton>-->
+                </ng-container>
+                <ng-container *ngIf="!loading">
+                  <easy-station-box-stock-commande [value]="situationFournisseur" title="Caisse fournisseur"
+                  ></easy-station-box-stock-commande>
+                </ng-container>
+
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 mt-2">
+              <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+                <ng-container *ngIf="loading">
+                  <!--<easyy-station-loading-skeleton></easyy-station-loading-skeleton>-->
+                </ng-container>
+                <ng-container *ngIf="!loading">
+                  <easy-station-box-stock-commande [value]="sumClientDebiteur" title="Client dibiteur"
+                  ></easy-station-box-stock-commande>
+                </ng-container>
+
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-4 mt-2">
+              <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+                <ng-container *ngIf="loading">
+                  <!--<easyy-station-loading-skeleton></easyy-station-loading-skeleton>-->
+                </ng-container>
+                <ng-container *ngIf="!loading">
+                  <easy-station-box-stock-commande [value]="sumClientCriditeur" title="Client criditeur"
+                  ></easy-station-box-stock-commande>
+                </ng-container>
+
+              </div>
+            </div>
+          </div>
+        </nb-card-body>
+      </nb-card>
+      <div class="row">
+        <div class="col-6">
+          <nb-card>
+            <nb-card-header><em>Alerts</em></nb-card-header>
+            <nb-card-body>
+          <nb-tabset>
+            <nb-tab tabTitle="Produit en resptures">
+              <ng-container *ngIf="repture$ | async as result" [ngSwitch]="result.dataState">
+                <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+                  <easyy-station-loading></easyy-station-loading>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.ERROR">
+                  <nb-card-body>
+                    <div class="alert alert-danger" role="alert">
+                      {{ result.errorMessage }}
+                    </div>
+                  </nb-card-body>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+                  <ng2-smart-table
+                    [source]="result.data"
+                    [settings]="settingRepture"
+                  ></ng2-smart-table>
+                </ng-container>
+              </ng-container>
+            </nb-tab>
+            <nb-tab tabTitle="Carburant en reptures">
+              <ng-container *ngIf="repture$ | async as result" [ngSwitch]="result.dataState">
+                <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+                  <easyy-station-loading></easyy-station-loading>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.ERROR">
+                  <nb-card-body>
+                    <div class="alert alert-danger" role="alert">
+                      {{ result.errorMessage }}
+                    </div>
+                  </nb-card-body>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+                  <ng2-smart-table
+                    [source]="reptureCarburant$"
+                    [settings]="settingReptureCarburant"
+                  ></ng2-smart-table>
+                </ng-container>
+              </ng-container>
+            </nb-tab>
+            <nb-tab tabTitle="Plafons comptes clients">
+              <ng-container *ngIf="repture$ | async as result" [ngSwitch]="result.dataState">
+                <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+                  <easyy-station-loading></easyy-station-loading>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.ERROR">
+                  <nb-card-body>
+                    <div class="alert alert-danger" role="alert">
+                      {{ result.errorMessage }}
+                    </div>
+                  </nb-card-body>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+                  <ng2-smart-table
+                    [source]="plafonCompte"
+                    [settings]="settingPlafon"
+                  ></ng2-smart-table>
+                </ng-container>
+              </ng-container>
+            </nb-tab>
+          </nb-tabset>
+            </nb-card-body>
+          </nb-card>
+        </div>
+        <div class="col-6">
+          <nb-card>
+            <nb-card-header><em>Vente journaliere</em></nb-card-header>
+            <nb-card-body>
+              <ng-container *ngIf="fiche$ | async as result" [ngSwitch]="result.dataState">
+                <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+                  <easyy-station-loading></easyy-station-loading>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.ERROR">
+                  <nb-card-body>
+                    <div class="alert alert-danger" role="alert">
+                      {{ result.errorMessage }}
+                    </div>
+                  </nb-card-body>
+                </ng-container>
+                <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+                  <ng2-smart-table
+                  [source]="result.data"
+                  [settings]="settingFiche"
+                  >
+                  </ng2-smart-table>
+                </ng-container>
+              </ng-container>
+            </nb-card-body>
+          </nb-card>
+        </div>
+      </div>
+    </nb-card-body>
+</nb-card>
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,19 @@
+<nb-layout-header fixed>
+  <div id="navbar" class="d-flex">
+    <a (click)="toggleSidebar()" href="#" class="sidebar-toggle">
+      <nb-icon icon="menu-fill"></nb-icon>
+    </a>
+    <div class="navbar-easy-station_logo">
+      <a routerLink="/">
+        <img class="img-fluid"   src="assets/img/logp.png" alt="Logo APPS" />
+        <span>Easy-Station</span>
+      </a>
+    </div>
+
+    <div class="d-flex navbar-user-Info">
+      <div class="user">
+        <nb-user [nbContextMenu]="userMenu" [name]="userName" [title]="jobTitle"></nb-user>
+      </div>
+    </div>
+  </div>
+</nb-layout-header>

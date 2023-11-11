@@ -1,0 +1,222 @@
+<ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+  <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+    <easyy-station-loading></easyy-station-loading>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Liste des Produits-Service</h5>
+        <div>Éléments par page :
+          <nb-select size="small" placeholder="Élément par page" selected="{{elementPerPage}}"
+                     (selectedChange)="onElementPerPageChange($event)">
+            <nb-option value="5">5</nb-option>
+            <nb-option value="10">10</nb-option>
+            <nb-option value="20">20</nb-option>
+            <nb-option value="50">50</nb-option>
+            <nb-option value="100">100</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <table class="table" aria-describedby="mydesc">
+          <thead>
+          <tr class="bg-primary fw-bold text-light border border-primary">
+            <td (click)="sortBy('nom')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Nom
+                </div>
+                <div [ngClass]="(sortValue=='nom')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('ref')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Reference
+                </div>
+                <div [ngClass]="(sortValue=='ref')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('cout')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Cout
+                </div>
+                <div [ngClass]="(sortValue=='cout')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('prix')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Prix
+                </div>
+                <div [ngClass]="(sortValue=='prix')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td colspan="2" class=" p-3 border border-end-white">Actions</td>
+          </tr>
+          </thead>
+
+          <tbody>
+
+          <tr>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="nom"
+                  class="form-control"
+                  placeholder="Nom"
+                  (keyup)="onSearch()"
+                >
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="ref"
+                  class="form-control"
+                  placeholder="Reference">
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="cout"
+                  class="form-control"
+                  placeholder="Cout">
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="prix"
+                  class="form-control"
+                  placeholder="Prix">
+              </form>
+            </td>
+            <td colspan="2" (click)="add($event)"><span class="btn btn-primary text-white w-100 h-auto"><nb-icon
+              icon="add-circle-fill" class="mt-2"></nb-icon></span>
+            </td>
+          </tr>
+
+
+          <!--          INLINE ADD FORM-->
+
+          <!--          <tr [ngClass]="{'d-none':addFormActive}">-->
+          <!--            <td><input class="form-control" placeholder="Full Name"></td>-->
+          <!--            <td><input class="form-control" placeholder="Birthday"></td>-->
+          <!--            <td><input class="form-control" placeholder="Phone Number"></td>-->
+          <!--            <td><input class="form-control" placeholder="Adress"></td>-->
+          <!--            <td><input class="form-control" placeholder="E-mail"></td>-->
+          <!--            <td>-->
+          <!--              <div class="d-flex flex-row justify-content-around m-auto">-->
+          <!--                <div id="validateIcon">-->
+          <!--                  <nb-icon icon="check-lg"></nb-icon>-->
+          <!--                </div>-->
+          <!--                <div class="verticalLign"></div>-->
+          <!--                <div id="cancelIcon">-->
+          <!--                  <nb-icon (click)="toggleAddForm()" icon="x"></nb-icon>-->
+          <!--                </div>-->
+          <!--              </div>-->
+          <!--            </td>-->
+          <!--          </tr>-->
+
+          <!--          INLINE ADD FORM-->
+          <tr *ngFor="let c of result?.data" class="text-truncate">
+            <td  class="px-4 text-capitalize text-center">{{c.nom}}</td>
+            <td  class="px-4 text-center">{{c.ref}}</td>
+            <td  class="px-4 text-center">{{c.cout}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.prix}}</td>
+            <td (click)="edit(c)" class="editIcon text-center">
+              <nb-icon icon="edit-2-fill" style="color: darkorange;cursor: pointer"></nb-icon>
+            </td>
+            <td (click)="delete(c)"class="deleteIcon text-center">
+              <nb-icon icon="delete-bin-5-fill" style="color: red;cursor: pointer"></nb-icon>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+      <nb-card-footer class="d-flex justify-content-center">
+        <ul class="list-group list-group-horizontal">
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(0)"
+                    [ngClass]="pageNumber===0 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <span><<</span>
+            </button>
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(pageNumber-1)"
+                    [ngClass]="pageNumber===0 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <nb-icon icon="arrow-left-s-line"></nb-icon>
+            </button>
+          </li>
+          <li class="list-group-item text-truncate"
+              *ngFor='let nbr of toTotalPages(result?.data!.length <9 ? result?.data!.length : 9) ;let i = index'>
+
+            <span
+              *ngIf="(pageNumber <= result?.data!.length-9) || (result?.data!.length <9);else printlastPages">
+              <button (click)="onPageNumberChange(pageNumber < 5 ? i : pageNumber-4+i)"
+                      [ngClass]="pageNumber==(pageNumber < 5 ? i : pageNumber-4 + i) ?'text-light bg-primary' : 'text-primary'"
+                      class="btn ">
+                {{(pageNumber < 5 ? 1 + i : pageNumber - 3 + i)}}
+              </button>
+            </span>
+            <ng-template #printlastPages>
+              <button (click)="onPageNumberChange(result?.data!.length - 9 + i)"
+                      [ngClass]="pageNumber==(result?.data!.length - 9 + i) ?'text-light bg-primary' : 'text-primary'"
+                      class="btn ">
+                {{(result?.data!.length - 8 + i)}}
+              </button>
+            </ng-template>
+
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(pageNumber+1)"
+                    [ngClass]="result?.data?.length===pageNumber+1 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <nb-icon icon="arrow-right-s-line"></nb-icon>
+            </button>
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(result?.data!.length -1 )"
+                    [ngClass]="result?.data?.length===pageNumber+1 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <span>>></span>
+            </button>
+          </li>
+        </ul>
+      </nb-card-footer>
+    </nb-card>
+  </ng-container>
+</ng-container>

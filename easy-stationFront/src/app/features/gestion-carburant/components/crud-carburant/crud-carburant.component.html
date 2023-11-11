@@ -1,0 +1,213 @@
+<nb-card accent="primary" class="">
+  <ng-container *ngIf="(fournisseur$ | async) as result" [ngSwitch]="result.dataState">
+    <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+      <easyy-station-loading></easyy-station-loading>
+    </ng-container>
+    <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+      <nb-card style="width:700px;">
+        <nb-card-header>
+          <span *ngIf="viewMode==VIEW_MODE.ADD">Ajouter une pompe</span>
+          <span *ngIf="viewMode==VIEW_MODE.UPDATE"> Modifier une pompe</span>
+          <span *ngIf="viewMode==VIEW_MODE.DETAILS">Details Pompe</span>
+        </nb-card-header>
+        <nb-card-body class="container">
+
+          <form [formGroup]="carburantFormGroup" autocomplete="off" novalidate>
+            <div class=" row my-4 d-flex flex-row justify-content-center">
+              <div class="col-3">
+                <label for="nom" class="fw-bold col-form-label col-form-label-sm">Nom comerciale:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="nom" type="text"
+                       class="form-control form-control-sm text-capitalize" id="nom"
+                       [ngClass]="{'is-invalid':submitted && (c['nom'].errors || c['nom'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['nom'].errors
+               && c['nom'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center">
+              <div class="col-3">
+                <label for="ref" class="fw-bold col-form-label col-form-label-sm">Reference produit:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="ref" type="text"
+                       class="form-control form-control-sm text-capitalize" id="ref"
+                       [ngClass]="{'is-invalid':submitted && (c['ref'].errors || c['ref'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['ref'].errors
+               && c['ref'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center">
+              <div class="col-3">
+                <label for="cout" class="fw-bold col-form-label col-form-label-sm">Cout:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="cout" type="number"
+                       class="form-control form-control-sm text-capitalize" id="cout"
+                       [ngClass]="{'is-invalid':submitted && (c['cout'].errors || c['cout'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['cout'].errors
+               && c['cout'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center">
+              <div class="col-3">
+                <label for="prix" class="fw-bold col-form-label col-form-label-sm">Prix de vente:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="prix" type="number"
+                       class="form-control form-control-sm text-capitalize" id="prix"
+                       [ngClass]="{'is-invalid':submitted && (c['prix'].errors || c['prix'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['prix'].errors
+               && c['prix'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center">
+              <div class="col-3">
+                <label for="remiseSntl" class="fw-bold col-form-label col-form-label-sm">Remise Sntl:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="remiseSntl" type="number"
+                       class="form-control form-control-sm text-capitalize" id="remiseSntl"
+                       [ngClass]="{'is-invalid':submitted && (c['remiseSntl'].errors || c['remiseSntl'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['remiseSntl'].errors
+               && c['remiseSntl'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+
+
+            <div class=" row my-4 d-flex flex-row justify-content-center">
+              <div class="col-3">
+                <label for="codeSntl" class="fw-bold col-form-label col-form-label-sm">Code Sntl:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="codeSntl" type="text"
+                       class="form-control form-control-sm text-capitalize" id="codeSntl"
+                       [ngClass]="{'is-invalid':submitted && (c['codeSntl'].errors || c['codeSntl'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['codeSntl'].errors
+               && c['codeSntl'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+
+            <div class=" row my-4 d-flex flex-row justify-content-center" *ngIf="viewMode==VIEW_MODE.UPDATE">
+              <div class="col-3">
+                <label for="service" class="fw-bold col-form-label col-form-label-sm">Service:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="service" type="text"
+                       class="form-control form-control-sm text-capitalize" id="service"
+                       [ngClass]="{'is-invalid':submitted && (c['service'].errors || c['service'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['service'].errors
+               && c['service'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center">
+              <div class="col-3">
+                <label for="typeCarburant" class="fw-bold col-form-label col-form-label-sm">Type de Carburant:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <nb-select placeholder="Choisi un type de carburant" id="typeCarburant" formControlName="typeCarburant"
+                           [ngClass]="{'is-invalid':submitted && (c['typeCarburant'].errors || c['typeCarburant'].touched)}"
+                           class="form-control form-control-sm text-capitalize" selected="1">
+                  <nb-option value="GASOIL">GASOIL</nb-option>
+                  <nb-option value="ESSENCE">ESSENCE</nb-option>
+                  <nb-option value="EXTRA">EXTRA</nb-option>
+                </nb-select>
+
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['typeCarburant'].errors
+               && c['typeCarburant'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center" *ngIf="viewMode==VIEW_MODE.ADD">
+              <div class="col-3">
+                <label for="fournisseurId" class="fw-bold col-form-label col-form-label-sm">Fournisseur:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <nb-select placeholder="Choisi un fournisseur" id="fournisseurId" formControlName="fournisseurId"
+                           [ngClass]="{'is-invalid':submitted && (c['fournisseurId'].errors || c['fournisseurId'].touched)}"
+                           class="form-control form-control-sm text-capitalize" selected="1">
+                  <nb-option *ngFor="let value of result.data" [value]="value.fournisseurId">{{value.nomComplet}}</nb-option>
+                </nb-select>
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['fournisseurId'].errors
+               && c['fournisseurId'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-11 mb-5 d-flex flex-row justify-content-end">
+                <button (click)="dismiss()" type="push" class="btn btn-sm border border-danger text-danger">Quitter
+                </button>
+                <button (click)="onSubmit()" type="submit" class=" mx-4 btn px-4 btn-sm bg-primary text-white">
+                  Enregistrer
+                </button>
+              </div>
+            </div>
+
+
+          </form>
+        </nb-card-body>
+      </nb-card>
+
+    </ng-container>
+  </ng-container>
+</nb-card>

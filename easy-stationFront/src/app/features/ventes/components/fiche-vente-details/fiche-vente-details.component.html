@@ -1,0 +1,171 @@
+<ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+  <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+    <easyy-station-loading></easyy-station-loading>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Fiche de vente pour Le {{result.data?.date | date:'dd/MM/yyyy'}}</h5>
+        <button nbButton status="primary" (click)="generatePDF(result?.data)">Imprimmer</button>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="container">
+          <div class="row m-1">
+            <nb-card>
+              <nb-card-header>
+                Sorties pompes
+              </nb-card-header>
+              <nb-card-body>
+                <ng2-smart-table
+                  [settings]="settingsSPTable"
+                  [source]="result.data?.sortiePompes"
+                ></ng2-smart-table>
+              </nb-card-body>
+            </nb-card>
+          </div>
+          <div class="row m-1">
+            <div class="col-6">
+              <nb-card>
+                <nb-card-header>
+                  Ventes direct carburant
+                </nb-card-header>
+                <nb-card-body>
+                  <ng2-smart-table
+                    [settings]="settingsVCDTable"
+                    [source]="result.data?.venteCarburantDirects"
+                  ></ng2-smart-table>
+                </nb-card-body>
+              </nb-card>
+            </div>
+            <div class="col-6">
+              <nb-card>
+                <nb-card-header>
+                  Ventes Huiles
+                </nb-card-header>
+                <nb-card-body>
+                  <ng2-smart-table
+                    [settings]="settingsVHTable"
+                    [source]="result.data?.venteHuilePompistes"
+                  ></ng2-smart-table>
+                </nb-card-body>
+              </nb-card>
+            </div>
+          </div>
+          <div class="row m-1">
+            <div class="col-6">
+              <nb-card>
+                <nb-card-header>
+                  Operations services
+                </nb-card-header>
+                <nb-card-body>
+                  <ng2-smart-table
+                    [settings]="settingsOSTable"
+                    [source]="result.data?.operationServices"
+                  ></ng2-smart-table>
+                </nb-card-body>
+              </nb-card>
+            </div>
+            <div class="col-6">
+              <nb-card>
+                <nb-card-header>
+                  Mouvement comptes clients
+                </nb-card-header>
+                <nb-card-body>
+                  <ng2-smart-table
+                    [settings]="settingsOCCTable"
+                    [source]="result.data?.operationComptes"
+                  ></ng2-smart-table>
+                </nb-card-body>
+              </nb-card>
+            </div>
+          </div>
+          <div class="row m-1">
+            <div class="col-6">
+              <nb-card>
+                <nb-card-header>
+                  Mouvement comptes employees
+                </nb-card-header>
+                <nb-card-body>
+                  <ng2-smart-table
+                    [settings]="settingsOCETable"
+                    [source]="result.data?.operationCompteEmployes"
+                  ></ng2-smart-table>
+                </nb-card-body>
+              </nb-card>
+            </div>
+            <div class="col-6">
+              <nb-card>
+                <nb-card-header>
+                  Bilan en matieres
+                </nb-card-header>
+                <nb-card-body>
+                  <ng2-smart-table
+                    [settings]="settingsBMTable"
+                    [source]="result.data?.bilanEnMatieres"
+                  ></ng2-smart-table>
+                </nb-card-body>
+              </nb-card>
+            </div>
+          </div>
+          <div class="row m-1">
+            <nb-card>
+              <nb-card-header>
+                Caisses
+              </nb-card-header>
+              <nb-card-body>
+                <ng2-smart-table
+                  [settings]="settingsCTable"
+                  [source]="result.data?.caisses"
+                ></ng2-smart-table>
+              </nb-card-body>
+            </nb-card>
+          </div>
+          <div class="row m-1">
+            <nb-card>
+              <nb-card-header>
+                Details ventes en chiffres
+              </nb-card-header>
+              <nb-card-body>
+                <div class="row">
+                  <nb-card class="col-4">
+                    <nb-card-header>Carburant</nb-card-header>
+                    <nb-card-body>
+                      <span>Total carte prepaye : </span>{{result.data?.venteCarburantDetails?.totalCarburantVenduCarte_Fidelite}}<br>
+                      <span>Total carte guichet: </span>{{result.data?.venteCarburantDetails?.totalCarburantVenduCarte_Guichet}}<br>
+                      <span>Total cheque: </span>{{result.data?.venteCarburantDetails?.totalCarburantVenduCheque}}<br>
+                      <span>Total vignette: </span>{{result.data?.venteCarburantDetails?.totalCarburantVenduVingnette}}<br>
+                      <span>Total client en compte : </span>{{result.data?.venteCarburantDetails?.totalCarburantVenduClientEnCompte}}<br>
+                      <span>Total especes : </span>{{result.data?.venteCarburantDetails?.totalCarburantVenduEspeces}}<br>
+                    </nb-card-body>
+                  </nb-card>
+                  <nb-card class="col-4">
+                    <nb-card-header>Huiles et pieces</nb-card-header>
+                    <nb-card-body>
+                      <span>Total carte prepaye : </span>{{result.data?.venteHuileDetails?.totalHuileVenduCarte_Fidelite}}<br>
+                      <span>Total carte guichet: </span>{{result.data?.venteHuileDetails?.totalHuileVenduCarte_Guichet}}<br>
+                      <span>Total cheque: </span>{{result.data?.venteHuileDetails?.totalHuileVenduCheque}}<br>
+                      <span>Total vignette: </span>{{result.data?.venteHuileDetails?.totalHuileVenduVingnette}}<br>
+                      <span>Total client en compte : </span>{{result.data?.venteHuileDetails?.totalHuileVenduClientEnCompte}}<br>
+                      <span>Total especes : </span>{{result.data?.venteHuileDetails?.totalHuileVenduEspeces}}<br>
+                    </nb-card-body>
+                  </nb-card>
+                  <nb-card class="col-4">
+                    <nb-card-header>Operation services</nb-card-header>
+                    <nb-card-body>
+                      <span>Total carte prepaye : </span>{{result.data?.venteOperationServiceDetails?.totalOperationServiceVenduCarte_Fidelite}}<br>
+                      <span>Total carte guichet: </span>{{result.data?.venteOperationServiceDetails?.totalOperationServiceVenduCarte_Guichet}}<br>
+                      <span>Total cheque: </span>{{result.data?.venteOperationServiceDetails?.totalOperationServiceVenduCheque}}<br>
+                      <span>Total vignette: </span>{{result.data?.venteOperationServiceDetails?.totalOperationServiceVenduVingnette}}<br>
+                      <span>Total client en compte : </span>{{result.data?.venteOperationServiceDetails?.totalOperationServiceVenduClientEnCompte}}<br>
+                      <span>Total especes : </span>{{result.data?.venteOperationServiceDetails?.totalOperationServiceVenduEspeces}}<br>
+                    </nb-card-body>
+                  </nb-card>
+                </div>
+              </nb-card-body>
+            </nb-card>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </ng-container>
+</ng-container>

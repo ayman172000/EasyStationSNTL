@@ -1,0 +1,84 @@
+<nb-card class="">
+  <nb-card-header>
+    <h5 class="title-animation title-heading text-uppercase my-auto p-2">Sauvegarder une operation</h5>
+  </nb-card-header>
+  <nb-card-body class="container">
+    <form [formGroup]="formGroup" autocomplete="off" novalidate>
+      <div class=" row my-4 d-flex flex-row justify-content-center ">
+        <div class="col-3">
+          <label for="type" class="fw-bold col-form-label col-form-label-sm">Type d'operation:<span
+            class="text-danger"><sup>*</sup></span></label>
+        </div>
+        <div class=" col-6">
+          <nb-select placeholder="type" id="type" formControlName="typeOpaeration"
+                     [ngClass]="{'is-invalid':submitted && (c['typeOpaeration'].errors || c['typeOpaeration'].touched)}"
+                     class="form-control form-control-sm text-capitalize" selected="DEBIT">
+            <nb-option value="CREDIT">CREDIT</nb-option>
+          </nb-select>
+          <div class="invalid-feedback d-block position-relative"
+               *ngIf=" submitted
+               && formGroup.controls['typeOpaeration'].errors
+               && formGroup.controls['typeOpaeration'].errors!['required']"
+          >
+            <small>Champs obligatoires non renseignés</small>
+          </div>
+        </div>
+      </div>
+      <div class=" row my-4 d-flex flex-row justify-content-center ">
+        <div class="col-3">
+          <label for="typePaiement" class="fw-bold col-form-label col-form-label-sm">Type de paiement:<span
+            class="text-danger"><sup>*</sup></span></label>
+        </div>
+        <div class=" col-6">
+          <nb-select placeholder="Type de Paiement" id="typePaiement" formControlName="typePaiement"
+                     class="form-control w-100" selected="1">
+            <nb-option value="CARTE_GICHET">CARTE_GICHET</nb-option>
+            <nb-option value="CARTE_FIDELITE">CARTE_FIDELITE</nb-option>
+            <nb-option value="CHEQUE">CHEQUE</nb-option>
+            <nb-option value="VIGNETTE">VIGNETTE</nb-option>
+          </nb-select>
+          <div class="invalid-feedback d-block position-relative"
+               *ngIf=" submitted
+               && formGroup.controls['typePaiement'].errors
+               && formGroup.controls['typePaiement'].errors!['required']"
+          >
+            <small>Champs obligatoires non renseignés</small>
+          </div>
+        </div>
+      </div>
+      <div class=" row my-4 d-flex flex-row justify-content-center ">
+        <div class="col-3">
+          <label for="montant" class="fw-bold col-form-label col-form-label-sm">Montant : <span
+            class="text-danger"><sup>*</sup></span></label>
+        </div>
+        <div class=" col-6">
+          <input formControlName="montant" type="text"
+                 class="form-control form-control-sm" id="montant"
+                 [ngClass]="{'is-invalid':submitted && (formGroup.controls['montant'].errors || formGroup.controls['montant'].touched)}"
+          >
+          <div class="invalid-feedback d-block position-relative"
+               *ngIf=" submitted
+               && formGroup.controls['montant'].errors
+               && formGroup.controls['montant'].errors!['required']"
+          >
+            <small>Champs obligatoires non renseignés</small>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <div class="col-11 mb-5 d-flex flex-row justify-content-end">
+          <button (click)="dismiss()" type="push" class="btn btn-sm border border-danger text-danger">Quitter
+          </button>
+          <button (click)="onSubmit()" type="submit" class=" mx-4 btn px-4 btn-sm bg-primary text-white">
+            Enregistrer
+          </button>
+        </div>
+      </div>
+
+
+    </form>
+  </nb-card-body>
+</nb-card>
+

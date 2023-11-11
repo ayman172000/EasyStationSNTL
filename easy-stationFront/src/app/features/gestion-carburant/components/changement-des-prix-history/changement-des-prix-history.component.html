@@ -1,0 +1,26 @@
+<ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+  <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+    <easyy-station-loading></easyy-station-loading>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Historique des prix</h5>
+        <div>Éléments par page :
+          <nb-select size="small" placeholder="Élément par page" selected="{{elementPerPage}}"
+                     (selectedChange)="onElementPerPageChange($event)">
+            <nb-option value="5">5</nb-option>
+            <nb-option value="10">10</nb-option>
+            <nb-option value="20">20</nb-option>
+            <nb-option value="50">50</nb-option>
+            <nb-option value="100">100</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <ng2-smart-table [settings]="setting"
+        [source]="result.data"
+        ></ng2-smart-table>
+      </nb-card-body>
+    </nb-card>
+  </ng-container>

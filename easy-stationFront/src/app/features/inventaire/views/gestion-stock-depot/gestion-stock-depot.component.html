@@ -1,0 +1,34 @@
+<ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+  <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+    <easyy-station-loading></easyy-station-loading>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <div>
+          <h5 class="title-animation title-heading text-uppercase my-auto p-2">Liste des Depot</h5>
+        </div>
+        <div>
+          <button nbButton status="info" (click)="onAddDepot()">Ajouter un depot</button>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="row">
+          <div class="col-4" *ngFor="let item of result.data">
+            <nb-card class="container-image-depot m-2"  (click)="goToStock(item.depotId)">
+              <nb-card-header>
+                Depot: {{item.address}}
+              </nb-card-header>
+              <nb-card-body>
+                <img src="assets/img/warehouse.jpg" style="width: 250px">
+              </nb-card-body>
+            </nb-card>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap m-5">
+
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </ng-container>
+</ng-container>

@@ -1,0 +1,203 @@
+<nb-card accent="primary" class="">
+  <nb-card style="width:700px;">
+    <nb-card-header>
+      <span *ngIf="viewMode==VIEW_MODE.ADD">Ajouter un fournisseur</span>
+      <span *ngIf="viewMode==VIEW_MODE.UPDATE"> Modifier un fournisseur</span>
+    </nb-card-header>
+    <nb-card-body class="container">
+
+      <form [formGroup]="fournisseurFormGroup" autocomplete="off" novalidate>
+        <div class=" row my-4 d-flex flex-row justify-content-center" style="display: none">
+          <div class="col-3" style="display: none">
+            <label for="fournisseurId" class="fw-bold col-form-label col-form-label-sm">ID:<span
+              class="text-danger"><sup>*</sup></span> </label>
+          </div>
+          <div class=" col-6" style="display: none">
+            <input formControlName="fournisseurId" type="text"
+                   class="form-control form-control-sm text-capitalize" id="fournisseurId"
+                   [ngClass]="{'is-invalid':submitted && (c['fournisseurId'].errors || c['fournisseurId'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && c['fournisseurId'].errors
+               && c['fournisseurId'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="nomComplet" class="fw-bold col-form-label col-form-label-sm">Nom complet:<span
+              class="text-danger"><sup>*</sup></span> </label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="nomComplet" type="text"
+                   class="form-control form-control-sm text-capitalize" id="nomComplet"
+                   [ngClass]="{'is-invalid':submitted && (c['nomComplet'].errors || c['nomComplet'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && c['nomComplet'].errors
+               && c['nomComplet'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="ice" class="fw-bold col-form-label col-form-label-sm">ICE:<span
+              class="text-danger"><sup>*</sup></span></label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="ice" type="text"
+                   class="form-control form-control-sm" id="ice"
+                   [ngClass]="{'is-invalid':submitted && (fournisseurFormGroup.controls['ice'].errors || fournisseurFormGroup.controls['ice'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && fournisseurFormGroup.controls['ice'].errors
+               && fournisseurFormGroup.controls['ice'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="identifiantFiscal" class="fw-bold col-form-label col-form-label-sm">Identifiant fiscal:<span
+              class="text-danger"><sup>*</sup></span></label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="identifiantFiscal" type="text"
+                   class="form-control form-control-sm" id="identifiantFiscal"
+                   [ngClass]="{'is-invalid':submitted && (fournisseurFormGroup.controls['identifiantFiscal'].errors || fournisseurFormGroup.controls['identifiantFiscal'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && fournisseurFormGroup.controls['identifiantFiscal'].errors
+               && fournisseurFormGroup.controls['identifiantFiscal'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="cnss" class="fw-bold col-form-label col-form-label-sm">CNSS:<span
+              class="text-danger"><sup>*</sup></span></label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="cnss" type="text"
+                   class="form-control form-control-sm" id="cnss"
+                   [ngClass]="{'is-invalid':submitted && (fournisseurFormGroup.controls['cnss'].errors || fournisseurFormGroup.controls['cnss'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && fournisseurFormGroup.controls['cnss'].errors
+               && fournisseurFormGroup.controls['cnss'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="patente" class="fw-bold col-form-label col-form-label-sm">Patente:<span
+              class="text-danger"><sup>*</sup></span></label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="patente" type="text"
+                   class="form-control form-control-sm" id="patente"
+                   [ngClass]="{'is-invalid':submitted && (fournisseurFormGroup.controls['patente'].errors || fournisseurFormGroup.controls['patente'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && fournisseurFormGroup.controls['patente'].errors
+               && fournisseurFormGroup.controls['patente'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="rc" class="fw-bold col-form-label col-form-label-sm">R.C:<span
+              class="text-danger"><sup>*</sup></span></label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="rc" type="text"
+                   class="form-control form-control-sm" id="rc"
+                   [ngClass]="{'is-invalid':submitted && (fournisseurFormGroup.controls['rc'].errors || fournisseurFormGroup.controls['rc'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && fournisseurFormGroup.controls['rc'].errors
+               && fournisseurFormGroup.controls['rc'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="tel" class="fw-bold col-form-label col-form-label-sm">Telephone:<span
+              class="text-danger"><sup>*</sup></span></label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="tel" type="text"
+                   class="form-control form-control-sm" id="tel"
+                   [ngClass]="{'is-invalid':submitted && (fournisseurFormGroup.controls['tel'].errors || fournisseurFormGroup.controls['tel'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && fournisseurFormGroup.controls['tel'].errors
+               && fournisseurFormGroup.controls['tel'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+        <div class=" row my-4 d-flex flex-row justify-content-center ">
+          <div class="col-3">
+            <label for="mail" class="fw-bold col-form-label col-form-label-sm">E-MAIL:<span
+              class="text-danger"><sup>*</sup></span></label>
+          </div>
+          <div class=" col-6">
+            <input formControlName="mail" type="text"
+                   class="form-control form-control-sm" id="mail"
+                   [ngClass]="{'is-invalid':submitted && (fournisseurFormGroup.controls['mail'].errors || fournisseurFormGroup.controls['mail'].touched)}"
+            >
+            <div class="invalid-feedback d-block position-relative"
+                 *ngIf=" submitted
+               && fournisseurFormGroup.controls['mail'].errors
+               && fournisseurFormGroup.controls['mail'].errors!['required']"
+            >
+              <small>Champs obligatoires non renseignés</small>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+        <div class="row">
+          <div class="col-11 mb-5 d-flex flex-row justify-content-end">
+            <button (click)="dismiss()" type="push" class="btn btn-sm border border-danger text-danger">Quitter
+            </button>
+            <button (click)="onSubmit()" type="submit" class=" mx-4 btn px-4 btn-sm bg-primary text-white">
+              Enregistrer
+            </button>
+          </div>
+        </div>
+
+
+      </form>
+    </nb-card-body>
+  </nb-card>
+
+</nb-card>

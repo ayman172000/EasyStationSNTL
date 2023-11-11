@@ -1,0 +1,17 @@
+<div #screen class="row m-2">
+  <canvas baseChart class="piechart"
+          [data]="pieChartData"
+          [options]="pieChartOptions"
+          [type]="pieChartType">
+  </canvas>
+</div>
+<div class="row mt-2">
+  <div class=" d-flex text-danger" (click)="downloadImage()" style="cursor: pointer ;">
+    Télécharger
+    <nb-icon class="ms-2" style="line-height: 20px;" icon="arrow-right-line"></nb-icon>
+  </div>
+  <div style="display: none;" id="download">
+    <img #canvas>
+    <a #downloadLink></a>
+  </div>
+</div>

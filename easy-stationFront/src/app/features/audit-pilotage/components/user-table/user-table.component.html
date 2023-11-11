@@ -1,0 +1,30 @@
+<div #screen class="shadow border rounded bg-light users-table">
+  <table class="table table-striped">
+    <thead class="bg-danger text-light">
+    <tr>
+      <th scope="col">Initiateur</th>
+      <th scope="col">F.Charger</th>
+      <th scope="col">F.Accepter</th>
+      <th scope="col">F.Rejeter</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!--    629-->
+    <tr *ngFor="let user of getUsersRequestsCount">
+      <td class="text-center fw-bold"><span class="text-uppercase">{{user.lastName + " " }}</span><span
+        class="text-capitalize">{{ user.firstName}}</span></td>
+      <td class="text-center">{{user.initiatedCount + user.rejectedCount | number}}</td>
+      <td class="text-center">{{user.initiatedCount | number}}</td>
+      <td class="text-center">{{user.rejectedCount | number}}</td>
+    </tr>
+    </tbody>
+  </table>
+  <div class="m-3 d-flex text-danger py-2 download-btn" (click)="downloadImage()">
+    Télécharger
+    <nb-icon class="ms-2" style="line-height: 20px;" icon="arrow-right-line"></nb-icon>
+  </div>
+</div>
+<div style="display: none;" id="download">
+  <img #canvas>
+  <a #downloadLink></a>
+</div>

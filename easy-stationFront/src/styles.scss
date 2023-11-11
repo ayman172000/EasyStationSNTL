@@ -1,0 +1,484 @@
+@use 'themes' as *;
+
+@use '@nebular/theme/styles/globals' as *;
+
+/* styles.css ou styles.scss */
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+
+
+@include nb-install() {
+  @include nb-theme-global();
+}
+@font-face {
+  font-family: "remixicon";
+  src: url("/assets/remixicon.woff2") format("woff2"),
+  url("/assets/remixicon.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+;
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  font-family: Poppins-Regular, serif;
+}
+
+//.pace {
+//  -webkit-pointer-events: none;
+//  pointer-events: none;
+//
+//  -webkit-user-select: none;
+//  -moz-user-select: none;
+//  user-select: none;
+//}
+//
+//.pace-inactive {
+//  display: none;
+//}
+//
+//.pace .pace-progress {
+//  background: #e9041e;
+//  position: fixed;
+//  z-index: 2000;
+//  top: 0;
+//  right: 100%;
+//  width: 100%;
+//  height: 2px;
+//}
+
+.title-animation {
+  position: relative;
+}
+
+
+.title-animation::before {
+  content: "";
+  display: block;
+  position: absolute;
+
+  bottom: -16px;
+  left: 0;
+  border: 2px solid #e9041e;
+  animation: progressiveMovingLine 1s ease-in-out forwards;
+}
+
+@keyframes progressiveMovingLine {
+  0% {
+    transform: translateX(0);
+    width: 3%;
+  }
+  100% {
+    transform: translateX(40px);
+    width: 15%;
+  }
+}
+
+/* Remove Arrows for input numbers */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.nb-theme-easy-station nb-layout-header {
+  z-index: 999 !important;
+}
+
+.nb-theme-easy-station nb-menu .menu-item .active {
+  background: rgba($color: #e9041e, $alpha: 0.07);
+  border-left: 3px solid #e9041e;
+}
+
+.nb-theme-easy-station nb-menu .menu-item a .menu-icon {
+  font-weight: normal;
+}
+
+.nb-theme-easy-station nb-menu .menu-item a .menu-title {
+  font-size: 14px;
+  font-family: Montserrat-Bold, sans-serif;
+}
+
+.nb-theme-easy-station .title-heading {
+  font-family: Montserrat-Bold, sans-serif;
+}
+
+.nb-theme-easy-station .subTitle {
+  font-family: Montserrat-Medium, sans-serif;
+}
+
+
+// ng-select
+.ng-input input {
+  font-size: nb-theme(select-medium-text-font-size);
+  font-weight: nb-theme(select-medium-text-font-weight);
+  line-height: nb-theme(select-medium-text-line-height);
+}
+
+.ng-value-label,
+.ng-option-label {
+  font-weight: nb-theme(select-medium-text-font-weight);
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background-color: nb-theme(option-hover-background-color);
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected,
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
+  background-color: nb-theme(option-selected-background-color);
+  color: nb-theme(option-selected-text-color);
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked:hover {
+  background-color: nb-theme(option-selected-hover-background-color);
+  color: nb-theme(option-selected-hover-text-color);
+}
+
+.ng-select.ng-select-opened > .ng-select-container {
+  border-color: nb-theme(option-list-border-color);
+}
+
+.ng-select .ng-select-container {
+  border-color: nb-theme(select-outline-basic-border-color);
+}
+
+.ng-select.status-danger .ng-select-container {
+  border-color: nb-theme(input-danger-border-color);
+}
+
+.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+  border-color: nb-theme(select-outline-basic-focus-border-color);
+  box-shadow: none;
+}
+
+.ng-select.ng-select-focused.status-danger > .ng-select-container {
+  border-color: nb-theme(input-danger-border-color);
+  box-shadow: none;
+}
+
+nb-select.appearance-outline.status-basic .select-button.placeholder {
+  color: #303030;
+  font-weight: bold;
+  opacity: 1;
+}
+
+nb-toast .toastr-icon-danger-background-color {
+  color: #fff !important;
+  background: #FF0000 !important;
+}
+
+//.ng-dropdown-panel.ng-select-top {
+//  border-bottom-color: nb-theme(option-list-border-color);
+//}
+//
+//.ng-dropdown-panel {
+//  border: 1px solid nb-theme(option-list-border-color);
+//}
+
+//// Table
+//table {
+//  // table-layout: fixed;
+//  line-height: 1.5em;
+//  border-spacing: 0;
+//  display: table;
+//  width: 100%;
+//  max-width: 100%;
+//  overflow: auto;
+//  word-break: normal;
+//  word-break: keep-all;
+//
+//  border: 1px solid #edf1f7;
+//  border-collapse: separate !important;
+//  border-radius: 0.4rem;
+//  overflow: hidden;
+//}
+//
+//.table.border-gray {
+//  border: 1px solid #c1c6ce;
+//
+//  tbody tr:first-of-type td {
+//    border-top: 1px solid #c1c6ce;
+//  }
+//}
+//
+//.table tr td,
+//.table tr th {
+//  position: relative;
+//  padding: 0.875rem 1.25rem 0.875rem 1.75rem;
+//  border-bottom: 0;
+//  border-top: 1px solid #edf1f7 !important;
+//  border-right: 1px solid #edf1f7;
+//  vertical-align: middle;
+//}
+//.table tr td,
+//.table tr th,
+//.table tr th a {
+//  font-weight: 400;
+//  line-height: 1.25rem;
+//}
+//
+//.table thead th {
+//  vertical-align: middle;
+//  border-bottom: 1px solid #edf1f7 !important;
+//  font-size: 0.94rem;
+//}
+//
+//table thead tr {
+//  background: #dc3545;
+//  color: #fff;
+//}
+//
+//table tr {
+//  cursor: auto;
+//}
+//
+//table.selectable tbody tr:hover {
+//  cursor: pointer;
+//}
+//
+//tr.selected {
+//  background: rgba(0, 0, 0, 0.05);
+//}
+//tbody tr.selected,
+//tbody tr:hover {
+//  background: #edf1f7 !important;
+//}
+//
+//tbody tr.selected,
+//tbody tr.accordion-body,
+//tbody tr:hover {
+//  background: #edf1f7 !important;
+//}
+//
+//table thead tr:first-of-type th {
+//  border-top: 0;
+//}
+//
+//table thead tr:last-of-type th {
+//  border-bottom: 0;
+//}
+//
+//table tr th:first-of-type {
+//  border-left: 0;
+//}
+//table tr th:last-of-type {
+//  border-right: 0;
+//}
+//
+//table tr td:first-of-type {
+//  border-left: 0;
+//}
+//
+//table tr td:last-of-type {
+//  border-right: 0;
+//}
+//
+//table tr:last-of-type td {
+//  border-bottom: 0;
+//}
+//
+//table tr.selected {
+//  background-color: nb-theme(color-primary-500) !important;
+
+// td {
+//   color: white;
+// }
+//}
+
+//.ngx-pagination {
+//  .current {
+//    background: nb-theme(color-primary-500) !important;
+//  }
+//
+//  li {
+//    border-radius: 0.25rem !important;
+//  }
+//}
+//
+//tbody tr:nth-child(2n):not(.accordion-body) {
+//  background-color: #f7f9fc;
+//}
+//
+//.table td {
+//  padding: 0.5rem;
+//}
+//
+//table tr td,
+//table tr th {
+//  position: relative;
+//  vertical-align: middle;
+//}
+//table tr td,
+//table tr th,
+//table tr th a {
+//  font-size: 0.875rem;
+//  font-weight: 400;
+//  line-height: 1.25rem;
+//}
+//
+
+
+.custom-context-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.context-menu-box {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  min-width: 160px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.context-menu-box li {
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.context-menu-box li:hover {
+  background-color: #f5f5f5;
+}
+
+.icons-container {
+  display: flex;
+  align-items: center;
+}
+
+.icons-container nb-icon {
+  margin-right: 10px;
+}
+
+nb-card{
+  height: 100%;
+}
+
+
+
+
+/* Style du tableau */
+.ng2-smart {
+  font-family: Arial, sans-serif;
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ddd;
+}
+
+/* Style de l'en-tête du tableau */
+.ng2-smart thead {
+  background-color: #0d6efd;
+}
+
+.ng2-smart th {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Style des cellules du tableau */
+.ng2-smart td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  background-color: white;
+}
+
+/* Style des lignes impaires du tableau */
+.ng2-smart tr:nth-child(odd) {
+  background-color: #0d6efd;
+}
+
+/* Style des liens dans le tableau */
+.ng2-smart a {
+  text-decoration: none;
+  color: #007BFF;
+}
+
+/* Style des boutons */
+.ng2-st-thead-actions,
+.ng2-st-tbody-edit-delete {
+  text-align: center;
+}
+
+/* Style des boutons d'action */
+.ng2-st-tbody-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.ng2-st-tbody-actions a {
+  margin-right: 10px;
+  color: #007BFF;
+}
+
+/* Style pour la pagination */
+.ng2-smart .pagination {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.ng2-smart .page-item.active .page-link {
+  background-color: #007BFF;
+  border-color: #007BFF;
+}
+
+/* Style pour le tri */
+.ng2-smart .ng2-smart-sort {
+  cursor: pointer;
+}
+
+/* Style pour les filtres */
+.ng2-smart .ng2-completer-holder {
+  width: 100%;
+}
+
+/* Style pour les cases à cocher */
+.ng2-smart .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: #007BFF;
+  border-color: #007BFF;
+}
+
+
+
+
+ng2-smart-table table tr.ng2-smart-titles th a:hover, ng2-smart-table table tr.ng2-smart-titles th a:active, ng2-smart-table table tr.ng2-smart-titles th a:visited {
+  text-decoration: none;
+  color: white;
+}
+
+/* Style pour les messages d'erreur */
+.ng2-smart .alert {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #f44336;
+  color: white;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.ng2-smart td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  background-color: white;
+  text-align: center;
+}
+
+.ng2-smart-table table tr.ng2-smart-titles th a.sort.asc, ng2-smart-table table tr.ng2-smart-titles th a.sort.desc {
+  font-weight: var(--smart-table-header-font-weight);
+  color: white;
+}

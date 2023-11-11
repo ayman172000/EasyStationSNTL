@@ -1,0 +1,93 @@
+
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Vignettes</h5>
+        <div>
+          <button nbButton status="primary" class="m-2" (click)="generer()">Generer</button>
+          <button nbButton status="primary" (click)="goToListVignettes()" class="m-2">List des vignettes</button>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <form [formGroup]="formGroup">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-6">
+                <label><h3>NUMERO_BON:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>NUMERO_BON</mat-label>
+                  <input matInput placeholder="NUMERO_BON" formControlName="NULERO_BON">
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <label><h3>DATE_BON:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>DATE_BON</mat-label>
+                  <input matInput placeholder="DATE_BON" type="date" formControlName="DATE_BON">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <label><h3>MATRICULE:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>MATRICULE</mat-label>
+                  <input matInput placeholder="MATRICULE" formControlName="MATRICULE">
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <label><h3>KILOMETRAGE:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>KILOMETRAGE</mat-label>
+                  <input matInput placeholder="KILOMETRAGE" formControlName="KILOMETRAGE">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <label><h3>QUANTITE:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>QUANTITE</mat-label>
+                  <input matInput placeholder="QUANTITE"
+                         formControlName="QUANTITE" type="text">
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <label><h3>Timber:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>Timber</mat-label>
+                  <mat-select formControlName="avecTimber">
+                    <mat-option [value]="true">avec timber</mat-option>
+                    <mat-option [value]="false">sans timber</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <label><h3>PRODUIT:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>PRODUIT</mat-label>
+                  <mat-select formControlName="PRODUIT">
+                    <mat-option *ngFor="let p of produits" [value]="p.idProduit">{{p.ref}}</mat-option>
+                    <mat-option [value]="-1">Huile</mat-option>
+                    <mat-option [value]="0">DIVERS</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+                <div class="col-md-6">
+                  <label><h3>Prix unitaire:</h3></label>
+                  <mat-form-field appearance="outline">
+                    <mat-label>Prix unitaire</mat-label>
+                    <input matInput placeholder="PRIX_U"
+                           formControlName="PRIX_U" type="number">
+                  </mat-form-field>
+                </div>
+            </div>
+          </div>
+          <div class="d-grid mb-3">
+            <button class="btn btn-success" (click)="save()">Valider</button>
+          </div>
+        </form>
+      </nb-card-body>
+    </nb-card>
+

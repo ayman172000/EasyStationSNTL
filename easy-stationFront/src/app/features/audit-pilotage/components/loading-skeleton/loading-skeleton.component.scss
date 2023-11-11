@@ -1,0 +1,67 @@
+.skeletonCard {
+  position: relative;
+  width: 100%;
+  min-height: 140px;
+}
+
+.loadingTitle {
+  content: "";
+  width: 40%;
+  height: 30px;
+  position: absolute;
+  border-radius: 3px;
+  margin: 20px 0;
+  opacity: .7;
+  animation: skeleton-loading 1s linear infinite alternate;
+
+}
+
+.loadingSubtitle {
+  content: "";
+  width: 20%;
+  height: 35px;
+  position: absolute;
+  top: 40px;
+  border-radius: 3px;
+  margin: 20px 0;
+  opacity: .7;
+  animation: skeleton-loading 1s linear infinite alternate;
+
+}
+
+.loadingVs {
+  content: "";
+  width: 40%;
+  height: 15px;
+  position: absolute;
+  bottom: 0;
+  border-radius: 3px;
+  margin: 20px 0;
+  opacity: .7;
+  animation: skeleton-loading 1s linear infinite alternate;
+
+}
+
+.loadingChart {
+  content: "";
+  width: 50%;
+  height: 100px;
+  position: absolute;
+  bottom: 0;
+  right: 5px;
+  border-radius: 3px;
+  margin: 20px 0;
+  opacity: .7;
+  animation: skeleton-loading 1s linear infinite alternate;
+
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-color: hsl(200, 20%, 70%);
+  }
+
+  100% {
+    background-color: hsl(200, 20%, 95%);
+  }
+}

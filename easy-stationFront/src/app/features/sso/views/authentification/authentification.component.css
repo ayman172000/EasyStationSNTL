@@ -1,0 +1,10 @@
+.bg-gradient-primary {
+  background: url("/assets/img/loginbg.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100vh;
+}
+.form-control{
+  width: 100%;
+}

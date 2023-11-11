@@ -1,0 +1,197 @@
+<ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+  <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+    <easyy-station-loading></easyy-station-loading>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Liste des operations</h5>
+        <div>Éléments par page :
+          <nb-select (selectedChange)="onPageSizeChange($event)" selected="10">
+            <nb-option value="10">10</nb-option>
+            <nb-option value="20">20</nb-option>
+            <nb-option value="50">50</nb-option>
+            <nb-option value="100">100</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="d-flex flex-row">
+          <div class="p-2">
+            <button nbButton status="info" class="p-2" (click)="add($event)">Ajouter</button>
+          </div>
+          <div class="p-2">
+            <button nbButton status="info" class="p-2" (click)="immprimmer()">Imprimmer</button>
+          </div>
+        </div>
+        <ng-container *ngIf="!result?.data?.length">
+          <easy-station-table-vide></easy-station-table-vide>
+        </ng-container>
+        <table class="table" aria-describedby="mydesc" *ngIf="result?.data?.length">
+          <thead>
+          <tr class="bg-primary fw-bold text-light border border-primary">
+            <td (click)="sortBy('product.nom')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Produit
+                </div>
+                <div [ngClass]="(sortValue=='product.nom')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('product.prix')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Prix
+                </div>
+                <div [ngClass]="(sortValue=='product.prix')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('quantite')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Quantite
+                </div>
+                <div [ngClass]="(sortValue=='quantite')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('remise')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Remise
+                </div>
+                <div [ngClass]="(sortValue=='remise')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td  class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Total
+                </div>
+              </div>
+            </td>
+            <td colspan="2" class=" p-3 border border-end-white">Actions</td>
+          </tr>
+          </thead>
+
+          <tbody>
+
+          <tr *ngFor="let c of result?.data" class="text-truncate">
+            <td  class="px-4 text-capitalize text-center">{{c.product.nom}}</td>
+            <td  class="px-4 text-center">{{c.product.prix}}</td>
+            <td  class="px-4 text-center">{{c.quantite}}</td>
+            <td  class="px-4 text-center">{{c.remise}}</td>
+            <td  class="px-4 text-center">{{(c.product.prix * c.quantite)}}</td>
+            <td (click)="delete(c)"class="deleteIcon text-center">
+              <nb-icon icon="delete-bin-5-fill" style="color: red;cursor: pointer"></nb-icon>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+      <nb-card-body>
+        <!--<div class="d-flex flex-row justify-content-between">
+          <nav>
+            <ul class="pagination" style="cursor:pointer">
+              <li class="page-item" [ngClass]="{ disabled: currentPage === 1 }">
+                <a class="page-link text-danger" (click)="goToPage(1)"> << </a>
+              </li>
+              <li class="page-item" [ngClass]="{ disabled: currentPage === 1 }">
+                <a class="page-link text-danger" (click)="goToPage(currentPage - 1)"> < </a>
+              </li>
+              <li class="page-item" *ngFor="let page of pages">
+                <a [ngClass]="currentPage === page ? 'bg-danger text-white':'text-danger'" class="page-link "
+                   (click)="goToPage(page)">{{ page }}</a>
+              </li>
+              <li class="page-item" [ngClass]="{ disabled: currentPage === totalPages }">
+                <a class="page-link text-danger" (click)="goToPage(currentPage + 1)"> > </a>
+              </li>
+              <li class="page-item" [ngClass]="{ disabled: currentPage === totalPages }">
+                <a class="page-link text-danger" (click)="goToPage(totalPages)"> >> </a>
+              </li>
+            </ul>
+          </nav>
+        </div>-->
+      </nb-card-body>
+      <nb-card-footer class="d-flex justify-content-center">
+        <ul class="list-group list-group-horizontal">
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(0)"
+                    [ngClass]="pageNumber===0 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <span><<</span>
+            </button>
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(pageNumber-1)"
+                    [ngClass]="pageNumber===0 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <nb-icon icon="arrow-left-s-line"></nb-icon>
+            </button>
+          </li>
+          <li class="list-group-item text-truncate"
+              *ngFor='let nbr of toTotalPages(result?.data!.length <9 ? result?.data!.length : 9) ;let i = index'>
+
+            <span
+              *ngIf="(pageNumber <= result?.data!.length-9) || (result?.data!.length <9);else printlastPages">
+              <button (click)="onPageNumberChange(pageNumber < 5 ? i : pageNumber-4+i)"
+                      [ngClass]="pageNumber==(pageNumber < 5 ? i : pageNumber-4 + i) ?'text-light bg-primary' : 'text-primary'"
+                      class="btn ">
+                {{(pageNumber < 5 ? 1 + i : pageNumber - 3 + i)}}
+              </button>
+            </span>
+            <ng-template #printlastPages>
+              <button (click)="onPageNumberChange(result?.data!.length - 9 + i)"
+                      [ngClass]="pageNumber==(result?.data!.length - 9 + i) ?'text-light bg-primary' : 'text-primary'"
+                      class="btn ">
+                {{(result?.data!.length - 8 + i)}}
+              </button>
+            </ng-template>
+
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(pageNumber+1)"
+                    [ngClass]="result?.data?.length===pageNumber+1 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <nb-icon icon="arrow-right-s-line"></nb-icon>
+            </button>
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(result?.data!.length -1 )"
+                    [ngClass]="result?.data?.length===pageNumber+1 ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <span>>></span>
+            </button>
+          </li>
+        </ul>
+      </nb-card-footer>
+    </nb-card>
+  </ng-container>
+</ng-container>

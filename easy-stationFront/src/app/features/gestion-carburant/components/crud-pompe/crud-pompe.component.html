@@ -1,0 +1,114 @@
+<nb-card accent="primary" class="">
+  <ng-container *ngIf="(reservoir$ | async) as result" [ngSwitch]="result.dataState">
+    <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+      <easyy-station-loading></easyy-station-loading>
+    </ng-container>
+    <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+      <nb-card style="width:700px;">
+        <nb-card-header>
+          <span *ngIf="viewMode==VIEW_MODE.ADD">Ajouter une pompe</span>
+          <span *ngIf="viewMode==VIEW_MODE.UPDATE"> Modifier une pompe</span>
+          <span *ngIf="viewMode==VIEW_MODE.DETAILS">Details Pompe</span>
+        </nb-card-header>
+        <nb-card-body class="container">
+
+          <form [formGroup]="pompeFormGroup" autocomplete="off" novalidate>
+            <div class=" row my-4 d-flex flex-row justify-content-center ">
+              <div class="col-3">
+                <label for="nom" class="fw-bold col-form-label col-form-label-sm">Nom du pompe:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="nom" type="text"
+                       class="form-control form-control-sm text-capitalize" id="nom"
+                       [ngClass]="{'is-invalid':submitted && (c['nom'].errors || c['nom'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['nom'].errors
+               && c['nom'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center ">
+              <div class="col-3">
+                <label for="indiceMecanique" class="fw-bold col-form-label col-form-label-sm">Indice mecanique:<span
+                  class="text-danger"><sup>*</sup></span></label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="indiceMecanique" type="text"
+                       class="form-control form-control-sm" id="indiceMecanique"
+                       [ngClass]="{'is-invalid':submitted && (pompeFormGroup.controls['indiceMecanique'].errors || pompeFormGroup.controls['indiceMecanique'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && pompeFormGroup.controls['indiceMecanique'].errors
+               && pompeFormGroup.controls['indiceMecanique'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center" >
+              <div class="col-3">
+                <label for="melange" class="fw-bold col-form-label col-form-label-sm">Melange:<span
+                  class="text-danger"><sup>*</sup></span></label>
+              </div>
+              <div class=" col-6">
+                <nb-select placeholder="Type de pompe" id="melange" formControlName="melange"
+                           [ngClass]="{'is-invalid':submitted && (c['melange'].errors || c['melange'].touched)}"
+                           class="form-control form-control-sm text-capitalize" selected="1">
+                  <nb-option [value]="true">Melange</nb-option>
+                  <nb-option [value]="false">Mono-Produit</nb-option>
+                </nb-select>
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['melange'].errors
+               && c['melange'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+
+            <div class=" row my-4 d-flex flex-row justify-content-center " *ngIf="this.viewMode!=VIEW_MODE.UPDATE">
+              <div class="col-3">
+                <label for="reservoirId" class="fw-bold col-form-label col-form-label-sm">Reservoir:<span
+                  class="text-danger"><sup>*</sup></span></label>
+              </div>
+              <div class=" col-6">
+                    <nb-select placeholder="Choisi un reservoir" id="reservoirId" formControlName="reservoirId"
+                               [ngClass]="{'is-invalid':submitted && (c['reservoirId'].errors || c['reservoirId'].touched)}"
+                               class="form-control form-control-sm text-capitalize" selected="1">
+                      <nb-option *ngFor="let data of result.data" [value]="data.reservoirId">{{data.nom}}</nb-option>
+                    </nb-select>
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['reservoirId'].errors
+               && c['reservoirId'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-11 mb-5 d-flex flex-row justify-content-end">
+                <button (click)="dismiss()" type="push" class="btn btn-sm border border-danger text-danger">Quitter
+                </button>
+                <button (click)="onSubmit()" type="submit" class=" mx-4 btn px-4 btn-sm bg-primary text-white">
+                  Enregistrer
+                </button>
+              </div>
+            </div>
+
+
+          </form>
+        </nb-card-body>
+      </nb-card>
+
+    </ng-container>
+  </ng-container>
+</nb-card>

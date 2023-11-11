@@ -1,0 +1,46 @@
+<ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+  <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+    <easyy-station-loading></easyy-station-loading>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Operations sur compte</h5>
+        <button nbButton status="primary" (click)="openDialogDateRange()">Immprimer</button>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="row d-flex flex-row justify-content-around m-3">
+          <div class="col-4 ml-2">
+            <h5><em>Debit : </em>{{account.debit}}</h5>
+          </div>
+          <div class="col-4 ml-2">
+            <h5><em>Credit : </em>{{account.credit}}</h5>
+          </div>
+          <div class="col-4 ml-2">
+            <h5><em>Solde : </em>{{account.credit-account.debit}}</h5>
+          </div>
+        </div>
+        <div class="row m-0">
+          <div class="col-6">
+            <nb-card>
+              <nb-card-header><h6 class="title-animation title-heading text-uppercase my-auto p-2">Historique des
+                operations</h6></nb-card-header>
+              <nb-card-body>
+                <ng2-smart-table
+                  [settings]="settings"
+                  [source]="result.data"
+                ></ng2-smart-table>
+              </nb-card-body>
+            </nb-card>
+          </div>
+          <div class="col-6">
+            <easy-station-debit-credit-forms></easy-station-debit-credit-forms>
+          </div>
+        </div>
+      </nb-card-body>
+    </nb-card>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.ERROR">
+    <div>{{ result.errorMessage }}</div>
+  </ng-container>
+</ng-container>

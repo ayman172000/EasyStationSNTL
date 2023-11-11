@@ -1,0 +1,24 @@
+<div #screen>
+  <nb-card>
+    <nb-card-body>
+      <canvas baseChart class="chart"
+              [data]="lineChartData"
+              [options]="lineChartOptions"
+              [type]="barChartType">
+      </canvas>
+    </nb-card-body>
+    <nb-card-footer>
+      <div class="ms-3 d-flex text-danger py-2" (click)="downloadImage()" style="cursor: pointer ;">
+        Télécharger
+        <nb-icon class="ms-2" style="line-height: 20px;" icon="arrow-right-line"></nb-icon>
+      </div>
+    </nb-card-footer>
+  </nb-card>
+
+
+</div>
+<div style="display: none;" id="download">
+  <img #canvas>
+  <a #downloadLink></a>
+</div>
+

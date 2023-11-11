@@ -1,0 +1,130 @@
+<div class="row d-flex flex-row justify-content-between">
+  <div class="col-md-6 col-lg-3 mt-lg-2 mt-md-3">
+    <div class="shadow my-md-2 my-lg-0 border rounded bg-light">
+      <ng-container *ngIf="loading">
+        <easyy-station-loading-skeleton></easyy-station-loading-skeleton>
+      </ng-container>
+      <ng-container *ngIf="!loading">
+        <div class="d-flex">
+          <div class="w-75 mx-3">
+            <p class="textContent fw-bold py-3">Nombre Traitement</p>
+            <p class="piloteValue fw-bold">{{inputCount + basketCount + uploadCount | number}}</p>
+            <div class="positive d-flex">
+              <p
+                [ngClass]="inputPercentChange + basketPercentChange + uploadPercentChange< 0 ? 'text-danger' : 'text-success'"
+                class="fw-bold">{{inputPercentChange + basketPercentChange + uploadPercentChange | percent :'1.2'}}</p>
+              <i
+                [ngClass]="inputPercentChange + basketPercentChange + uploadPercentChange< 0 ? 'ri-arrow-down-line text-danger' : 'ri-arrow-up-line text-success'"
+                class=" mx-1"></i>
+
+              <p class="text-muted FilterText">vs la même période</p>
+            </div>
+          </div>
+          <div class="pilotageIcon my-auto mx-3">
+            <br/>
+            <i class="ri-bar-chart-line"></i>
+          </div>
+        </div>
+
+      </ng-container>
+
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3 mt-lg-2 mt-md-3">
+    <div class="shadow m-auto border rounded bg-light">
+      <ng-container *ngIf="loading">
+        <easyy-station-loading-skeleton></easyy-station-loading-skeleton>
+
+      </ng-container>
+      <ng-container *ngIf="!loading">
+        <div class="d-flex">
+          <div class="w-75 mx-3">
+            <p class="textContent fw-bold py-3">Fichier Déposer</p>
+            <p class="piloteValue fw-bold">{{uploadCount | number}}</p>
+            <div class="positive d-flex">
+              <p [ngClass]="uploadPercentChange< 0 ? 'text-danger' : 'text-success'"
+                 class="fw-bold">{{uploadPercentChange | percent :'1.2'}}</p>
+              <i
+                [ngClass]="uploadPercentChange< 0 ? 'ri-arrow-down-line text-danger' : 'ri-arrow-up-line text-success'"
+                class=" mx-1"></i>
+
+              <p class="text-muted FilterText">vs la même période</p>
+            </div>
+          </div>
+          <div class="pilotageIcon my-auto mx-3">
+            <br/>
+            <i class="ri-upload-cloud-2-line"></i>
+          </div>
+        </div>
+
+      </ng-container>
+
+
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3 mt-lg-2 mt-md-3">
+    <div class="shadow m-auto border rounded bg-light">
+      <ng-container *ngIf="loading">
+        <easyy-station-loading-skeleton></easyy-station-loading-skeleton>
+      </ng-container>
+      <ng-container *ngIf="!loading">
+        <div class="d-flex">
+          <div class="w-75 mx-3">
+            <p class="textContent fw-bold py-3">Saisie Manuelle</p>
+            <p class="piloteValue fw-bold">{{inputCount | number}}</p>
+            <div class="positive d-flex">
+              <p [ngClass]="inputPercentChange< 0 ? 'text-danger' : 'text-success'"
+                 class="fw-bold">{{inputPercentChange | percent :'1.2'}}</p>
+              <i
+                [ngClass]="inputPercentChange< 0 ? 'ri-arrow-down-line text-danger' : 'ri-arrow-up-line text-success'"
+                class=" mx-1"></i>
+
+              <p class="text-muted FilterText">vs la même période</p>
+            </div>
+          </div>
+          <div class="pilotageIcon my-auto mx-3">
+            <br/>
+            <i class="ri-keyboard-line"></i>
+          </div>
+        </div>
+
+
+      </ng-container>
+
+
+    </div>
+  </div>
+  <div class="col-md-6 col-lg-3 mt-lg-2 mt-md-3">
+    <div class="shadow m-auto border rounded bg-light">
+      <ng-container *ngIf="loading">
+        <easyy-station-loading-skeleton></easyy-station-loading-skeleton>
+
+      </ng-container>
+      <ng-container *ngIf="!loading">
+        <div class="d-flex">
+          <div class="w-75 mx-3">
+            <p class="textContent fw-bold py-3">Depuis le Panier</p>
+            <p class="piloteValue fw-bold">{{basketCount | number}}</p>
+            <div class="positive d-flex">
+              <p [ngClass]="basketPercentChange< 0 ? 'text-danger' : 'text-success'"
+                 class="fw-bold">{{basketPercentChange | percent :'1.2'}}</p>
+              <i
+                [ngClass]="basketPercentChange< 0 ? 'ri-arrow-down-line text-danger' : 'ri-arrow-up-line text-success'"
+                class=" mx-1"></i>
+
+              <p class="text-muted FilterText">vs la même période</p>
+            </div>
+          </div>
+          <div class="pilotageIcon my-auto mx-3">
+            <br/>
+            <i class="ri-shopping-basket-2-line"></i>
+          </div>
+
+        </div>
+
+      </ng-container>
+
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+#navbar {
+  padding: 0 30px;
+}
+
+.navbar-easy-station_logo {
+  max-width: 250px;
+  margin: 0 50px;
+  padding: 0 10px;
+  border-left: 1px solid #edf1f7;
+}
+
+.sidebar-toggle {
+  text-decoration: none;
+  color: #8f9bb3;
+  position: absolute;
+  font-size: 1.75rem;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+.sidebar-toggle nb-icon{
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+.navbar-user-Info {
+  position: absolute;
+  right: 0;
+}
+
+.navbar-user-Info .user {
+  border-left: 1px solid #edf1f7;
+  margin: 0 30px;
+  padding: 0 20px;
+  cursor: pointer;
+}

@@ -1,0 +1,124 @@
+<div id="auditPilotage">
+  <div class="pilotageHeader d-flex justify-content-between">
+    <div class="pilotageTitle">
+      <h4 class="title-heading  text-uppercase">AUDIT ET PILOTAGE</h4>
+    </div>
+    <div class="paginationFilter d-flex">
+      <div class="">
+        <nb-button-group (valueChange)=onSubmit($event)>
+          <button nbButtonToggle value="dd">Semaine</button>
+          <button pressed nbButtonToggle value="MM">Mois</button>
+          <button nbButtonToggle value="quarter">Trimestre</button>
+          <button nbButtonToggle value="yyyy">Année</button>
+        </nb-button-group>
+      </div>
+      <div class="rangeCalendar ml-3"
+           title="
+vs
+{{datePreFrom|date:'dd/MM/yyyy'}} - {{datePreTo|date:'dd/MM/yyyy'}}
+            ">
+        <input class="form-control" placeholder="{{dateFrom|date:'shortDate'}} - {{dateTo|date:'shortDate'}} "
+               [nbDatepicker]="rangepicker" size="21"/>
+        <nb-rangepicker (rangeChange)=fetchByRange($event) format="dd/MM/yyyy" date #rangepicker
+                        [max]="maxDateRange"></nb-rangepicker>
+      </div>
+    </div>
+  </div>
+</div>
+<br>
+<div class="row d-flex flex-row justify-content-around mt-3">
+  <div class="col-sm-12 col-lg-4 mt-2">
+    <div class="shadow border rounded bg-light my-md-2 my-lg-0">
+      <ng-container *ngIf="loading">
+        <easyy-station-loading-skeleton></easyy-station-loading-skeleton>
+      </ng-container>
+      <ng-container *ngIf="!loading">
+        <easy-station-chart-total-vente [venteCarburantCurant]=venteCarburantCurant
+                                        [venteCarburanPrevious]=venteCarburanPrevious
+                                        [venteServiceCurant]=venteServiceCurant
+                                        [venteServicePrevious]=venteServicePrevious
+        ></easy-station-chart-total-vente>
+      </ng-container>
+
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4 mt-2">
+    <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+      <ng-container *ngIf="loading">
+        <easyy-station-loading-skeleton></easyy-station-loading-skeleton>
+      </ng-container>
+      <ng-container *ngIf="!loading">
+        <easyy-station-chart-total-vente-carburant [venteCarburantCurant]=venteCarburantCurant
+                                        [venteCarburanPrevious]=venteCarburanPrevious
+        ></easyy-station-chart-total-vente-carburant>
+      </ng-container>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-4 mt-2">
+    <div class="shadow border rounded bg-light  my-md-2 my-lg-0">
+      <ng-container *ngIf="loading">
+        <easyy-station-loading-skeleton></easyy-station-loading-skeleton>
+      </ng-container>
+      <ng-container *ngIf="!loading">
+        <easy-station-chart-total-vente-service [venteServiceCurant]="venteServiceCurant"
+                                         [venteServicePrevious]="venteServicePrevious">
+        </easy-station-chart-total-vente-service>
+      </ng-container>
+    </div>
+  </div>
+</div>
+
+<div class="row d-flex flex-row justify-content-around mt-2">
+  <easy-station-box-vente-carburant-litre [venteCarburant]=venteCarburantByTypeCourant
+                                          [venteCarburantPrev]=venteCarburantByTypePrevious
+                                        [loading]=loading></easy-station-box-vente-carburant-litre>
+</div>
+<nb-card class="mt-2" style="height: auto">
+  <nb-card-header>
+    <em>Agregations sur ventes</em>
+  </nb-card-header>
+  <nb-card-body>
+    <form class="m-auto w-50" autocomplete="off" novalidate>
+      <div class="form-container">
+        <nb-select
+          shape="semi-round" size="large"
+          fullWidth
+          placeholder="Type de vente"
+          (selectedChange)="onChangeTypeVente($event)"
+          selected="From_Carburant"
+        >
+          <nb-option value="From_Carburant" class="text-uppercase">CARBURANT</nb-option>
+          <nb-option value="From_Operation_Service" class="text-uppercase">SERVICE</nb-option>
+        </nb-select>
+      </div>
+    </form>
+    <div class="row mt-2">
+        <easyy-station-bar-chart [venteByType]="venteByTypePaiement"
+         [venteByEmployee]="venteByEmployee"></easyy-station-bar-chart>
+      </div>
+  </nb-card-body>
+</nb-card>
+
+
+  <div class="row d-flex flex-row justify-content mt-3">
+    <div class="col-sm-12 col-lg-8  col-md-8 mt-2 mt-2">
+      <nb-card>
+        <nb-card-header>Vente carburant by pompe</nb-card-header>
+        <nb-card-body>
+          <easy-station-sortie-pompes-by-pompes [sortiePompe]="sortiePompeByPompe"></easy-station-sortie-pompes-by-pompes>
+        </nb-card-body>
+        <nb-card-footer></nb-card-footer>
+      </nb-card>
+    </div>
+    <div class="col-sm-12 col-lg-4  col-md-4 mt-2">
+      <nb-card>
+        <nb-card-header>Commande by type</nb-card-header>
+        <nb-card-body>
+          <easy-station-commande-by-type [commande]="commandeByTypeCount"></easy-station-commande-by-type>
+        </nb-card-body>
+        <nb-card-footer></nb-card-footer>
+      </nb-card>
+    </div>
+  </div>
+
+

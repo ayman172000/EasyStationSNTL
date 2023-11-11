@@ -1,0 +1,66 @@
+<nb-card accent="primary" class="">
+  <ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+    <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+      <easyy-station-loading></easyy-station-loading>
+    </ng-container>
+    <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <div>
+          <h5 class="title-animation title-heading text-uppercase my-auto p-2">Reservoirs</h5>
+        </div>
+        <div>
+          <button nbButton status="success" (click)="openWindow(view.ADD)">Ajouter</button>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <div class="row">
+          <div class="col-md-6" *ngFor="let reservoir of result.data">
+            <nb-card>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="circle">
+                    <div class="fill" [style.background-color]="calculateCircleColor((reservoir.quantiteTheorique/reservoir.capacite)*100)" [style.transform]="'translateY(' + (100 - (reservoir.quantiteTheorique/reservoir.capacite)*100) + '%)'"></div>
+                    <div class="content">{{ reservoir.quantiteTheorique }} L - {{ (reservoir.quantiteTheorique/reservoir.capacite)*100 }}%</div>
+                  </div>
+                </div>
+                <div class="col-md-6 mt-2">
+                  <nb-card>
+                    <nb-card-header>{{reservoir.nom}}</nb-card-header>
+                    <nb-card-body>
+                      <span>- Quantite theorique : {{reservoir.quantiteTheorique}} L</span><br>
+                      <span>- Quantite reel : {{reservoir.quantiteRell}} L</span><br>
+                      <span>- Capacite : {{reservoir.capacite}} L</span><br>
+                      <span>- Produit : {{reservoir.carburant.typeCarburant}}</span><br>
+                    </nb-card-body>
+                    <nb-card-footer>
+                      <button nbButton status="info" (click)="openWindow(view.UPDATE,reservoir)">Modifier</button>
+                    </nb-card-footer>
+                  </nb-card>
+                </div>
+              </div>
+        </nb-card>
+          </div>
+        </div>
+      </nb-card-body>
+    </ng-container>
+    <ng-container *ngSwitchCase="DataStateEnum.ERROR">
+      <nb-card-body>
+        <div class="alert alert-danger" role="alert">
+          {{ this.errorMessage}}
+        </div>
+      </nb-card-body>
+    </ng-container>
+  </ng-container>
+</nb-card>
+
+
+
+
+
+
+
+
+
+
+
+

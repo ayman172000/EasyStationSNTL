@@ -1,0 +1,23 @@
+.value-box {
+  width: 40%;
+}
+
+
+.progress-text {
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.ref {
+  content: "";
+  width: 50px;
+  height: 3px;
+}
+
+.ref-success {
+  background: #3DD598;
+}
+
+.ref-danger {
+  background: #F0142F;
+}

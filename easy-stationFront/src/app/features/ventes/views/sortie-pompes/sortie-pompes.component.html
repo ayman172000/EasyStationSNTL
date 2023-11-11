@@ -1,0 +1,304 @@
+<ng-container *ngIf="(data$ | async) as result" [ngSwitch]="result.dataState">
+  <ng-container *ngSwitchCase="DataStateEnum.LOADING">
+    <easyy-station-loading></easyy-station-loading>
+  </ng-container>
+  <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+    <nb-card>
+      <nb-card-header class="d-flex flex-row justify-content-between">
+        <h5 class="title-animation title-heading text-uppercase my-auto p-2">Sorties pompes</h5>
+        <div>Éléments par page :
+          <nb-select size="small" placeholder="Élément par page" selected="{{elementPerPage}}"
+                     (selectedChange)="onElementPerPageChange($event)">
+            <nb-option value="5">5</nb-option>
+            <nb-option value="10">10</nb-option>
+            <nb-option value="20">20</nb-option>
+            <nb-option value="50">50</nb-option>
+            <nb-option value="100">100</nb-option>
+          </nb-select>
+        </div>
+      </nb-card-header>
+      <nb-card-body>
+        <table class="table" aria-describedby="mydesc">
+          <thead>
+          <tr class="bg-primary fw-bold text-light border border-primary">
+            <td (click)="sortBy('date')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Date
+                </div>
+                <div [ngClass]="(sortValue=='date')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('lastIndex')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Ancien indice
+                </div>
+                <div [ngClass]="(sortValue=='lastIndex')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('curentIndex')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Indice courant
+                </div>
+                <div [ngClass]="(sortValue=='curentIndex')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('totalVendueEnLitre')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Ventes en L
+                </div>
+                <div [ngClass]="(sortValue=='totalVendueEnLitre')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('totalVendueEnDh')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Ventes en DH
+                </div>
+                <div [ngClass]="(sortValue=='totalVendueEnDh')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('pompe.nom')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Pompe
+                </div>
+                <div [ngClass]="(sortValue=='pompe.nom')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('pompe.reservoir.carburant.nom')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Carburant
+                </div>
+                <div [ngClass]="(sortValue=='pompe.reservoir.carburant.nom')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('pompistes.nom')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Pompiste
+                </div>
+                <div [ngClass]="(sortValue=='pompistes.nom')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td colspan="2" class=" p-3 border border-end-white">Actions</td>
+          </tr>
+          </thead>
+
+          <tbody>
+
+          <tr>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="date"
+                  class="form-control"
+                  placeholder="Date"
+                  (keyup)="onSearch()"
+                >
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="lastIndex"
+                  class="form-control"
+                  placeholder="Ancien indice">
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="curentIndex"
+                  class="form-control"
+                  placeholder="indice courant">
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="totalVendueEnLitre"
+                  class="form-control"
+                  placeholder="Vente en L">
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="totalVendueEnDh"
+                  class="form-control"
+                  placeholder="Ventes en DH">
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <nb-select placeholder="Pompe" formControlName="pompe" fullWidth>
+                  <nb-option value="">Tous les pompes</nb-option>
+                  <nb-option *ngFor="let p of pompe" [value]="p.nom">{{p.nom}}</nb-option>
+                </nb-select>
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <nb-select placeholder="carburant" formControlName="carburant" fullWidth>
+                  <nb-option value="">Tous les types</nb-option>
+                  <nb-option value="GASOIL">GASOIL</nb-option>
+                  <nb-option value="ESSENCE">SANS PLOMB</nb-option>
+                  <nb-option value="EXTRA">EXTRA</nb-option>
+                </nb-select>
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <nb-select placeholder="Pompistes" formControlName="pompistes" fullWidth>
+                  <nb-option value="">Tous les pompistes</nb-option>
+                  <nb-option *ngFor="let p of pompiste" [value]="p.nom">{{p.nom}} {{p.prenom}}</nb-option>
+                </nb-select>
+              </form>
+            </td>
+            <td colspan="2" (click)="add($event)">
+              <span class="btn btn-primary text-white w-100 h-auto">
+                <nb-icon
+              icon="add-circle-fill" class="mt-2"></nb-icon>
+              </span>
+            </td>
+          </tr>
+
+          <tr *ngFor="let c of result?.data?.content" class="text-truncate">
+            <td  class="px-4 text-capitalize text-center">{{c.date}}</td>
+            <td  class="px-4 text-center">{{c.lastIndex}}</td>
+            <td  class="px-4 text-center">{{c.curentIndex}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.totalVendueEnLitre}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.totalVendueEnDh}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.pompe.nom}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.pompe.reservoir.carburant.typeCarburant}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.pompistes.nom}} {{c.pompistes.prenom}}</td>
+<!--            <td (click)="edit(c)" class="editIcon text-center">-->
+<!--              <nb-icon icon="edit-2-fill" style="color: darkorange;cursor: pointer"></nb-icon>-->
+<!--            </td>-->
+<!--            <td (click)="delete(c)"class="deleteIcon text-center">-->
+<!--              <nb-icon icon="delete-bin-5-fill" style="color: red;cursor: pointer"></nb-icon>-->
+<!--            </td>-->
+          </tr>
+          </tbody>
+        </table>
+      </nb-card-body>
+      <nb-card-footer class="d-flex justify-content-center">
+        <ul class="list-group list-group-horizontal">
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(0)"
+                    [ngClass]="result?.data?.first ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <span><<</span>
+            </button>
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(pageNumber-1)"
+                    [ngClass]="result?.data?.first ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <nb-icon icon="arrow-left-s-line"></nb-icon>
+            </button>
+          </li>
+          <li class="list-group-item text-truncate"
+              *ngFor='let nbr of toTotalPages(result?.data!.totalPages <9 ? result?.data!.totalPages : 9) ;let i = index'>
+
+            <span
+              *ngIf="(result?.data!.number <= result?.data!.totalPages-9) || (result?.data!.totalPages <9);else printlastPages">
+              <button (click)="onPageNumberChange(result?.data!.number < 5 ? i : result?.data!.number-4+i)"
+                      [ngClass]="pageNumber==(result?.data!.number < 5 ? i : result?.data!.number-4 + i) ?'text-light bg-primary' : 'text-primary'"
+                      class="btn ">
+                {{(result?.data!.number < 5 ? 1 + i : result?.data!.number - 3 + i)}}
+              </button>
+            </span>
+            <ng-template #printlastPages>
+              <button (click)="onPageNumberChange(result?.data!.totalPages - 9 + i)"
+                      [ngClass]="pageNumber==(result?.data!.totalPages - 9 + i) ?'text-light bg-primary' : 'text-primary'"
+                      class="btn ">
+                {{(result?.data!.totalPages - 8 + i)}}
+              </button>
+            </ng-template>
+
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(pageNumber+1)"
+                    [ngClass]="result?.data?.last ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <nb-icon icon="arrow-right-s-line"></nb-icon>
+            </button>
+          </li>
+          <li class="list-group-item">
+            <button (click)="onPageNumberChange(result?.data!.totalPages -1 )"
+                    [ngClass]="result?.data?.last ? 'text-gray disabled border-light' : 'text-primary'" class="btn">
+              <span>>></span>
+            </button>
+          </li>
+        </ul>
+      </nb-card-footer>
+    </nb-card>
+  </ng-container>
+</ng-container>

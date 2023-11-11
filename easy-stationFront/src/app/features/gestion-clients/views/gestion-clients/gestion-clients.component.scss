@@ -1,0 +1,41 @@
+.custom-context-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.context-menu-box {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+  min-width: 160px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.context-menu-box li {
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.context-menu-box li:hover {
+  background-color: #f5f5f5;
+}
+
+.icons-container {
+  display: flex;
+  align-items: center;
+}
+
+.icons-container nb-icon {
+  margin-right: 10px;
+}
+
+
+

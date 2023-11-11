@@ -1,0 +1,41 @@
+
+    <div #screen class="row m-2">
+      <div class="col-md-8 col-lg-8 col-sm-12">
+        <nb-card>
+          <nb-card-header>Vente par type de paiment</nb-card-header>
+          <nb-card-body>
+            <canvas baseChart class="chart"
+                    [data]="barChartData"
+                    [options]="barChartOptions"
+                    [type]="barChartType">
+            </canvas>
+          </nb-card-body>
+          <nb-card-footer>
+            <div class=" d-flex text-danger" (click)="downloadImage()" style="cursor: pointer ;">
+              Télécharger
+              <nb-icon class="ms-2" style="line-height: 20px;" icon="arrow-right-line"></nb-icon>
+            </div>
+            <div style="display: none;" id="download">
+              <img #canvas>
+              <a #downloadLink></a>
+            </div>
+          </nb-card-footer>
+        </nb-card>
+      </div>
+      <div class="col-md-4 col-lg-4 col-sm-12">
+        <nb-card>
+          <nb-card-header>Vente par employée</nb-card-header>
+          <nb-card-body>
+            <canvas baseChart class="piechart"
+                    [data]="pieChartData"
+                    [options]="pieChartOptions"
+                    [type]="pieChartType">
+            </canvas>
+          </nb-card-body>
+        </nb-card>
+      </div>
+    </div>
+
+
+
+
