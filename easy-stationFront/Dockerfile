@@ -1,7 +1,7 @@
 FROM node:16-alpine as build-stage
 WORKDIR /app
 COPY package*.json ./
-RUN yarn install --ignore-engines
+RUN npm install --force
 COPY .. .
 RUN npm run build
 
