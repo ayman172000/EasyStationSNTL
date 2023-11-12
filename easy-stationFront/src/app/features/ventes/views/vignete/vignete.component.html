@@ -68,7 +68,7 @@
                 <mat-form-field appearance="outline">
                   <mat-label>PRODUIT</mat-label>
                   <mat-select formControlName="PRODUIT">
-                    <mat-option *ngFor="let p of produits" [value]="p.idProduit">{{p.ref}}</mat-option>
+                    <mat-option *ngFor="let p of produits" [value]="p.idProduit">{{p.nom}}</mat-option>
                     <mat-option [value]="-1">Huile</mat-option>
                     <mat-option [value]="0">DIVERS</mat-option>
                   </mat-select>

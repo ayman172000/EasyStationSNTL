@@ -38,7 +38,6 @@ export class ParametreComponent implements OnInit {
       tauxTvaService:['',[Validators.required,Validators.max(0.99)]],
       melange:['',Validators.required],
       plafonRepture:['',Validators.required],
-      cheminStockageFile:['',Validators.required],
       numeroAgrementSntl:['',Validators.required],
       nomAgrementSntl:['',Validators.required],
     })

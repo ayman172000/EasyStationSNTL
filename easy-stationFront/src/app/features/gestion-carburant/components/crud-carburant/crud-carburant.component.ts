@@ -56,7 +56,7 @@ export class CrudCarburantComponent implements OnInit {
         cout: ["", [Validators.required,Validators.min(0)]],
         prix: ["", [Validators.required,Validators.min(0)]],
         ref: ["", Validators.required],
-        service: [false, Validators.required],
+        //service: [false, Validators.required],
         typeCarburant: ["", Validators.required],
         remiseSntl: ["", Validators.required],
         codeSntl: ["", Validators.required],

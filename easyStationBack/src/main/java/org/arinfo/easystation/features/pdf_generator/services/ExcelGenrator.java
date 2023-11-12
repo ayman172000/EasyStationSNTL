@@ -1,5 +1,6 @@
 package org.arinfo.easystation.features.pdf_generator.services;
 
+import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.arinfo.easystation.features.core.dto.request.VignetteReq;
@@ -10,33 +11,42 @@ import org.arinfo.easystation.features.core.repository.ApplicationRepo;
 import org.arinfo.easystation.features.core.repository.ProduitRepo;
 import org.arinfo.easystation.features.core.repository.VignetteRepo;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
 import java.time.LocalDate;
 import java.util.*;
 
+import static com.fasterxml.jackson.databind.type.LogicalType.DateTime;
+
 @Service
+@Slf4j
 public class ExcelGenrator {
 
     VignetteRepo vignetteRepo;
     ProduitRepo produitRepo;
 
     ApplicationRepo applicationRepo;
+    @Value("${CheminStockageFileSntl}")
     String path;
+    @Value("${file_gabariPath}")
+    String fileGabariPath;
 
     ApplicationConst params;
+
+
 
     public ExcelGenrator(VignetteRepo vignetteRepo, ProduitRepo produitRepo, ApplicationRepo applicationRepo) {
         this.vignetteRepo = vignetteRepo;
         this.produitRepo = produitRepo;
         this.applicationRepo = applicationRepo;
-        this.path=applicationRepo.findById(1L).get().getCheminStockageFile()+"/"+ LocalDate.now();
-        this.params = applicationRepo.findById(1L).get();
     }
 
-    public void invokeCreateFileSNTLInvoice(Long numeroFacture) {
-        CreateDirectory(this.path);
+    public void invokeCreateFileSNTLInvoice(Long numeroFacture) throws IOException {
+        this.params = applicationRepo.findById(1L).get();
+        CreateDirectory(this.path+"/"+LocalDate.now());
         List<Vignette> allNotFactured = vignetteRepo.getAllNotFactured();
         double ceil = Math.ceil(Double.valueOf(allNotFactured.size() / 25.0));
         numeroFacture--;
@@ -46,17 +56,15 @@ public class ExcelGenrator {
             int fin=vignetteRepo.getAllNotFactured().size()>=25?25:vignetteRepo.getAllNotFactured().size();
             List<Vignette> subList = vignetteRepo.getAllNotFactured().subList(0, fin);
             genereteFile(subList,numeroFacture);
-            createTxtFile(this.path+"/file"+System.currentTimeMillis()+".txt",subList,numeroFacture);
+            createTxtFile(this.path+"/"+LocalDate.now()+"/file"+System.currentTimeMillis()+".txt",subList,numeroFacture);
         }
 
     }
 
-    public void genereteFile(List<Vignette> vignettes,Long numFacture)
-    {
+    public void genereteFile(List<Vignette> vignettes,Long numFacture) throws IOException {
         try {
 
-            // Chargez votre modèle Excel d'origine
-                FileInputStream templateInputStream = new FileInputStream("src/main/resources/file_gabari/FACTURE AGREMENT SNTL GABARI.xlsx");
+                FileInputStream templateInputStream = new FileInputStream(fileGabariPath);
                 Workbook workbook = new XSSFWorkbook(templateInputStream);
 
                 // Récupérez la feuille de travail (ou créez-en une nouvelle)
@@ -133,17 +141,17 @@ public class ExcelGenrator {
                     k++;
                 }
                 // Créez un flux de sortie pour écrire le fichier Excel résultant
-                String cheminDestination = this.path+"/facture_" + System.currentTimeMillis() + ".xlsx";
+                String cheminDestination = this.path+"/"+LocalDate.now()+"/facture_" + System.currentTimeMillis() + ".xlsx";
                 FileOutputStream fileOutputStream = new FileOutputStream(cheminDestination);
                 workbook.write(fileOutputStream);
                 workbook.close();
                 fileOutputStream.close();
                 templateInputStream.close();
-                System.out.println("Fichier Excel créé avec succès à l'emplacement : " + cheminDestination);
+                log.info("facture SNTL créé avec succès à l'emplacement : {}",cheminDestination);
 
         } catch (IOException e) {
-            e.printStackTrace();
-            System.out.println("Erreur lors de la création du fichier Excel.");
+            log.error("Erreur lors de la création du fichier Excel.");
+            throw e;
         }
     }
     public Vignette saveVignette(VignetteReq req) throws Exception {
@@ -201,19 +209,19 @@ public class ExcelGenrator {
             if (!directory.exists()) {
                 // Créez le dossier
                 if (directory.mkdir()) {
-                    System.out.println("Le dossier a été créé avec succès.");
+                    log.info("Le dossier a été créé avec succès: {}",directory);
                     return true;
                 } else {
-                    System.err.println("Impossible de créer le dossier.");
+                    log.error("Impossible de créer le dossier: {}",directory);
                     return false;
                 }
             } else {
-                System.err.println("Le dossier existe déjà.");
+                log.info("Le dossier existe déjà: {}",directory);
                 return true;
             }
         }
 
-    public void createTxtFile(String filePath,List<Vignette> vignettes,Long numeroFacture) {
+    public void createTxtFile(String filePath,List<Vignette> vignettes,Long numeroFacture) throws IOException {
         // Spécifiez le chemin du fichier texte
 
         try {
@@ -224,9 +232,7 @@ public class ExcelGenrator {
             {
                  montant=montant+(vignettes.get(i).getMONTANT_BRUT());
                 //TODO GET FROM APPS CONST
-// Exemple d'écriture de valeurs avec ajout de zéros au début si nécessaire
                 String value1 = "0";
-                System.out.println(params.getNumeroAgrementSntl());
                 String value2 = params.getNumeroAgrementSntl();
                 String value3 = addLeadingZeros(numeroFacture.toString(), 6); // Remplacez par votre valeur
                 //2021-12-06
@@ -266,10 +272,10 @@ public class ExcelGenrator {
             // N'oubliez pas de fermer le FileWriter pour libérer les ressources
             writer.close();
 
-            System.out.println("Le texte a été écrit avec succès dans le fichier.");
+            log.info("Le texte a été écrit avec succès dans le fichier: {}",filePath);
         } catch (IOException e) {
-            e.printStackTrace();
-            System.err.println("Une erreur s'est produite lors de l'écriture dans le fichier.");
+            log.error("Une erreur s'est produite lors de l'écriture dans le fichier: {}",filePath);
+            throw e;
         }
     }
 

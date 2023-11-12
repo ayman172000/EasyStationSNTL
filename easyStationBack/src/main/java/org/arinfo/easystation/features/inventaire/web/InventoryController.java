@@ -201,7 +201,7 @@ public class InventoryController {
 
     @PostMapping("/commande")
     public CommandeDTO InitialiserCommande(@RequestBody initialCommandeRequest request) throws InventaireException {
-        return service.saveCommande(request.getFournisseurId(), request.getTypeCommande());
+        return service.saveCommande(request.getFournisseurId(), request.getTypeCommande(),request.getRefCommande());
     }
 
     @PostMapping("/commande/details")

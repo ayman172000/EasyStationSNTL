@@ -41,13 +41,33 @@
                 </nb-select>
                 <div class="invalid-feedback d-block position-relative"
                      *ngIf=" submitted
-               && formGroup.controls['fournisseurId'].errors
-               && formGroup.controls['fournisseurId'].errors!['required']"
+               && formGroup.controls['typeCommande'].errors
+               && formGroup.controls['typeCommande'].errors!['required']"
                 >
                   <small>Champs obligatoires non renseignés</small>
                 </div>
               </div>
             </div>
+            <div class=" row my-4 d-flex flex-row justify-content-center ">
+              <div class="col-3">
+                <label for="refCommande" class="fw-bold col-form-label col-form-label-sm">Reference:<span
+                  class="text-danger"><sup>*</sup></span> </label>
+              </div>
+              <div class=" col-6">
+                <input formControlName="refCommande" type="text"
+                       class="form-control form-control-sm text-capitalize" id="refCommande"
+                       [ngClass]="{'is-invalid':submitted && (c['refCommande'].errors || c['refCommande'].touched)}"
+                >
+                <div class="invalid-feedback d-block position-relative"
+                     *ngIf=" submitted
+               && c['refCommande'].errors
+               && c['refCommande'].errors!['required']"
+                >
+                  <small>Champs obligatoires non renseignés</small>
+                </div>
+              </div>
+            </div>
+
 
             <div class="row">
               <div class="col-11 mb-5 d-flex flex-row justify-content-end">

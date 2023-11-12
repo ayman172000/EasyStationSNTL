@@ -12,6 +12,8 @@ import {GestionClientsService} from "../../../gestion-clients/services/gestion-c
 import {CommandesService} from "../../services/commandes.service";
 import {VenteDirectRequest} from "../../../../core/models/ventes";
 import {DetailsCommande} from "../../../../core/models/inventoty.model";
+import {EmployeeDTO} from "../../../../core/models/hr.modele";
+import {GestionEmployeService} from "../../../HR/service/gestion-employe.service";
 
 @Component({
   selector: 'easy-station-dialog-vente-direct-commande',
@@ -26,13 +28,22 @@ export class DialogVenteDirectCommandeComponent implements OnInit {
   readonly DataStateEnum = DataStateEnum;
   @Input()
   ligneCommande!: DetailsCommande;
+  employee!: EmployeeDTO[];
 
   constructor(private service:CommandesService, private fb: FormBuilder,
               private utilsService: UtilsService, protected dialogRef: NbWindowRef<DialogVenteDirectCommandeComponent>,
-              private clientService:GestionClientsService) {
+              private clientService:GestionClientsService,private hrService:GestionEmployeService) {
   }
 
   ngOnInit(): void {
+    this.hrService.getAllPompiste().subscribe({
+      next:(data)=>{
+        this.employee=data
+      },
+      error:(err)=>{
+
+      }
+    })
     this.initFormGroup()
     this.account$=this.clientService.getAllAccount().pipe(
       map(function (response) {
@@ -50,6 +61,7 @@ export class DialogVenteDirectCommandeComponent implements OnInit {
   initFormGroup() {
     this.formGroup = this.fb.group({
       compteId: ["",Validators.required],
+      employeId:["",Validators.required],
       qte: ["", Validators.required],
       typePaiement: ["", Validators.required],
     })

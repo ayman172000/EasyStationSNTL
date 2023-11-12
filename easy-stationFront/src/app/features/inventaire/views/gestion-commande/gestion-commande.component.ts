@@ -117,6 +117,7 @@ export class GestionCommandeComponent implements OnInit {
   initSearchForm() {
     this.searchFormGroup = this.fb.group({
       dateCommande: this.fb.control(""),
+      refCommande: this.fb.control(""),
       typeCommande: this.fb.control(""),
       fournisseur: this.fb.control(""),
       etatCommande: this.fb.control(""),

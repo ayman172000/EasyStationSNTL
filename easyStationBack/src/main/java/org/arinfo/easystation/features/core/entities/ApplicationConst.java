@@ -31,7 +31,6 @@ public class ApplicationConst {
     private float tauxTvaService;
     private Float melange;
     private Long plafonRepture;
-    private String cheminStockageFile;
     private String numeroAgrementSntl;
     private String nomAgrementSntl;
 }

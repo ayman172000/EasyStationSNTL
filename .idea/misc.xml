@@ -23,6 +23,7 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/easyStationBack/pom.xml" />
+        <option value="$PROJECT_DIR$/ConfService/pom.xml" />
       </list>
     </option>
   </component>

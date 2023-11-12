@@ -15,6 +15,11 @@ import org.arinfo.easystation.features.gestionClient.services.GestionClient;
 import org.arinfo.easystation.features.gestionServiceAuto.entities.DetailsOperationService;
 import org.arinfo.easystation.features.gestionServiceAuto.entities.OperationService;
 import org.arinfo.easystation.features.gestionServiceAuto.respository.DetailsOperationServiceRepo;
+import org.arinfo.easystation.features.inventaire.entities.Fournisseur;
+import org.arinfo.easystation.features.inventaire.entities.OperationFournisseur;
+import org.arinfo.easystation.features.inventaire.exceptions.InventaireException;
+import org.arinfo.easystation.features.inventaire.respository.FournisseurRepo;
+import org.arinfo.easystation.features.inventaire.respository.OperationFournisseurRepo;
 import org.arinfo.easystation.utils.services.ConverterChiffreToLettre;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
@@ -34,6 +39,8 @@ public class PdfGeneratorService {
     ClientRepo clientRepo;
     ConverterChiffreToLettre converterChiffreToLettre;
     DetailsOperationServiceRepo detailsOperationServiceRepo;
+    OperationFournisseurRepo operationFournisseurRepo;
+    FournisseurRepo fournisseurRepo;
     private final TemplateEngine templateEngine;
 
     public byte[] generateFacture(FactureDTO facture) {
@@ -166,6 +173,59 @@ public class PdfGeneratorService {
             Context context = new Context();
             context.setVariables(model);
             String html = templateEngine.process("situationCompte", context);
+
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            ITextRenderer renderer = new ITextRenderer();
+            renderer.setDocumentFromString(html);
+            renderer.layout();
+            renderer.createPDF(outputStream);
+
+            return outputStream.toByteArray();
+        }catch (Exception e)
+        {
+            throw new RuntimeException(e.getMessage());
+        }
+
+    }
+
+    public byte[] generateSituationCompteFournisseur(Long fournisseurId,Date from,Date to) {
+        try {
+            Optional<Fournisseur> fournisseur = fournisseurRepo.findById(fournisseurId);
+            if(!fournisseur.isPresent())
+                throw new InventaireException("Fournisseur not found");
+            List<OperationFournisseur> alloperationFournisseur = operationFournisseurRepo.findAllByFournisseur_FournisseurId(fournisseurId,from,to);
+            ApplicationConst applicat = applicationRepo.findById(1L).get();
+            Map<String,Object> model=new HashMap<>();
+            model.put("ice",applicat.getIce());
+            model.put("rc",applicat.getRc());
+            model.put("patente",applicat.getPatente());
+            model.put("cnss",applicat.getCnss());
+            model.put("idenIf",applicat.getIdentifinatFiscal());
+            model.put("compte",applicat.getCompteBancaire());
+            model.put("siege",applicat.getSiege());
+            model.put("tele",applicat.getTelephone());
+            model.put("fix",applicat.getFixe());
+            model.put("companyName",applicat.getNom());
+            model.put("companyAddress",applicat.getAddresse());
+            model.put("companyPhone",applicat.getTelephone());
+            model.put("companyEmail",applicat.getTelephone());
+            model.put("clientName",fournisseur.get().getNomComplet());
+            model.put("clientEmail",fournisseur.get().getMail());
+            SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+            String formattedDate = sdf.format(new Date());
+            model.put("date",formattedDate);
+            model.put("dateFrom",sdf.format(from));
+            model.put("dateTo",sdf.format(to));
+            //model.put("invoiceNumber",devis.getDevisId());
+            //model.put("totalHT",devis.getTotalApayer());
+            //model.put("tva",0.25);
+            //model.put("totalTTC",devis.getTotalApayer());
+            //model.put("totalText",devis.getTotalApayerEnLettre());
+            model.put("invoice",alloperationFournisseur);
+            Context context = new Context();
+            context.setVariables(model);
+            OperationFournisseur operationFournisseur=new OperationFournisseur();
+            String html = templateEngine.process("situationCompteFournisseur", context);
 
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             ITextRenderer renderer = new ITextRenderer();

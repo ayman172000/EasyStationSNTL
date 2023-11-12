@@ -289,7 +289,7 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public CommandeDTO saveCommande(Long fournisseurId, TypeCommande typeCommande) throws InventaireException {
+    public CommandeDTO saveCommande(Long fournisseurId, TypeCommande typeCommande,String refCommande) throws InventaireException {
         Fournisseur fournisseur=fournisseurRepo.findById(fournisseurId).orElse(null);
         if(fournisseur==null)
             throw new InventaireException("fournisseur not fund");
@@ -298,6 +298,7 @@ public class InventoryServiceImpl implements InventoryService {
         commande.setFournisseur(fournisseur);
         commande.setDateCommande(new Date());
         commande.setTypeCommande(typeCommande);
+        commande.setRefCommande(refCommande);
         Commande save = commandeRepo.save(commande);
         return InventoryMapper.INSTANCE.fromCommande(save);
     }
@@ -346,8 +347,8 @@ public class InventoryServiceImpl implements InventoryService {
             if(l.getProduct().getIdProduit()==productId)
             {
                 l.setQuantiteDemande(l.getQuantiteDemande()+qte);
-                l.setQuantiteDepoter(0L);
-                l.setQuantiteVenduDirectement(0L);
+                //l.setQuantiteDepoter(0L);
+                //l.setQuantiteVenduDirectement(0L);
                 LigneCommande save = ligneCommandeRepo.save(l);
                 return InventoryMapper.INSTANCE.fromLigneCommande(save);
             }
@@ -360,14 +361,6 @@ public class InventoryServiceImpl implements InventoryService {
         ligneCommande.setQuantiteDepoter(0L);
         ligneCommande.setQuantiteVenduDirectement(0L);
         LigneCommande save = ligneCommandeRepo.save(ligneCommande);
-        operationFournisseurRepo.save(
-                OperationFournisseur.builder()
-                .date(new Date())
-                .type(typeOperationDC.DEBIT)
-                .montant(product.getCout()*qte)
-                .typePaiement(TypePaiement.CLIENT_EN_COMPTE)
-                .fournisseurId(ligneCommande.getCommande().getFournisseur().getFournisseurId())
-                .build());
         return InventoryMapper.INSTANCE.fromLigneCommande(save);
     }
 
@@ -386,31 +379,6 @@ public class InventoryServiceImpl implements InventoryService {
         Optional<LigneCommande> ligne = ligneCommandeRepo.findById(ligneCommandeDTO.getId());
         if(ligne.isPresent())
         {
-            long dif = ligneCommandeDTO.getQuantiteRecu()-ligne.get().getQuantiteDemande() ;
-            if(ligne.get().getQuantiteRecu()!=ligneCommandeDTO.getQuantiteRecu())
-            {
-                if(dif>0)
-                {
-                    operationFournisseurRepo.save(
-                            OperationFournisseur.builder()
-                                    .date(new Date())
-                                    .type(typeOperationDC.CREDIT)
-                                    .montant(ligne.get().getProduct().getCout()*Math.abs(dif))
-                                    .typePaiement(TypePaiement.CLIENT_EN_COMPTE)
-                                    .fournisseurId(ligne.get().getCommande().getFournisseur().getFournisseurId())
-                                    .build());
-                }else if(dif<0)
-                {
-                    operationFournisseurRepo.save(
-                            OperationFournisseur.builder()
-                                    .date(new Date())
-                                    .type(typeOperationDC.DEBIT)
-                                    .montant(ligneCommandeDTO.getProduct().getCout()*Math.abs(dif))
-                                    .typePaiement(TypePaiement.CLIENT_EN_COMPTE)
-                                    .fournisseurId(ligne.get().getCommande().getFournisseur().getFournisseurId())
-                                    .build());
-                }
-            }
             LigneCommande save = ligneCommandeRepo.save(InventoryMapper.INSTANCE.fromLigneCommandeDTO(ligneCommandeDTO));
             return InventoryMapper.INSTANCE.fromLigneCommande(save);
         }
@@ -477,7 +445,19 @@ public class InventoryServiceImpl implements InventoryService {
         }
         if(dr==0)
         {
+            double somme=0;
+            for(LigneCommande data:ligneCommande.getCommande().getLigneCommandes())
+            {
+                somme=somme+(ligneCommande.getProduct().getCout()*ligneCommande.getQuantiteRecu());
+            }
             ligneCommande.getCommande().setEtatCommande(EtatCommande.LIVREE);
+            operationFournisseurRepo.save(OperationFournisseur.builder().
+                    fournisseurId(ligneCommande.getCommande().getFournisseur().getFournisseurId())
+                    .type(typeOperationDC.CREDIT)
+                    .montant(somme)
+                    .date(new Date())
+                    .typePaiement(TypePaiement.CLIENT_EN_COMPTE)
+                    .build());
         }
         if((ligneCommande.getQuantiteDepoter()+ligneCommande.getQuantiteVenduDirectement())
                 == ligneCommande.getQuantiteRecu())
@@ -846,7 +826,21 @@ public class InventoryServiceImpl implements InventoryService {
                 dr=1;
         }
         if(dr==0)
+        {
+            double sommeLigne=0;
+            for(LigneCommande data:lc.getCommande().getLigneCommandes())
+            {
+                sommeLigne=sommeLigne+(ligneCommande.getProduct().getCout()*ligneCommande.getQuantiteRecu());
+            }
+            operationFournisseurRepo.save(OperationFournisseur.builder().
+                    fournisseurId(ligneCommande.getCommande().getFournisseur().getFournisseurId())
+                    .type(typeOperationDC.CREDIT)
+                    .montant(sommeLigne)
+                    .date(new Date())
+                    .typePaiement(TypePaiement.CLIENT_EN_COMPTE)
+                    .build());
             lc.getCommande().setEtatCommande(EtatCommande.LIVREE);
+        }
         commandeRepo.save(lc.getCommande());
         if((ligneCommande.getQuantiteDepoter()+ligneCommande.getQuantiteVenduDirectement())
                 == ligneCommande.getQuantiteRecu())

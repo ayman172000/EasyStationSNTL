@@ -89,6 +89,23 @@ public class PdfGenerator {
         }
     }
 
+    @PostMapping("/generate/Situation-compte-fournisseur")
+    public ResponseEntity<byte[]> generateStuationFournisseur(@RequestBody GenerateSituationAccountReq req) throws Exception {
+        try {
+            // Utilisez invoiceData pour passer les données de la facture au service
+            byte[] pdfBytes = service.generateSituationCompteFournisseur(req.getCompteId(),req.getFrom(),req.getTo());
+
+            // Vous pouvez également spécifier le type de contenu dans les en-têtes de réponse
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentLength(pdfBytes.length);
+            return new ResponseEntity<>(pdfBytes, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+            //return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
 
 
 

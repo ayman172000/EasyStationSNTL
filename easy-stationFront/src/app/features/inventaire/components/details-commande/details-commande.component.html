@@ -150,7 +150,7 @@
                   placeholder="Vente directe">
               </form>
             </td>
-            <td colspan="2" (click)="add($event)"><span class="btn btn-primary text-white w-100 h-auto"><nb-icon
+            <td colspan="2" (click)="add($event)" *ngIf="commande$.etatCommande==='EN_COURS'"><span class="btn btn-primary text-white w-100 h-auto"><nb-icon
               icon="add-circle-fill" class="mt-2"></nb-icon></span>
             </td>
           </tr>
@@ -192,11 +192,13 @@
                     icon="delete-bin-5-fill"
                     style="color: red; cursor: pointer"
                     (click)="delete(c)"
+                    *ngIf="c.quantiteRecu===0"
                   ></nb-icon>
                   <nb-icon
                     icon="edit-2-fill"
                     style="color: darkorange; cursor: pointer"
                     (click)="edit(c)"
+                    *ngIf="c.quantiteDepoter===0 && c.quantiteVenduDirectement===0"
                   ></nb-icon>
                   <div class="icon-container" (click)="toggleContextMenu(c.id)" *ngIf="!c.loocked">
                     <nb-icon

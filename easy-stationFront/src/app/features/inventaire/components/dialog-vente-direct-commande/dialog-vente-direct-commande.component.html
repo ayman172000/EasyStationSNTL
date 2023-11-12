@@ -37,6 +37,28 @@
 
           <div class=" row my-4 d-flex flex-row justify-content-center ">
             <div class="col-3">
+              <label for="employeId" class="fw-bold col-form-label col-form-label-sm">Pompiste :<span
+                class="text-danger"><sup>*</sup></span></label>
+            </div>
+            <div class=" col-6">
+              <nb-select placeholder="Pompiste" id="employeId" formControlName="employeId"
+                         [ngClass]="{'is-invalid':submitted && (c['employeId'].errors || c['employeId'].touched)}"
+                         class="form-control form-control-sm text-capitalize" selected="1">
+                <nb-option *ngFor="let data of employee" [value]="data.id">{{data.nom}} {{data.prenom}}</nb-option>
+              </nb-select>
+              <div class="invalid-feedback d-block position-relative"
+                   *ngIf=" submitted
+               && formGroup.controls['employeId'].errors
+               && formGroup.controls['employeId'].errors!['required']"
+              >
+                <small>Champs obligatoires non renseignés</small>
+              </div>
+            </div>
+          </div>
+
+
+          <div class=" row my-4 d-flex flex-row justify-content-center ">
+            <div class="col-3">
               <label for="qte" class="fw-bold col-form-label col-form-label-sm">Quantite:<span
                 class="text-danger"><sup>*</sup></span> </label>
             </div>

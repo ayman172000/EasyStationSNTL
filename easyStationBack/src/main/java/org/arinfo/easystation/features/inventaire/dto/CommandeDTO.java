@@ -21,6 +21,7 @@ import java.util.List;
 public class CommandeDTO {
     private Long commandeId;
     private Date dateCommande;
+    private String refCommande;
     @Enumerated(EnumType.STRING)
     private TypeCommande typeCommande;
     private FournisseurDTO fournisseur;

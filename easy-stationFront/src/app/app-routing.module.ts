@@ -86,7 +86,7 @@ const routes: Routes = [
   {path: "operations-services/details/:id", component: DetailsOperationsServiceComponent,canActivate:[AuthenticationGuard]},
   {path: "fiche-vente", component: FicheVenteComponent,canActivate:[AuthenticationGuard]},
   {path: "fiche-vente/details/:id", component: FicheVenteDetailsComponent,canActivate:[AuthenticationGuard]},
-  {path: "sortie-pompes", component: SortiePompesComponent,canActivate:[AuthenticationGuard]},
+  //{path: "sortie-pompes", component: SortiePompesComponent,canActivate:[AuthenticationGuard]},
   {path: "vente-direct", component: VenteDirectComponent,canActivate:[AuthenticationGuard]},
   {path: "factures", component: FacturesComponent,canActivate:[AuthenticationGuard]},
   {path: "factures/details/:id", component: DetailsFacturesComponent,canActivate:[AuthenticationGuard]},

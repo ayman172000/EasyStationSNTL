@@ -6,9 +6,8 @@
     <ng-container *ngSwitchCase="DataStateEnum.LOADED">
       <nb-card style="width:700px;">
         <nb-card-header>
-          <span *ngIf="viewMode==VIEW_MODE.ADD">Ajouter une pompe</span>
-          <span *ngIf="viewMode==VIEW_MODE.UPDATE"> Modifier une pompe</span>
-          <span *ngIf="viewMode==VIEW_MODE.DETAILS">Details Pompe</span>
+          <span *ngIf="viewMode==VIEW_MODE.ADD">Ajouter un produit</span>
+          <span *ngIf="viewMode==VIEW_MODE.UPDATE"> Modifier un produit</span>
         </nb-card-header>
         <nb-card-body class="container">
 
@@ -130,25 +129,25 @@
               </div>
             </div>
 
-            <div class=" row my-4 d-flex flex-row justify-content-center" *ngIf="viewMode==VIEW_MODE.UPDATE">
-              <div class="col-3">
-                <label for="service" class="fw-bold col-form-label col-form-label-sm">Service:<span
-                  class="text-danger"><sup>*</sup></span> </label>
-              </div>
-              <div class=" col-6">
-                <input formControlName="service" type="text"
-                       class="form-control form-control-sm text-capitalize" id="service"
-                       [ngClass]="{'is-invalid':submitted && (c['service'].errors || c['service'].touched)}"
-                >
-                <div class="invalid-feedback d-block position-relative"
-                     *ngIf=" submitted
-               && c['service'].errors
-               && c['service'].errors!['required']"
-                >
-                  <small>Champs obligatoires non renseignés</small>
-                </div>
-              </div>
-            </div>
+<!--            <div class=" row my-4 d-flex flex-row justify-content-center" *ngIf="viewMode==VIEW_MODE.UPDATE">-->
+<!--              <div class="col-3">-->
+<!--                <label for="service" class="fw-bold col-form-label col-form-label-sm">Service:<span-->
+<!--                  class="text-danger"><sup>*</sup></span> </label>-->
+<!--              </div>-->
+<!--              <div class=" col-6">-->
+<!--                <input formControlName="service" type="text"-->
+<!--                       class="form-control form-control-sm text-capitalize" id="service"-->
+<!--                       [ngClass]="{'is-invalid':submitted && (c['service'].errors || c['service'].touched)}"-->
+<!--                >-->
+<!--                <div class="invalid-feedback d-block position-relative"-->
+<!--                     *ngIf=" submitted-->
+<!--               && c['service'].errors-->
+<!--               && c['service'].errors!['required']"-->
+<!--                >-->
+<!--                  <small>Champs obligatoires non renseignés</small>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
             <div class=" row my-4 d-flex flex-row justify-content-center">
               <div class="col-3">
                 <label for="typeCarburant" class="fw-bold col-form-label col-form-label-sm">Type de Carburant:<span

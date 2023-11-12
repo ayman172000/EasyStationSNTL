@@ -1,15 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import {catchError, map, Observable, of, startWith} from "rxjs";
 import {AppDataState,DataStateEnum} from "../../../../core/state/state";
-import {PompeDTO} from "../../../../core/models/gestion-carburant.model";
 import {ViewMode} from "../../../../core/models/viewMode.model";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Commande, FournisseurDTO, InitCommandeRequest} from "../../../../core/models/inventoty.model";
-import {ProduitServiceService} from "../../services/produit-service.service";
 import {UtilsService} from "../../../../core/services/utils.service";
 import {NbWindowRef} from "@nebular/theme";
 import {GestionFournisseurService} from "../../services/gestion-fournisseur.service";
-import {saveProductRequest} from "../../../../core/models/inventaire.model";
 import {CommandesService} from "../../services/commandes.service";
 
 @Component({
@@ -49,7 +46,8 @@ export class InitCommandeComponent implements OnInit {
   initFormGroup() {
     this.formGroup=this.fb.group({
       fournisseurId: ["",Validators.required],
-      typeCommande:["",Validators.required]
+      typeCommande:["",Validators.required],
+      refCommande:["",Validators.required]
     })
   }
 

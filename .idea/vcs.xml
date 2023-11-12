@@ -2,5 +2,8 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/ConfService" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/configuration" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/configurationEasyStation" vcs="Git" />
   </component>
 </project>

@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/ConfService/ConfService.iml" filepath="$PROJECT_DIR$/ConfService/ConfService.iml" />
       <module fileurl="file://$PROJECT_DIR$/easyStationBack/EasyStation.iml" filepath="$PROJECT_DIR$/easyStationBack/EasyStation.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/easyStation_Setup.iml" filepath="$PROJECT_DIR$/.idea/easyStation_Setup.iml" />
     </modules>

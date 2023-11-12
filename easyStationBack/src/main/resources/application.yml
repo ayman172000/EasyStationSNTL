@@ -1,5 +1,5 @@
 server:
-  port: 9090
+  port: ${backendPort}
 spring:
   application:
     name: easy-station
@@ -9,9 +9,9 @@ spring:
       discovery:
         enabled: false
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/easyStation}
-    username: postgres
-    password: admin
+    url: jdbc:postgresql://localhost:5432/${databaseName}
+    username: ${databaseUser}
+    password: ${databasePassword}
     platform: POSTGRESSQL
     driverClassName: org.postgresql.Driver
   jpa:

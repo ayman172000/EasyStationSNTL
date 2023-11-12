@@ -31,6 +31,7 @@ export interface SearchFournisseur{
 export interface Commande {
   commandeId: number
   dateCommande: string
+  refCommande: string
   typeCommande: string
   fournisseur: FournisseurDTO
   etatCommande: string

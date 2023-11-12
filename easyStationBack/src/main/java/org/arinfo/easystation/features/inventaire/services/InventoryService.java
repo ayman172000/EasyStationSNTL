@@ -72,7 +72,7 @@ public interface InventoryService {
 
 
     //commande
-    CommandeDTO saveCommande(Long fournisseurId, TypeCommande typeCommande) throws InventaireException;
+    CommandeDTO saveCommande(Long fournisseurId, TypeCommande typeCommande,String refCommande) throws InventaireException;
 
     void deleteCommande(Long commandeId) throws InventaireException;
 

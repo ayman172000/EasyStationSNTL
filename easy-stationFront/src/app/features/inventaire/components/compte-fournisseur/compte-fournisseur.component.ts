@@ -5,6 +5,10 @@ import {CustomerAccount} from "../../../../core/models/gestion-clients.model";
 import {ActivatedRoute} from "@angular/router";
 import {OperationFournisseur} from "../../../../core/models/inventaire.model";
 import {GestionFournisseurService} from "../../services/gestion-fournisseur.service";
+import {NbWindowControlButtonsConfig, NbWindowService} from "@nebular/theme";
+import {
+  DialogPrintCustomerStateComponent
+} from "../../../gestion-clients/components/dialog-print-customer-state/dialog-print-customer-state.component";
 
 @Component({
   selector: 'easy-station-compte-fournisseur',
@@ -18,7 +22,8 @@ export class CompteFournisseurComponent implements OnInit {
   account!: CustomerAccount;
 
 
-  constructor(private service: GestionFournisseurService, private route: ActivatedRoute) {
+  constructor(private service: GestionFournisseurService, private route: ActivatedRoute,
+              private windowService:NbWindowService) {
   }
 
   ngOnInit(): void {
@@ -74,6 +79,21 @@ export class CompteFournisseurComponent implements OnInit {
   };
 
   openDialogDateRange() {
-
+    const buttonsConfig: NbWindowControlButtonsConfig = {
+      minimize: false,
+      maximize: false,
+      fullScreen: false,
+      close: false
+    }
+    const windowRef = this.windowService.open(DialogPrintCustomerStateComponent, {
+      hasBackdrop: true,
+      closeOnEsc: true,
+      buttons: buttonsConfig,
+      closeOnBackdropClick: true,
+      title:'Impression situation client',
+      context: {
+        fournisseurId: this.fournisseurId,
+      },
+    },);
   }
 }

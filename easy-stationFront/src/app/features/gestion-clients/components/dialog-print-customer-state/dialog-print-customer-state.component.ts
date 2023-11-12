@@ -12,6 +12,8 @@ export class DialogPrintCustomerStateComponent implements OnInit {
   range: NbCalendarRange<Date>;
   @Input()
   clientId!: number
+  @Input()
+  fournisseurId!:number
 
   constructor(protected dateService: NbDateService<Date>, private _http: HttpClient) {
     this.range = {
@@ -34,21 +36,38 @@ export class DialogPrintCustomerStateComponent implements OnInit {
 
   print() {
     if (this.range.start && this.range.end) {
-      console.log(this.range.start)
-      console.log(this.range.end)
-      let req:GenerateSituationAccountReq={from:this.range.start,to:this.range.end,compteId:this.clientId}
-      this._http.post<ArrayBuffer>("http://localhost:9090/generate/Situation-compte",req,{
-        responseType: 'arraybuffer' as 'json'
-      }).subscribe({
-        next: (data: ArrayBuffer) => {
-          const blob = new Blob([data], {type: 'application/pdf'});
-          const pdfUrl = URL.createObjectURL(blob);
-          window.open(pdfUrl, '_blank');
-        },
-        error: (error) => {
-          console.error('Erreur lors de la génération de la facture :', error);
-        }
-      })
+      if(this.fournisseurId)
+      {
+        let req:GenerateSituationAccountReq={from:this.range.start,to:this.range.end,compteId:this.fournisseurId}
+        this._http.post<ArrayBuffer>("http://localhost:9090/generate/Situation-compte-fournisseur",req,{
+          responseType: 'arraybuffer' as 'json'
+        }).subscribe({
+          next: (data: ArrayBuffer) => {
+            const blob = new Blob([data], {type: 'application/pdf'});
+            const pdfUrl = URL.createObjectURL(blob);
+            window.open(pdfUrl, '_blank');
+          },
+          error: (error) => {
+            console.error('Erreur lors de la génération de la facture :', error);
+          }
+        })
+      }
+      if(this.clientId)
+      {
+        let req:GenerateSituationAccountReq={from:this.range.start,to:this.range.end,compteId:this.clientId}
+        this._http.post<ArrayBuffer>("http://localhost:9090/generate/Situation-compte",req,{
+          responseType: 'arraybuffer' as 'json'
+        }).subscribe({
+          next: (data: ArrayBuffer) => {
+            const blob = new Blob([data], {type: 'application/pdf'});
+            const pdfUrl = URL.createObjectURL(blob);
+            window.open(pdfUrl, '_blank');
+          },
+          error: (error) => {
+            console.error('Erreur lors de la génération de la facture :', error);
+          }
+        })
+      }
     }
   }
 }

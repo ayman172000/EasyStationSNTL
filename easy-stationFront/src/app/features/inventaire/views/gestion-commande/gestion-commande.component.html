@@ -37,6 +37,22 @@
 
               </div>
             </td>
+            <td (click)="sortBy('refCommande')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Reference
+                </div>
+                <div [ngClass]="(sortValue=='refCommande')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
             <td (click)="sortBy('typeCommande')" class=" p-3 border border-end-white">
               <div class="d-flex justify-content-between">
                 <div>
@@ -104,6 +120,16 @@
             </td>
             <td>
               <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="refCommande"
+                  class="form-control"
+                  placeholder="refCommande"
+                  (keyup)="onSearch()"
+                >
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
                 <nb-select placeholder="Type de commande" formControlName="typeCommande" fullWidth>
                   <nb-option value="">Tous les types</nb-option>
                   <nb-option value="CARBURANT">CARBURANT</nb-option>
@@ -158,7 +184,8 @@
 
           <!--          INLINE ADD FORM-->
           <tr *ngFor="let c of result?.data?.content" class="text-truncate">
-            <td  class="px-4 text-capitalize text-center">{{c.dateCommande | date:'dd/mm/yyyy hh:mm'}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.dateCommande | date:'dd/MM/yyyy hh:mm'}}</td>
+            <td  class="px-4 text-capitalize text-center">{{c.refCommande}}</td>
             <td  class="px-4 text-center">{{c.typeCommande}}</td>
             <td  class="px-4 text-center">{{c.fournisseur.nomComplet}}</td>
             <td  class="px-4 text-capitalize text-center">{{c.etatCommande}}</td>

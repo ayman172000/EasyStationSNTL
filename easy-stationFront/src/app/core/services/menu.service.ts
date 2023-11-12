@@ -58,11 +58,11 @@ export class MenuService {
               link: '/fiche-vente',
               icon:'arrow-right-s-line'
             },
-            {
+            /*{
               title: 'Sorties Pompes',
               link: '/sortie-pompes',
               icon:'arrow-right-s-line'
-            },
+            },*/
             {
               title: 'Vente direct',
               link: '/vente-direct',

@@ -26,10 +26,14 @@ services:
     ports:
       - "9090:9090"
     depends_on:
+      - confservice
       - angular
       - easy_station_db
       - keycloak
-
+  confservice:
+    image: 'confservice:latest'
+    ports:
+      - '8888:8888'
   easy_station_db:
     image: 'postgres:latest'
     environment:
