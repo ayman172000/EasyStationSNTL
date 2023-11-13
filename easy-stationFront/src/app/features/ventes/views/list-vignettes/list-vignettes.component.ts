@@ -153,7 +153,7 @@ export class ListVignettesComponent implements OnInit {
   }
 
   setFactured(c: Vignette) {
-    this._http.put(environment.api.url+"/vignette/factured",c).subscribe({
+    this._http.put(environment.api.url+"vignette/factured",c).subscribe({
       next:()=>{
         this.utilsService.displaySucess("vignette modifiée avec success",'Vignette')
         this.search()

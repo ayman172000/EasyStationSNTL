@@ -20,7 +20,7 @@ WORKDIR /app
 # Copy the generated JAR from the build stage to /app
 COPY --from=build /workspace/target/EasyStation-0.0.1-RC.jar app.jar
 
-EXPOSE 8080
+EXPOSE 9090
 
 # Define the command to run the application
 CMD ["java", "-jar", "app.jar"]

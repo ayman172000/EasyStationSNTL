@@ -69,7 +69,7 @@ public class KeycloakSecurityConfig extends KeycloakWebSecurityConfigurerAdapter
         super.configure(http);
         http.csrf().disable();
         //http.authorizeRequests().antMatchers("/credits/**").permitAll();
-        http.authorizeRequests().antMatchers("/app/**","/vignette/generate/**").permitAll();
+        http.authorizeRequests().antMatchers("/app/**").permitAll();
         http.authorizeRequests().antMatchers("*").hasAuthority("ADMIN");
     }
 }

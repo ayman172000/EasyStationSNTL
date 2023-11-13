@@ -1,4 +1,5 @@
 version: '3.8'
+
 services:
   keycloak:
     image: jboss/keycloak
@@ -10,12 +11,16 @@ services:
       - "8080:8080"
     volumes:
       - ./keycloak_data:/opt/jboss/keycloak/standalone/data
+    networks:
+      - my-network
+
   angular:
     image: easy_station_front
     restart: always
     ports:
       - "80:80"
-      # - "443:443"
+    networks:
+      - my-network
 
   spring-boot:
     image: easy_station_back
@@ -30,10 +35,19 @@ services:
       - angular
       - easy_station_db
       - keycloak
+    volumes:
+      - ./fileSntl:/app/fileSntl
+      - ./template/FACTURE_AGREMENT_SNTL_GABARI.xlsx:/app/FACTURE_AGREMENT_SNTL_GABARI.xlsx
+    networks:
+      - my-network
+
   confservice:
     image: 'confservice:latest'
     ports:
       - '8888:8888'
+    networks:
+      - my-network
+
   easy_station_db:
     image: 'postgres:latest'
     environment:
@@ -44,6 +58,8 @@ services:
       - '5432:5432'
     volumes:
       - ./pg_data:/var/lib/postgresql/data
+    networks:
+      - my-network
 
   pg_admin:
     image: 'dpage/pgadmin4:latest'
@@ -53,5 +69,9 @@ services:
       PGADMIN_LISTEN_PORT: 5050
     ports:
       - '5050:5050'
+    networks:
+      - my-network
 
-
+networks:
+  my-network:
+    driver: bridge

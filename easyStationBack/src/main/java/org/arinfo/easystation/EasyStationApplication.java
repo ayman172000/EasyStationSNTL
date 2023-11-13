@@ -22,10 +22,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
-import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Lazy;
-import org.springframework.core.annotation.Order;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import java.time.LocalDate;
@@ -33,7 +30,6 @@ import java.time.LocalDate;
 @SpringBootApplication
 @OpenAPIDefinition
 @EnableScheduling
-@RefreshScope
 public class EasyStationApplication extends SpringBootServletInitializer {
     private final AppUserRepository appUserRepository;
 
@@ -41,8 +37,6 @@ public class EasyStationApplication extends SpringBootServletInitializer {
         this.appUserRepository = appUserRepository;
     }
 
-    @Value("${databaseUser}")
-    String user;
     public static void main(String[] args) {
         LocalDate givenDate = LocalDate.of(2023, 12, 31);
         LocalDate currentDate = LocalDate.now();
