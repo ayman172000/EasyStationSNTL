@@ -78,3 +78,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+pg_data
+keycloak_data
