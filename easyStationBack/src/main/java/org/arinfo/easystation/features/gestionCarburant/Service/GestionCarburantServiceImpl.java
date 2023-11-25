@@ -271,7 +271,6 @@ public class GestionCarburantServiceImpl implements GestionCarburantService {
             throw new GestionCarburantException("reservoir not found");
         PompeDTO pompeDTO=new PompeDTO();
         pompeDTO.setNom(nom);
-        pompeDTO.setIndiceElectronique(indice);
         pompeDTO.setIndiceMecanique(indiceMecanique);
         pompeDTO.setReservoir(GestionCarburantMapper.INSTANCE.fromReservoirToReservoirDTO(reservoir));
         pompeDTO.setMelange(melange);
@@ -424,21 +423,21 @@ public class GestionCarburantServiceImpl implements GestionCarburantService {
         Pompe pompe=pompeReposityory.findById(pompeId).orElse(null);
         if(pompe==null)
             throw new GestionCarburantException(TEXT_ERROR_POMPE);
-        if(pompe.getIndiceElectronique()>indice)
-            throw new GestionCarburantException("pompe:"+pompeId+" indice inferieur a l'ancien indice:"+indice+" an:"+pompe.getIndiceElectronique());
-        if((pompe.getReservoir().getQuantiteTheorique())-(indice-pompe.getIndiceElectronique())<0)
+        if(pompe.getIndiceMecanique()>indice)
+            throw new GestionCarburantException("pompe:"+pompeId+" indice inferieur a l'ancien indice:"+indice+" an:"+pompe.getIndiceMecanique());
+        if((pompe.getReservoir().getQuantiteTheorique())-(indice-pompe.getIndiceMecanique())<0)
             throw new GestionCarburantException("quantite vendue sup a la quantite stocke pour reservoir:"+pompe.getReservoir().getNom());
         SortiePompe sortiePompe=new SortiePompe();
         sortiePompe.setPompe(pompe);
         sortiePompe.setPompistes(pompiste);
-        sortiePompe.setLastIndex(pompe.getIndiceElectronique());
+        sortiePompe.setLastIndex(pompe.getIndiceMecanique());
         sortiePompe.setCurentIndex(indice);
         sortiePompe.setDate(new Date());
         sortiePompe.setTotalVendueEnDh(
-                (indice-pompe.getIndiceElectronique())*pompe.getReservoir().getCarburant().getPrix());
+                (indice-pompe.getIndiceMecanique())*pompe.getReservoir().getCarburant().getPrix());
         sortiePompe.setTotalVendueEnLitre(
-                indice-pompe.getIndiceElectronique());
-        pompe.setIndiceElectronique(indice);
+                indice-pompe.getIndiceMecanique());
+        //pompe.setIndiceElectronique(indice);
         pompe.setIndiceMecanique(indiceMeca);
         pompe.getReservoir().setQuantiteTheorique(
                 (pompe.getReservoir().getQuantiteTheorique())-sortiePompe.getTotalVendueEnLitre());

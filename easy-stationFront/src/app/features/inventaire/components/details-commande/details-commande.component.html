@@ -200,7 +200,7 @@
                     (click)="edit(c)"
                     *ngIf="c.quantiteDepoter===0 && c.quantiteVenduDirectement===0"
                   ></nb-icon>
-                  <div class="icon-container" (click)="toggleContextMenu(c.id)" *ngIf="!c.loocked">
+                  <div class="icon-container" (click)="toggleContextMenu(c.id)" *ngIf="!c.loocked && c.quantiteRecu>0">
                     <nb-icon
                       icon="arrow-down-s-fill"
                       style="color: dodgerblue; cursor: pointer;"
@@ -208,8 +208,8 @@
                   </div>
                 </div>
                 <ul class="context-menu-box" *ngIf="showContextMenu && selectedCommandeId===c.id">
-                  <li (click)="depoter(c)" *ngIf="!c.loocked">Depoter</li>
-                  <li (click)="venteDirect(c)" *ngIf="!c.loocked">Vente direct</li>
+                  <li (click)="depoter(c)">Depoter</li>
+                  <li (click)="venteDirect(c)" >Vente direct</li>
                 </ul>
               </div>
             </td>

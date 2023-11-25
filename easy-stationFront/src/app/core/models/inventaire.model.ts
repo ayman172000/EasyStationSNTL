@@ -40,11 +40,13 @@ export interface Stock {
 
 export class DepotageCarburantRequest {
 
-  reservoirQte:{ [key: number]: number } = {};
+
+  //reservoirQte:{ [key: number]: number } = {};
+  reservoirQte: ReservoirQuantiteDepotageRequest[]
   ligneId:     number;
 
 
-  constructor(reservoirQte: { [p: number]: number }, ligneId: number) {
+  constructor(reservoirQte: ReservoirQuantiteDepotageRequest[], ligneId: number) {
     this.reservoirQte = reservoirQte;
     this.ligneId = ligneId;
   }
@@ -58,6 +60,12 @@ export interface OperationFournisseur{
   typePaiement:string
   montant:number
 }
+
+export interface ReservoirQuantiteDepotageRequest {
+  reservoirId: number
+  qte: number
+}
+
 
 
 

@@ -3,7 +3,7 @@ import {catchError, map, Observable, of, startWith} from "rxjs";
 import {AppDataState, DataStateEnum} from "../../../../core/state/state";
 import {ReservoirDTO} from "../../../../core/models/gestion-carburant.model";
 import {ViewMode} from "../../../../core/models/viewMode.model";
-import {FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
 import {DepotageCarburantRequest, saveProductRequest} from "../../../../core/models/inventaire.model";
 import {ProduitServiceService} from "../../services/produit-service.service";
 import {UtilsService} from "../../../../core/services/utils.service";
@@ -34,7 +34,7 @@ export class DepoterLigneCommandeComponent implements OnInit {
   id!: number;
   stylesWhenTrue={
     'width':'700px',
-    'height': '500px',
+    'height': 'auto',
     'overflow': 'auto;',
   };
   stylesWhenFalse={
@@ -42,6 +42,9 @@ export class DepoterLigneCommandeComponent implements OnInit {
     'height': 'auto',
     'overflow': 'auto;',
   };
+  reservoirs!:any[]
+  reservoirFormArray: FormGroup[] = [];
+  reservoirNames: { [Key: number]: string } = {}
 
 
   constructor(private service: ProduitServiceService, private fb: FormBuilder,
@@ -49,7 +52,12 @@ export class DepoterLigneCommandeComponent implements OnInit {
               private stockService: StockDepotService) {
   }
 
+
+
+
+
   ngOnInit(): void {
+    console.log(this.typeCmd)
     if (this.typeCmd === 'CARBURANT')
       this.reservoir$ = this.stockService.getAllReservoirByProduit(this.productId).pipe(
         map(response => {
@@ -78,11 +86,35 @@ export class DepoterLigneCommandeComponent implements OnInit {
     this.initFormGroup()
   }
 
+
+
+
+
   initFormGroup() {
-    this.formGroup = this.fb.group({
-      reservoirId: ["", Validators.required],
-      qte: ["", Validators.required],
-    })
+    if(this.typeCmd==='CARBURANT')
+    {
+      if (this.reservoirFormArray.length === 0) { // Ajouter cette condition
+        this.stockService.getAllReservoirByProduit(this.productId).subscribe(reservoirs => {
+          this.reservoirs = reservoirs;
+
+          this.reservoirFormArray = this.reservoirs.map(reservoir => {
+            this.reservoirNames[reservoir.id]=reservoir.nom
+            console.log(reservoir.nom)
+            return this.fb.group({
+              reservoirId: [reservoir.id, Validators.required],
+              qte: [0, [Validators.required,Validators.min(0)]]
+            });
+          });
+        });
+      }
+    }
+    else
+    {
+      this.formGroup = this.fb.group({
+        reservoirId: ["", Validators.required],
+        qte: ["", Validators.required],
+      })
+    }
   }
 
 
@@ -95,7 +127,20 @@ export class DepoterLigneCommandeComponent implements OnInit {
     this.submitted = true;
 
     // stop here if form is invalid
-    if (!this.formGroup.valid) {
+
+    if ((this.formGroup && !this.formGroup.valid)) {
+      console.log("autre")
+      this.onInvalid();
+      return;
+    }
+    this.reservoirFormArray.map(data=>{
+      console.log(data.valid)
+    })
+    if((this.reservoirFormArray.map((f)=>f.valid)).includes(false))
+    {
+      const formData = this.reservoirFormArray.map(formGroup => formGroup.value);
+      console.log(formData)
+      console.log("carb")
       this.onInvalid();
       return;
     }
@@ -106,26 +151,13 @@ export class DepoterLigneCommandeComponent implements OnInit {
     this.utilsService.displayError('Formulaire invalid', 'Erreur');
   }
 
-  preparer(data: any) {
 
-
-    if (this.typeCmd == "CARBURANT") {
-      if (this.reservoirQte.hasOwnProperty(data.id)) {
-        this.reservoirQte[data.id] = Number(this.formGroup.controls['qte'].value)
-      } else {
-        this.reservoirQte[data.id] = Number(this.formGroup.controls['qte'].value)
-      }
-      console.log(this.reservoirQte)
-      this.qte.push(Number(this.formGroup.controls['qte'].value))
-      this.reservoirId.push(data.id)
-    } else {
-      this.id = data.depotId
-    }
-  }
 
   onAdd() {
     if (this.typeCmd == "CARBURANT") {
-      let request = new DepotageCarburantRequest(this.reservoirQte, this.ligneCommandeId)
+      const formData = this.reservoirFormArray.map(formGroup => formGroup.value);
+      let request = new DepotageCarburantRequest(formData, this.ligneCommandeId)
+      console.log(formData);
       this.service.depoterLigneCmdCarburant(request).subscribe({
         next: () => {
           this.utilsService.displaySucess('Quantite Depoter avec succes', 'Success');

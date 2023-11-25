@@ -11,10 +11,7 @@ import org.arinfo.easystation.features.gestionServiceAuto.dto.LavageServiceDTO;
 import org.arinfo.easystation.features.gestionServiceAuto.dto.PieceRechangeDTO;
 import org.arinfo.easystation.features.gestionServiceAuto.exceptions.GestionServicesAutoException;
 import org.arinfo.easystation.features.inventaire.dto.*;
-import org.arinfo.easystation.features.inventaire.dto.request.DetailsDepotageReq;
-import org.arinfo.easystation.features.inventaire.dto.request.OperationFournisseurRequest;
-import org.arinfo.easystation.features.inventaire.dto.request.SearchCommandeRequest;
-import org.arinfo.easystation.features.inventaire.dto.request.SearchFournisseurDTO;
+import org.arinfo.easystation.features.inventaire.dto.request.*;
 import org.arinfo.easystation.features.inventaire.dto.response.FournisseurPaginationDTO;
 import org.arinfo.easystation.features.inventaire.dto.response.OperationFournisseurResponse;
 import org.arinfo.easystation.features.inventaire.dto.response.StockPagination;
@@ -86,7 +83,7 @@ public interface InventoryService {
     void depoterCommande(Long LigneId, Long depotId, Long qte) throws InventaireException;
 
 
-    void depoterCommandeCarburant(Long LigneId, Map<Long,Double> reservoirQte) throws InventaireException;
+    void depoterCommandeCarburant(Long LigneId, List<ReservoirQte> reservoirQtes) throws InventaireException;
 
     List<CommandeDTO> getAllCommandeCraburant();
 

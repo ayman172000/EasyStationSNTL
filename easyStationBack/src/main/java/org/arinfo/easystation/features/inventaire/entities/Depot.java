@@ -16,6 +16,7 @@ public class Depot {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long depotId;
+    @Column(unique = true)
     private String address;
     @OneToMany(mappedBy = "depot")
     private List<Stock> stocks=new ArrayList<>();

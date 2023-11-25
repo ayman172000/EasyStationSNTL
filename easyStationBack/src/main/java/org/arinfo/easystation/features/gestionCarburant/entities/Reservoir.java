@@ -16,6 +16,7 @@ public class Reservoir {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long reservoirId;
+    @Column(unique = true)
     private String nom;
     private double capacite;
     private double quantiteTheorique;

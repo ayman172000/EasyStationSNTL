@@ -18,13 +18,20 @@ public class Fournisseur {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long fournisseurId;
+    @Column(unique = true)
     private String nomComplet;
+    @Column(unique = true)
     private String ice;
+    @Column(unique = true)
     private String identifiantFiscal;
+    @Column(unique = true)
     private String RC;
+    @Column(unique = true)
     private String cnss;
+    @Column(unique = true)
     private String patente;
     private String tel;
+    @Column(unique = true)
     private String mail;
     @ManyToMany()
     private List<Product> products;

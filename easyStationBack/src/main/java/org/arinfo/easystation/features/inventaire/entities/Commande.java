@@ -20,6 +20,7 @@ public class Commande {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long commandeId;
+    @Column(unique = true)
     private String refCommande;
     private Date dateCommande;
     @Enumerated(EnumType.STRING)
@@ -34,8 +35,9 @@ public class Commande {
 
     @OneToOne
     private VenteCarburantDirect venteCarburantDirect;
-
+    @Column(unique = true)
     private String factureN;
+    @Column(unique = true)
     private String livraissonN;
     private String matCam;
     private String matChauf;

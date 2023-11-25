@@ -36,7 +36,7 @@
                         <mat-form-field appearance="outline">
                           <mat-label>Pompe</mat-label>
                           <mat-select formControlName="pompe" placeholder="Choose pompe" [(value)]="selectedPompe" (selectionChange)="onPompeChange($event.value)">
-                            <mat-option *ngFor="let data of pompes | async " value="{{data.pompeId}} {{data.nom}}">{{data.nom}} ({{data.indiceElectronique}})</mat-option>
+                            <mat-option *ngFor="let data of pompes | async " value="{{data.pompeId}} {{data.nom}}">{{data.nom}} ({{data.indiceMecanique}})</mat-option>
                           </mat-select>
                         </mat-form-field>
 

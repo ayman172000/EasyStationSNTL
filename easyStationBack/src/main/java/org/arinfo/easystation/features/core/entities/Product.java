@@ -24,11 +24,13 @@ public class Product {
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long idProduit;
+    @Column(unique = true)
     private String nom;
     private double cout;
     private double prix;
     private double remiseSntl;
     private String codeSntl;
+    @Column(unique = true)
     private String ref;
     private boolean service;
     @OneToMany(mappedBy = "product")

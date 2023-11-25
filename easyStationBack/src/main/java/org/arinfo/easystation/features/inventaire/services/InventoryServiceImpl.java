@@ -33,10 +33,7 @@ import org.arinfo.easystation.features.gestionServiceAuto.entities.PieceRechange
 import org.arinfo.easystation.features.gestionServiceAuto.exceptions.GestionServicesAutoException;
 import org.arinfo.easystation.features.gestionServiceAuto.mapper.GestionServiceAutoMapper;
 import org.arinfo.easystation.features.inventaire.dto.*;
-import org.arinfo.easystation.features.inventaire.dto.request.DetailsDepotageReq;
-import org.arinfo.easystation.features.inventaire.dto.request.OperationFournisseurRequest;
-import org.arinfo.easystation.features.inventaire.dto.request.SearchCommandeRequest;
-import org.arinfo.easystation.features.inventaire.dto.request.SearchFournisseurDTO;
+import org.arinfo.easystation.features.inventaire.dto.request.*;
 import org.arinfo.easystation.features.inventaire.dto.response.FournisseurPaginationDTO;
 import org.arinfo.easystation.features.inventaire.dto.response.OperationFournisseurResponse;
 import org.arinfo.easystation.features.inventaire.dto.response.StockPagination;
@@ -466,32 +463,53 @@ public class InventoryServiceImpl implements InventoryService {
         commandeRepo.save(ligneCommande.getCommande());
     }
     @Override
-    public void depoterCommandeCarburant(Long LigneId, Map<Long,Double> reservoirQte) throws InventaireException {
+    public void depoterCommandeCarburant(Long LigneId, List<ReservoirQte> reservoirQte) throws InventaireException {
         //recuperation ligne commande a depoter
         LigneCommande ligneCommande=ligneCommandeRepo.findById(LigneId).orElse(null);
         if(ligneCommande==null)
             throw new InventaireException("ligne commande not found");
-        for (Long key:reservoirQte.keySet())
+        for(ReservoirQte data:reservoirQte)
         {
             double resteCmd=ligneCommande.getQuantiteRecu()-
                     (ligneCommande.getQuantiteDepoter()+ligneCommande.getQuantiteVenduDirectement());
             System.out.println("rest du commande:"+resteCmd);
-            System.out.println("qte a depoter:"+reservoirQte.get(key));
-            if(reservoirQte.get(key)>resteCmd)
+            System.out.println("qte a depoter:"+data.getQte());
+            if(data.getQte()>resteCmd)
             {
                 throw new InventaireException("Qauntite a depoter est superieur a la quantite recu");
             }
-            Reservoir reservoir = reservoirRepo.findById(key).orElseThrow(() -> {
+            Reservoir reservoir = reservoirRepo.findById(data.getReservoirId()).orElseThrow(() -> {
                 return new InventaireException("reservoir not found");
             });
             double resteReservoir=reservoir.getCapacite()-reservoir.getQuantiteTheorique();
-            if(reservoirQte.get(key)>resteReservoir)
+            if(data.getQte()>resteReservoir)
                 throw new InventaireException("capacite de reservoir insufisante");
-            reservoir.setQuantiteTheorique(reservoir.getQuantiteTheorique()+reservoirQte.get(key));
+            reservoir.setQuantiteTheorique(reservoir.getQuantiteTheorique()+data.getQte());
             reservoirRepo.save(reservoir);
-            ligneCommande.setQuantiteDepoter((long) (ligneCommande.getQuantiteDepoter()+reservoirQte.get(key)));
+            ligneCommande.setQuantiteDepoter((long) (ligneCommande.getQuantiteDepoter()+ data.getQte()));
             ligneCommandeRepo.save(ligneCommande);
         }
+//        for (Long key:reservoirQte.keySet())
+//        {
+//            double resteCmd=ligneCommande.getQuantiteRecu()-
+//                    (ligneCommande.getQuantiteDepoter()+ligneCommande.getQuantiteVenduDirectement());
+//            System.out.println("rest du commande:"+resteCmd);
+//            System.out.println("qte a depoter:"+reservoirQte.get(key));
+//            if(reservoirQte.get(key)>resteCmd)
+//            {
+//                throw new InventaireException("Qauntite a depoter est superieur a la quantite recu");
+//            }
+//            Reservoir reservoir = reservoirRepo.findById(key).orElseThrow(() -> {
+//                return new InventaireException("reservoir not found");
+//            });
+//            double resteReservoir=reservoir.getCapacite()-reservoir.getQuantiteTheorique();
+//            if(reservoirQte.get(key)>resteReservoir)
+//                throw new InventaireException("capacite de reservoir insufisante");
+//            reservoir.setQuantiteTheorique(reservoir.getQuantiteTheorique()+reservoirQte.get(key));
+//            reservoirRepo.save(reservoir);
+//            ligneCommande.setQuantiteDepoter((long) (ligneCommande.getQuantiteDepoter()+reservoirQte.get(key)));
+//            ligneCommandeRepo.save(ligneCommande);
+//        }
         int dr=0;
         for(LigneCommande l:ligneCommande.getCommande().getLigneCommandes())
         {

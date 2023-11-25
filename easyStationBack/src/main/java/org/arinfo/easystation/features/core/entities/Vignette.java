@@ -2,10 +2,7 @@ package org.arinfo.easystation.features.core.entities;
 
 import lombok.*;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 
 @Entity
 @AllArgsConstructor
@@ -16,6 +13,7 @@ import javax.persistence.Id;
 public class Vignette {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(unique = true)
     private String NULERO_BON;//
     private String DATE_BON;
     private String MATRICULE;

@@ -17,6 +17,7 @@ public class Pompe {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long pompeId;
+    @Column(unique = true)
     private String nom;
     private double indiceMecanique;
     private double indiceElectronique;

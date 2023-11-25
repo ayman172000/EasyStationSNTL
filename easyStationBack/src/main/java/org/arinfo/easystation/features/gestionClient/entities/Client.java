@@ -21,12 +21,18 @@ public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long clientId;
+    @Column(unique = true)
     private String nomComplet;
     private RaisonSociale raisonSocial;
+    @Column(unique = true)
     private String ice;
+    @Column(unique = true)
     private String RC;
+    @Column(unique = true)
     private String identifiantFiscal;
+    @Column(unique = true)
     private String telephone;
+    @Column(unique = true)
     private String addresseMail;
     private String addresse;
     private String representantSte;

@@ -20,7 +20,9 @@ public class Voiture {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long voitureId;
+    @Column(unique = true)
     private String matricule;
+    @Column(unique = true)
     private String numeroChassis;
     private String model;
     private String marque;
