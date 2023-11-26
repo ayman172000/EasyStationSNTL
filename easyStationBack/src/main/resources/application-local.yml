@@ -1,0 +1,61 @@
+server:
+  port: 9090
+spring:
+  application:
+    name: easy-station
+  cloud:
+    kubernetes:
+      enabled: false
+      discovery:
+        enabled: false
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/easyStation}
+    username: postgres
+    password: admin
+    platform: POSTGRESSQL
+    driverClassName: org.postgresql.Driver
+  jpa:
+    generate-ddl: true
+    open-in-view: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  #        show_sql: true
+  #        use_sql_comments: true
+  #        format_sql: true
+  main:
+    allow-circular-references: true
+    allow-bean-definition-overriding: true
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+    cache: false
+logging:
+  level:
+    org.hibernate.SQL: INFO
+keycloak:
+  realm: easy_station
+  resource: easy_station
+  auth-server-url: http://localhost:8080
+  public-client: false
+  bearer-only: true
+  principal-attribute: name
+  ssl-required: none
+
+easy_station:
+  name: "@project.artifactId@"
+  description: "@project.description@"
+  build:
+    version: "@project.version@"
+    timestamp: "@maven.build.timestamp@"
+
+CheminStockageFileSntl: "/app/fileSntl"
+file_gabariPath: "/app/FACTURE_AGREMENT_SNTL_GABARI.xlsx"

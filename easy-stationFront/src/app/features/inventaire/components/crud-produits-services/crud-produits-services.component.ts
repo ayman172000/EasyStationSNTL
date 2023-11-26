@@ -92,9 +92,9 @@ export class CrudProduitsServicesComponent implements OnInit {
     this.submitted = true;
 
     // stop here if form is invalid
-    if (!this.formGroup.valid) {
+    if (!this.formGroup.valid || !this.typeProduct) {
       this.onInvalid();
-    } else if ( this.viewMode == ViewMode.UPDATE &&this.formGroup.valid) {
+    } else if ( this.viewMode == ViewMode.UPDATE && this.formGroup.valid) {
       this.onUpdate();
     } else if (this.viewMode == ViewMode.ADD && this.formGroup.valid) {
       this.onAdd();
