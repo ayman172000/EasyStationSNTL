@@ -40,7 +40,7 @@ export class CrudLigneCommandeComponent implements OnInit {
   ngOnInit(): void {
     if(this.typeCommande==="HUILE_PIECES")
     {
-      this.produit$=this.produitService.getListProduits().pipe(
+      this.produit$=this.produitService.getListProduitsForService().pipe(
         map(function (response) {
           return ({dataState: DataStateEnum.LOADED, data: response})
         }),

@@ -1,12 +1,12 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {PompeDTO, ReservoirDTO, SavePompeRequest} from "../../../../core/models/gestion-carburant.model";
+import {PompeDTO} from "../../../../core/models/gestion-carburant.model";
 import {ViewMode} from "../../../../core/models/viewMode.model";
-import {catchError, first, map, Observable, of, startWith} from "rxjs";
-import {AppDataState,DataStateEnum} from "../../../../core/state/state";
+import {catchError, map, Observable, of, startWith} from "rxjs";
+import {AppDataState, DataStateEnum} from "../../../../core/state/state";
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {UtilsService} from "../../../../core/services/utils.service";
 import {NbWindowRef} from "@nebular/theme";
-import {Product, saveProductRequest} from "../../../../core/models/inventaire.model";
+import {Product} from "../../../../core/models/inventaire.model";
 import {ProduitServiceService} from "../../services/produit-service.service";
 import {GestionFournisseurService} from "../../services/gestion-fournisseur.service";
 import {FournisseurDTO} from "../../../../core/models/inventoty.model";
@@ -90,11 +90,14 @@ export class CrudProduitsServicesComponent implements OnInit {
 
   onSubmit() {
     this.submitted = true;
-
+    if(!this.typeProduct && this.viewMode==ViewMode.ADD) {
+      this.onInvalid()
+    }
     // stop here if form is invalid
-    if (!this.formGroup.valid || !this.typeProduct) {
+    if (!this.formGroup.valid ) {
       this.onInvalid();
     } else if ( this.viewMode == ViewMode.UPDATE && this.formGroup.valid) {
+      console.log("update")
       this.onUpdate();
     } else if (this.viewMode == ViewMode.ADD && this.formGroup.valid) {
       this.onAdd();

@@ -520,7 +520,16 @@ public class InventoryServiceImpl implements InventoryService {
             ligneCommande.getCommande().setEtatCommande(EtatCommande.LIVREE);
         if((ligneCommande.getQuantiteDepoter()+ligneCommande.getQuantiteVenduDirectement())
                 == ligneCommande.getQuantiteRecu())
+        {
             ligneCommande.setLoocked(true);
+            operationFournisseurRepo.save(OperationFournisseur.builder().
+                    fournisseurId(ligneCommande.getCommande().getFournisseur().getFournisseurId())
+                    .type(typeOperationDC.CREDIT)
+                    .montant(ligneCommande.getProduct().getCout()*ligneCommande.getQuantiteRecu())
+                    .date(new Date())
+                    .typePaiement(TypePaiement.CLIENT_EN_COMPTE)
+                    .build());
+        }
         ligneCommandeRepo.save(ligneCommande);
         commandeRepo.save(ligneCommande.getCommande());
 
