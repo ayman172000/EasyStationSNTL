@@ -16,6 +16,8 @@ import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
+import java.text.DecimalFormat;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -75,7 +77,10 @@ public class ExcelGenrator {
                 row = sheet.getRow(0); // Par exemple, accédez à la ligne 6 (commence à 0)
                 cell = row.getCell(6); // Accédez à la cellule A6
                 Date date = new Date();
-                cell.setCellValue("DATE FACTURE " + date.getDate() + "/" + date.getMonth() + "/" + date.getYear());
+                LocalDate localDate=LocalDate.now();
+            SimpleDateFormat dateFormater=new SimpleDateFormat("dd/MM/yyyy");
+
+                cell.setCellValue("DATE FACTURE " + dateFormater.format(new Date()));
 
                 row = sheet.getRow(1); // Par exemple, accédez à la ligne 6 (commence à 0)
                 cell = row.getCell(3); // Accédez à la cellule A6
@@ -125,10 +130,10 @@ public class ExcelGenrator {
                                 cell.setCellValue(vignettes.get(k).getMONTANT_BRUT());
                                 break;
                             case (8):
-                                cell.setCellValue(vignettes.get(k).getREMISE());
+                                cell.setCellValue(vignettes.get(k).getMONTANT_BRUT()*vignettes.get(k).getREMISE());
                                 break;
                             case (9):
-                                cell.setCellValue(vignettes.get(k).getMONTANT_NET());
+                                cell.setCellValue(vignettes.get(k).getMONTANT_BRUT()-(vignettes.get(k).getMONTANT_BRUT()*vignettes.get(k).getREMISE()));
                                 break;
                             case (10):
                                 cell.setCellValue(vignettes.get(k).getMONTANT_VIGNETTE());
@@ -230,7 +235,7 @@ public class ExcelGenrator {
                 double montant=0;
             for(int i=0;i<vignettes.size();i++)
             {
-                 montant=montant+(vignettes.get(i).getMONTANT_BRUT());
+                 montant=montant+(vignettes.get(i).getMONTANT_BRUT()-(vignettes.get(i).getMONTANT_BRUT()*vignettes.get(i).getREMISE()));
                 //TODO GET FROM APPS CONST
                 String value1 = "0";
                 String value2 = params.getNumeroAgrementSntl();
@@ -238,7 +243,9 @@ public class ExcelGenrator {
                 //2021-12-06
                 String value4 = vignettes.get(i).getDATE_BON().substring(5,7) + vignettes.get(i).getDATE_BON().substring(0, 4);
                 String value = vignettes.get(i).getDATE_BON().substring(8,10)+vignettes.get(i).getDATE_BON().substring(5,7) + vignettes.get(i).getDATE_BON().substring(0, 4);
-                String value5 = addLeadingZeros(vignettes.get(i).getMATRICULE(),8);
+                String matriculeAlphabet=vignettes.get(i).getMATRICULE().substring(0, 1);
+                String value5 = addLeadingZeros(vignettes.get(i).getMATRICULE().substring(1,vignettes.get(i).getMATRICULE().length()),8);
+                value5=matriculeAlphabet+value5;
                 String value6 = addLeadingZeros(vignettes.get(i).getNULERO_BON(), 8);
                 String value7 = vignettes.get(i).getPRODUIT();
                 String value8 = addLeadingZeros(String.valueOf((int)(vignettes.get(i).getQUANTITE()*100)),6);
@@ -264,7 +271,9 @@ public class ExcelGenrator {
             }
 
             writer.write("1"+params.getNumeroAgrementSntl()+addLeadingZeros(numeroFacture.toString(), 6)+addLeadingZeros(LocalDate.now().getMonthValue()+"",2)+""+LocalDate.now().getYear()+"\t\t\t\t\t\t\t\t\t\t");
-            writer.write("00000000108989");
+            DecimalFormat df = new DecimalFormat("#.##");
+            String formatted = df.format(montant);
+            writer.write(addLeadingZeros(String.valueOf(Double.valueOf(formatted)*100).substring(0,String.valueOf(Double.valueOf(formatted)*100).length()-2),15));
             //writer.write(addLeadingZeros(String.valueOf(montant),14));
             // Écrivez du contenu dans le fichier
 

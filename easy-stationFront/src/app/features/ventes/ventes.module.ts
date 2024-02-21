@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {SharedModule} from "../../_shared/shared/shared.module";
 import { FicheVenteComponent } from './views/fiche-vente/fiche-vente.component';
-import {NbContextMenuModule, NbStepperModule} from "@nebular/theme";
+import {NbContextMenuModule, NbStepperModule, NbTabsetModule} from "@nebular/theme";
 import { SortiePompesComponent } from './views/sortie-pompes/sortie-pompes.component';
 import { VenteDirectComponent } from './views/vente-direct/vente-direct.component';
 import { FacturesComponent } from './views/factures/factures.component';
@@ -50,6 +50,7 @@ import { DialogNumberFactureComponent } from './components/dialog-number-facture
         SharedModule,
         NbContextMenuModule,
         Ng2SmartTableModule,
+        NbTabsetModule,
     ]
 })
 export class VentesModule { }

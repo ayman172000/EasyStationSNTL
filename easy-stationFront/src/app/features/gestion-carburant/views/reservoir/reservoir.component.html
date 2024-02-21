@@ -20,7 +20,7 @@
                 <div class="col-md-6">
                   <div class="circle">
                     <div class="fill" [style.background-color]="calculateCircleColor((reservoir.quantiteTheorique/reservoir.capacite)*100)" [style.transform]="'translateY(' + (100 - (reservoir.quantiteTheorique/reservoir.capacite)*100) + '%)'"></div>
-                    <div class="content">{{ reservoir.quantiteTheorique }} L - {{ (reservoir.quantiteTheorique/reservoir.capacite)*100 }}%</div>
+                    <div class="content">{{ reservoir.quantiteTheorique }} L - {{ (reservoir.quantiteTheorique/reservoir.capacite)*100 | number:'0.2'}}%</div>
                   </div>
                 </div>
                 <div class="col-md-6 mt-2">

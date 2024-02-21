@@ -9,87 +9,86 @@
       </nb-card-header>
       <nb-card-body>
         <form [formGroup]="formParam" (ngSubmit)="updateOrAddParam()" method="post">
-          <div class="container">
-            <div class="row">
-              <div class="col-md-6">
-                <label><h3>Nom du station:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Nom du station</mat-label>
-                  <input matInput placeholder="Nom du station" formControlName="nom">
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <label><h3>Responsabilité civile(RC):</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Responsabilité civile(RC)</mat-label>
-                  <input matInput placeholder="Responsabilité civile" formControlName="rc">
-                </mat-form-field>
-              </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label><h3>Nom du station:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Nom du station</mat-label>
+                <input matInput placeholder="Nom du station" formControlName="nom">
+              </mat-form-field>
             </div>
-            <div class="row">
-              <div class="col-md-6">
-                <label><h3>Patente:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Patente</mat-label>
-                  <input matInput placeholder="Patente" formControlName="patente">
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <label><h3>CNSS N°:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>CNSS N°</mat-label>
-                  <input matInput placeholder="CNSS" formControlName="cnss">
-                </mat-form-field>
-              </div>
+            <div class="col-md-6">
+              <label><h3>Responsabilité civile(RC):</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Responsabilité civile(RC)</mat-label>
+                <input matInput placeholder="Responsabilité civile" formControlName="rc">
+              </mat-form-field>
             </div>
-            <div class="row">
-              <div class="col-md-6">
-                <label><h3>ICE:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>ICE</mat-label>
-                  <input matInput placeholder="ICE" formControlName="ice">
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <label><h3>Identifiant fiscal:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Identifiant fiscal:</mat-label>
-                  <input matInput placeholder="Identifiant fiscal" formControlName="identifinatFiscal">
-                </mat-form-field>
-              </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label><h3>Patente:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Patente</mat-label>
+                <input matInput placeholder="Patente" formControlName="patente">
+              </mat-form-field>
             </div>
-            <div class="row">
-              <div class="col-md-6">
-                <label><h3>Compte bancaire:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Compte bancaire</mat-label>
-                  <input matInput placeholder="127 144 21211 35397190004 31 OUVERT A LA BANQUE POPULAIRE FES TAZA AGENCE MISSOUR"
-                         formControlName="compteBancaire" type="text">
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <label><h3>Siege social:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Siege social</mat-label>
-                  <input matInput placeholder="Siege social" formControlName="siege" type="text">
-                </mat-form-field>
-              </div>
+            <div class="col-md-6">
+              <label><h3>CNSS N°:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>CNSS N°</mat-label>
+                <input matInput placeholder="CNSS" formControlName="cnss">
+              </mat-form-field>
             </div>
-            <div class="row">
-              <div class="col-md-6">
-                <label><h3>Fax/Fix:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Fax/Fix</mat-label>
-                  <input matInput placeholder="Fax/fix" formControlName="fixe" type="tel">
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <label><h3>Telephone Mobile:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Telephone Mobile</mat-label>
-                  <input matInput placeholder="Mobile" formControlName="telephone" type="tel">
-                </mat-form-field>
-              </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label><h3>ICE:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>ICE</mat-label>
+                <input matInput placeholder="ICE" formControlName="ice">
+              </mat-form-field>
+            </div>
+            <div class="col-md-6">
+              <label><h3>Identifiant fiscal:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Identifiant fiscal:</mat-label>
+                <input matInput placeholder="Identifiant fiscal" formControlName="identifinatFiscal">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label><h3>Compte bancaire:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Compte bancaire</mat-label>
+                <input matInput
+                       placeholder="127 144 21211 35397190004 31 OUVERT A LA BANQUE POPULAIRE FES TAZA AGENCE MISSOUR"
+                       formControlName="compteBancaire" type="text">
+              </mat-form-field>
+            </div>
+            <div class="col-md-6">
+              <label><h3>Siege social:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Siege social</mat-label>
+                <input matInput placeholder="Siege social" formControlName="siege" type="text">
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <label><h3>Fax/Fix:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Fax/Fix</mat-label>
+                <input matInput placeholder="Fax/fix" formControlName="fixe" type="tel">
+              </mat-form-field>
+            </div>
+            <div class="col-md-6">
+              <label><h3>Telephone Mobile:</h3></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Telephone Mobile</mat-label>
+                <input matInput placeholder="Mobile" formControlName="telephone" type="tel">
+              </mat-form-field>
             </div>
           </div>
           <div class="row">

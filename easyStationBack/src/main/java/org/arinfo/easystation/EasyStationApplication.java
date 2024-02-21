@@ -17,7 +17,6 @@ import org.arinfo.easystation.security.entities.AppRole;
 import org.arinfo.easystation.security.entities.AppUser;
 import org.arinfo.easystation.security.service.AccountService;
 import org.arinfo.easystation.utils.services.ConverterChiffreToLettre;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -38,7 +37,7 @@ public class EasyStationApplication extends SpringBootServletInitializer {
     }
 
     public static void main(String[] args) {
-        LocalDate givenDate = LocalDate.of(2023, 12, 31);
+        LocalDate givenDate = LocalDate.of(2024, 12, 31);
         LocalDate currentDate = LocalDate.now();
         if(currentDate.isBefore(givenDate))
         {

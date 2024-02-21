@@ -1,495 +1,954 @@
 <nb-card>
+  <nb-card-header>Fiche de vente journaliere</nb-card-header>
   <nb-card-body>
-    <nb-stepper orientation="horizontal">
-      <nb-step [label]="labelOne">
-        <ng-template #labelOne>Sorties Pompes</ng-template>
+    <nb-tabset>
+      <nb-tab tabTitle="Sortie Pompes">
+        <fieldset>
+          <legend><strong>Ilot 1</strong></legend>
+          <hr>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 1</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput shape="semi-round">
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 2</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 3</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 4</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+        </fieldset>
+        <fieldset>
+          <legend><strong>Ilot 2</strong></legend>
+          <hr>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 1</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput class="w-auto">
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 2</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 3</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 4</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+        </fieldset>
+        <fieldset>
+          <legend><strong>Ilot 3</strong></legend>
+          <hr>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 1</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput class="w-auto">
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 2</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 3</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+          <form action="#">
+            <div class="d-flex justify-content-center">
+              <fieldset>
+                <legend>Pompe 4</legend>
+                <div class="form-group mt-2">
+                  <label for="oldIndice" class="m-1">Ancien index : </label>
+                  <input type="text" value="25363" id="oldIndice" nbInput>
+                  <label for="newIndex" class="m-1">Nouveau index : </label>
+                  <input type="text" value="25363" id="newIndex" nbInput>
+                  <label for="ecart" class="m-1">Ecart : </label>
+                  <input type="text" value="25363" id="ecart" nbInput>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+        </fieldset>
+      </nb-tab>
+      <nb-tab tabTitle="Huiles et pieces">
+        <div class="row">
+          <nb-card class="col-6">
+            <nb-card-header>Espace de saisie</nb-card-header>
+            <nb-card-body>
+              <form>
+                <input nbInput shape="semi-round" type="text" placeholder="Employée" fullWidth class="m-2">
+                <input nbInput shape="semi-round" type="" placeholder="Client" fullWidth class="m-2">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" formControlName="operationType" value="DEBIT">
+                  <label class="form-check-label">DEBIT:</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" formControlName="operationType" value="CREDIT">
+                  <label class="form-check-label">CREDIT:</label>
+                </div>
+                <input nbInput shape="semi-round" type="text" placeholder="Type de reglement" fullWidth class="m-2">
+                <input nbInput shape="semi-round" type="" placeholder="Depot" fullWidth class="m-2">
+                <input nbInput shape="semi-round" type="" placeholder="Produit" fullWidth class="m-2">
+                <input nbInput shape="semi-round" type="number" placeholder="Quantite" fullWidth class="m-2">
+              </form>
+            </nb-card-body>
+          </nb-card>
+          <nb-card class="col-6">
+            <nb-card-header>Listes des ventes</nb-card-header>
+            <nb-card-body>
+              <table class="table">
+                <thead>
+                <tr class="bg-primary fw-bold text-light border border-primary">
+                  <td class=" p-3 border border-end-white">Employée</td>
+                  <td class=" p-3 border border-end-white">Client</td>
+                  <td class=" p-3 border border-end-white">D/C</td>
+                  <td class=" p-3 border border-end-white">Depot</td>
+                  <td class=" p-3 border border-end-white">Produit</td>
+                  <td class=" p-3 border border-end-white">Quantite</td>
+                  <td class=" p-3 border border-end-white">Total</td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="text-truncate">
+                  <td class="px-1">AHMED BENASSOU</td>
+                  <td class="px-1">AYMAN RAHMANI</td>
+                  <td class="px-1">Debit</td>
+                  <td class="px-1">Magasin 1</td>
+                  <td class="px-1">Quartz 4000 xt</td>
+                  <td class="px-1">1 unite</td>
+                  <td class="px-1">500 MAD</td>
+                </tr>
+                </tbody>
+              </table>
+            </nb-card-body>
+          </nb-card>
+        </div>
+      </nb-tab>
+      <nb-tab tabTitle="Bilan en matierre">
+        <hr>
+        <form action="#">
+          <fieldset>
+            <legend>Reservoir 1</legend>
+            <div class="form-group mt-2">
+              <label for="qteReel" class="m-1">Qte reel : </label>
+              <input type="text" value="25363" id="qteReel" nbInput shape="semi-round">
+              <label for="qtethr" class="m-1">Qte theorique : </label>
+              <input type="text" value="25363" id="qtethr" nbInput>
+              <label for="ecart" class="m-1">Ecart : </label>
+              <input type="text" value="25363" id="ecart" nbInput>
+            </div>
+          </fieldset>
+        </form>
+        <hr>
+        <form action="#">
+          <fieldset>
+            <legend>Reservoir 2</legend>
+            <div class="form-group mt-2">
+              <label for="qteReel" class="m-1">Qte reel : </label>
+              <input type="text" value="25363" id="qteReel" nbInput shape="semi-round">
+              <label for="qtethr" class="m-1">Qte theorique : </label>
+              <input type="text" value="25363" id="qtethr" nbInput>
+              <label for="ecart" class="m-1">Ecart : </label>
+              <input type="text" value="25363" id="ecart" nbInput>
+            </div>
+          </fieldset>
+        </form>
+        <hr>
+        <form action="#">
+          <fieldset>
+            <legend>Reservoir 3</legend>
+            <div class="form-group mt-2">
+              <label for="qteReel" class="m-1">Qte reel : </label>
+              <input type="text" value="25363" id="qteReel" nbInput shape="semi-round">
+              <label for="qtethr" class="m-1">Qte theorique : </label>
+              <input type="text" value="25363" id="qtethr" nbInput>
+              <label for="ecart" class="m-1">Ecart : </label>
+              <input type="text" value="25363" id="ecart" nbInput>
+            </div>
+          </fieldset>
+        </form>
+        <hr>
+        <form>
+          <fieldset>
+            <legend>Reservoir 4</legend>
+            <div class="form-group mt-2">
+              <label for="qteReel" class="m-1">Qte reel : </label>
+              <input type="text" value="25363" id="qteReel" nbInput shape="semi-round">
+              <label for="qtethr" class="m-1">Qte theorique : </label>
+              <input type="text" value="25363" id="qtethr" nbInput>
+              <label for="ecart" class="m-1">Ecart : </label>
+              <input type="text" value="25363" id="ecart" nbInput>
+            </div>
+          </fieldset>
+        </form>
+        <hr>
+      </nb-tab>
+      <nb-tab tabTitle="Situation Clientele">
+        <div class="row">
+          <nb-card class="col-6">
+            <nb-card-header>Espace de saisie</nb-card-header>
+            <nb-card-body>
+              <form>
+                <input nbInput shape="semi-round" type="text" placeholder="Employée" fullWidth class="m-2">
+                <input nbInput shape="semi-round" type="" placeholder="Client" fullWidth class="m-2">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" formControlName="operationType" value="DEBIT">
+                  <label class="form-check-label">DEBIT:</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" formControlName="operationType" value="CREDIT">
+                  <label class="form-check-label">CREDIT:</label>
+                </div>
+                <input nbInput shape="semi-round" type="text" placeholder="Type de reglement" fullWidth class="m-2">
+                <input nbInput shape="semi-round" type="number" placeholder="Montant" fullWidth class="m-2">
+              </form>
+            </nb-card-body>
+          </nb-card>
+          <nb-card class="col-6">
+            <nb-card-header>Listes des ventes</nb-card-header>
+            <nb-card-body>
+              <table class="table">
+                <thead>
+                <tr class="bg-primary fw-bold text-light border border-primary">
+                  <td class=" p-3 border border-end-white">Employée</td>
+                  <td class=" p-3 border border-end-white">Client</td>
+                  <td class=" p-3 border border-end-white">D/C</td>
+                  <td class=" p-3 border border-end-white">Montant</td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="text-truncate">
+                  <td class="px-1">AHMED BENASSOU</td>
+                  <td class="px-1">AYMAN RAHMANI</td>
+                  <td class="px-1">Debit</td>
+                  <td class="px-1">500 MAD</td>
+                </tr>
+                <tr class="text-truncate">
+                  <td class="px-1">AHMED BENASSOU</td>
+                  <td class="px-1">AYMAN RAHMANI</td>
+                  <td class="px-1">Credit</td>
+                  <td class="px-1">500 MAD</td>
+                </tr>
+                </tbody>
+              </table>
+            </nb-card-body>
+          </nb-card>
+        </div>
+      </nb-tab>
+      <nb-tab tabTitle="Caisses">
         <nb-card>
-          <nb-card-header>Sortie pompes</nb-card-header>
+          <nb-card-header>Huiles et carburant</nb-card-header>
           <nb-card-body>
-            <div class="container ">
-              <div class="row">
-                <div class="col col-md-6">
-                  <div class="card">
-                    <div class="card-header">NB : assurez-vous que vos données sont écrites correctement</div>
-                    <div class="card-body">
-                      <form [formGroup]="sortiePompeFrom">
-                        <mat-form-field appearance="outline">
-                          <mat-label>Pompiste</mat-label>
-                          <mat-select formControlName="pompiste" placeholder="Choose pompiste">
-                            <mat-option *ngFor="let data of pompistes | async" value="{{data.id}} {{data.nom}}">{{data.nom}} {{data.prenom}}</mat-option>
-                          </mat-select>
-                        </mat-form-field>
-                        <mat-form-field appearance="outline" hidden="true">
-                          <mat-label>Pompiste</mat-label>
-                          <mat-select formControlName="pompisteName" placeholder="Choose pompiste">
-                            <mat-option *ngFor="let data of pompistes | async" value="{{data.nom}} {{data.prenom}}"></mat-option>
-                          </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field appearance="outline" hidden="true">
-                          <mat-label>Pompiste</mat-label>
-                          <mat-select formControlName="pompeName" placeholder="Choose pompiste">
-                            <mat-option *ngFor="let data of pompes | async" value="{{data.nom}}"></mat-option>
-                          </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field appearance="outline">
-                          <mat-label>Pompe</mat-label>
-                          <mat-select formControlName="pompe" placeholder="Choose pompe" [(value)]="selectedPompe" (selectionChange)="onPompeChange($event.value)">
-                            <mat-option *ngFor="let data of pompes | async " value="{{data.pompeId}} {{data.nom}}">{{data.nom}} ({{data.indiceMecanique}})</mat-option>
-                          </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field appearance="outline">
-                          <mat-label>Indice Electronique</mat-label>
-                          <input formControlName="IndiceEle" type="number" matInput placeholder="Indice Electronique" (keyup)="onKey($event)">
-                          <mat-hint *ngIf="selectedPompe">Ecart: {{ecart}} </mat-hint>
-                        </mat-form-field>
-                        <button mat-raised-button color="primary" (click)="prepareSortiesPompes()">Valider</button>
-                      </form>
-                    </div>
-                  </div>
-                </div>
-                <div class="col col-md-6" *ngIf="sortiePompeRequest.length!=0">
-                  <div class="card" >
-                    <div class="card-header">List Sortie Pompes</div>
-                    <div class="card-body">
-                      <table class="table table-bordered">
-                        <thead>
-                        <tr>
-                          <th scope="col">Pompiste</th>
-                          <th scope="col">Pompe</th>
-                          <th scope="col">indice</th>
-                          <th scope="col">Action</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr *ngFor="let data of sortiePompeRequest">
-                          <td>{{(data.pompisteId).substring(2,data.pompisteId.length)}}</td>
-                          <td>{{(data.pompeId).substring(2,data.pompeId.length)}}</td>
-                          <td>{{(data.indice)}}</td>
-                          <td>
-                            <nb-icon
-                              icon="delete-bin-5-fill"
-                              style="color: red; cursor: pointer"
-                              (click)="handleDeleteSPRow(data)"
-                            ></nb-icon>
-                          </td>
-                        </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
+            <div class="row d-flex justify-content-between">
+              <div class="col-md-4 col-lg-3 col-sm-6">
+                <fieldset>
+                  <legend><strong>Ilot 1</strong></legend>
+                </fieldset>
+              </div>
+              <div class="col-md-4 col-lg-3 col-sm-6">
+                <fieldset>
+                  <legend><strong>Ilot 1</strong></legend>
+                </fieldset>
+              </div>
+              <div class="col-md-4 col-lg-3 col-sm-6">
+                <fieldset>
+                  <legend><strong>Ilot 1</strong></legend>
+                </fieldset>
+              </div>
+              <div class="col-md-4 col-lg-3 col-sm-6">
+                <fieldset>
+                  <legend><strong>Ilot 1</strong></legend>
+                </fieldset>
               </div>
             </div>
           </nb-card-body>
         </nb-card>
-        <button nbButton disabled nbStepperNext>prev</button>
-        <button nbButton nbStepperNext>next</button>
-      </nb-step>
-      <nb-step [label]="labelTwo">
-        <ng-template #labelTwo>Vente Huile et Pieces</ng-template>
         <nb-card>
-          <nb-card-header>Vente Directe Huile</nb-card-header>
+          <nb-card-header>Services</nb-card-header>
           <nb-card-body>
-            <div class="container ">
-              <div class="row">
-                <div class="col col-md-6">
-                  <div class="card">
-                    <div class="card-header">NB : assurez-vous que vos données sont écrites correctement</div>
-                    <div class="card-body">
-                      <form [formGroup]="venteDirectFrom">
-                        <mat-form-field appearance="outline">
-                          <mat-label>Employee</mat-label>
-                          <mat-select  formControlName="employe" placeholder="Choose employe">
-                            <mat-option *ngFor="let data of pompistes | async" [value]="data.id">{{data.nom}} {{data.prenom}}({{data.id}})</mat-option>
-                          </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field appearance="outline">
-                          <mat-label>Compte Client</mat-label>
-                          <mat-select  formControlName="Compte" placeholder="Choose client account">
-                            <mat-option *ngFor="let acc of account | async" [value]="acc.compteId">{{acc.client.nomComplet}}({{acc.compteId}})</mat-option>
-                          </mat-select>
-                        </mat-form-field>
-
-                        <div class="form-check form-check-inline">
-                          <input class="form-check-input" type="radio" formControlName="operationType" value="DEBIT">
-                          <label class="form-check-label">DEBIT:</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                          <input class="form-check-input" type="radio" formControlName="operationType" value="CREDIT">
-                          <label class="form-check-label">CREDIT:</label>
-                        </div>
-
-                        <mat-form-field appearance="outline">
-                          <mat-label>type de Reglement</mat-label>
-                          <mat-select  formControlName="typePaiment" placeholder="Choose type of pay">
-                            <!--<mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="ESPECES">ESPECES</mat-option>-->
-                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="CARTE_GICHET">CARTE_GICHET</mat-option>
-                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'"value="CARTE_FIDELITE">CARTE_FIDELITE</mat-option>
-                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="CHEQUE">CHEQUE</mat-option>
-                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="VIGNETTE">VIGNETTE</mat-option>
-                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="ESPECES">ESPECES</mat-option>
-                            <mat-option *ngIf="venteDirectFrom.value.operationType=='DEBIT'" value="CLIENT_EN_COMPTE">CLIENT_EN_COMPTE</mat-option>
-                          </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field appearance="outline">
-                          <mat-label>Depot</mat-label>
-                          <mat-select formControlName="depot" placeholder="Choose Depot" [(value)]="selectedDepot" (selectionChange)="onDepotChange($event.value)">
-                            <mat-option *ngFor="let data of depot | async" value="{{data.depotId}}    {{data.address}}">{{data.address}}</mat-option>
-                          </mat-select>
-                        </mat-form-field>
-                        <mat-form-field appearance="outline" *ngIf="selectedDepot">
-                          <mat-label>Produit</mat-label>
-                          <mat-select formControlName="produit" placeholder="Choose Product">
-                            <mat-option *ngFor="let data of produit | async" value="{{data.product.idProduit}}   {{data.product.nom}}">{{data.product.nom}} (il reste {{data.quantite}} unitée(s))</mat-option>
-                          </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field appearance="outline" *ngIf="selectedDepot">
-                          <mat-label>Quantite</mat-label>
-                          <input formControlName="qte" type="number" matInput placeholder="Quantite">
-                        </mat-form-field>
-                        <button mat-raised-button color="primary" (click)="prepareVenteHuilePieceDirect()">Valider</button>
-                      </form>
-                    </div>
-                  </div>
-                </div>
-                <div class="col col-md-6" *ngIf="venteHuileRequestLocal.length!=0">
-                  <div class="card">
-                    <div class="card-header">List Vente</div>
-                    <div class="card-body">
-                      <table class="table table-bordered">
-                        <thead>
-                        <tr>
-                          <th scope="col">employe</th>
-                          <th scope="col">client</th>
-                          <th scope="col">depot</th>
-                          <th scope="col">Produit</th>
-                          <th scope="col">quantite</th>
-                          <th scope="col">Action</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr *ngFor="let data of venteHuileRequestLocal">
-                          <td>{{data.employeId}}</td>
-                          <td>{{data.compteId}}</td>
-                          <td>{{(data.depotId).substring(5,data.depotId.length)}}</td>
-                          <td>{{(data.productId).substring(4,data.productId.length)}}</td>
-                          <td>{{data.quantite}}</td>
-                          <td>
-                            <nb-icon
-                              icon="delete-bin-5-fill"
-                              style="color: red; cursor: pointer"
-                              (click)="handleDeleteVHRow(data)"
-                            ></nb-icon>
-                          </td>
-                        </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </nb-card-body>
         </nb-card>
-        <button nbButton nbStepperPrevious>prev</button>
-        <button nbButton nbStepperNext>next</button>
-      </nb-step>
-      <nb-step label="Bilan en matierre">
         <nb-card>
-          <nb-card-header>Bilan En matiere (NB : assurez-vous que vos données sont écrites correctement)</nb-card-header>
+          <nb-card-header>Avances / Depenses Employées</nb-card-header>
           <nb-card-body>
-            <div class="container ">
-              <div class="row">
-                <div class="col col-md-6">
-                  <form [formGroup]="BilanForm">
-                    <mat-form-field appearance="outline">
-                      <mat-label>Reservoir</mat-label>
-                      <mat-select formControlName="reservoir" placeholder="Choose reservoir">
-                        <mat-option *ngFor="let data of reservoirs | async" value="{{data.reservoirId}} {{data.nom}}">{{data.nom}}</mat-option>
-                      </mat-select>
-                    </mat-form-field>
-                    <mat-form-field appearance="outline">
-                      <mat-label>Quantite Reel</mat-label>
-                      <input formControlName="quantiteReel" type="number" matInput placeholder="Quantite Reel">
-                    </mat-form-field>
-                    <button mat-raised-button color="primary" (click)="prepareBilan()">Valider</button>
-                  </form>
-                </div>
-                <div class="col col-md-6" *ngIf="bilanEnMatReq.length!=0">
-                  <div class="card">
-                    <div class="card-header">List des mesures</div>
-                    <div class="card-body">
-                      <table class="table table-bordered">
-                        <thead>
-                        <tr>
-                          <th scope="col">Reservoir</th>
-                          <th scope="col">Quantite Reel</th>
-                          <th scope="col">Action</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr *ngFor="let data of bilanEnMatReq">
-                          <td>{{(data.reservoirId).substring(2,data.reservoirId.length)}}</td>
-                          <td>{{(data.quantiteReel)}}</td>
-                          <td>
-                            <nb-icon
-                              icon="delete-bin-5-fill"
-                              style="color: red; cursor: pointer"
-                              (click)="handleDeleteBMRow(data)"
-                            ></nb-icon>
-                          </td>
-                        </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </nb-card-body>
         </nb-card>
-        <button nbButton nbStepperPrevious>prev</button>
-        <button nbButton nbStepperNext>next</button>
-      </nb-step>
-      <nb-step [label]="labelFour">
-        <ng-template #labelFour>Operations Clients</ng-template>
-        <div class="container ">
-          <div class="row">
-            <div class="col col-md-6">
-              <div class="card">
-                <div class="card-header">Operation client (NB : assurez-vous que vos données sont écrites correctement)</div>
-                <div class="card-body">
-                  <form [formGroup]="operationFrom">
-
-                    <mat-form-field appearance="outline">
-                      <mat-label>Employee</mat-label>
-                      <mat-select  formControlName="employe" placeholder="Choose employe">
-                        <mat-option *ngFor="let data of pompistes | async" [value]="data.id">{{data.nom}} {{data.prenom}}({{data.id}})</mat-option>
-                      </mat-select>
-                    </mat-form-field>
-
-                    <mat-form-field appearance="outline">
-                      <mat-label>Compte Client</mat-label>
-                      <mat-select  formControlName="Compte" placeholder="Choose client account">
-                        <mat-option *ngFor="let acc of account | async" [value]="acc.compteId">{{acc.client.nomComplet}}({{acc.compteId}})</mat-option>
-                      </mat-select>
-                    </mat-form-field>
-
-                    <div class="form-check form-check-inline">
-                      <input class="form-check-input" type="radio" formControlName="operationType" value="DEBIT">
-                      <label class="form-check-label">DEBIT:</label>
-                    </div>
-                    <div class="form-check form-check-inline">
-                      <input class="form-check-input" type="radio" formControlName="operationType" value="CREDIT">
-                      <label class="form-check-label">CREDIT:</label>
-                    </div>
-
-                    <mat-form-field appearance="outline">
-                      <mat-label>type de Reglement</mat-label>
-                      <mat-select  formControlName="typePaiment" placeholder="Choose type of pay">
-                        <!--<mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="ESPECES">ESPECES</mat-option>-->
-                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="CARTE_GICHET">CARTE_GICHET</mat-option>
-                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'"value="CARTE_FIDELITE">CARTE_FIDELITE</mat-option>
-                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="CHEQUE">CHEQUE</mat-option>
-                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="VIGNETTE">VIGNETTE</mat-option>
-                        <mat-option *ngIf="operationFrom.value.operationType=='DEBIT'" value="CLIENT_EN_COMPTE">CLIENT_EN_COMPTE</mat-option>
-                      </mat-select>
-                    </mat-form-field>
-
-                    <mat-form-field appearance="outline" >
-                      <mat-label>Montant</mat-label>
-                      <input formControlName="amount" matInput placeholder="Montant" type="number">
-                    </mat-form-field>
-
-                    <mat-form-field appearance="outline" >
-                      <mat-label>Description</mat-label>
-                      <input formControlName="description" matInput placeholder="description">
-                    </mat-form-field>
-
-
-                    <div class="d-grid mb-3">
-                      <button class="btn btn-success" (click)="addOperation()">Ajouter</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            </div>
-            <div class="col col-md-6" *ngIf="tabOperation.length!=0">
-              <div class="card">
-                <div class="card-header">List Operations</div>
-                <div class="card-body">
-                  <table class="table table-bordered">
-                    <thead>
-                    <tr>
-                      <th scope="col">Compte N°</th>
-                      <th scope="col">Employe N°</th>
-                      <th scope="col">Type de paiement</th>
-                      <th scope="col">Montant</th>
-                      <th scope="col">Description</th>
-                      <th scope="col">Action</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr *ngFor="let data of tabOperation">
-                      <td>{{data.compteId}}</td>
-                      <td>{{data.employeId}}</td>
-                      <td>{{data.typePaiement}}</td>
-                      <td>{{data.montant}}</td>
-                      <td>{{data.description}}</td>
-                      <td>
-                        <nb-icon
-                          icon="delete-bin-5-fill"
-                          style="color: red; cursor: pointer"
-                          (click)="handleDeleteRow(data)"
-                        ></nb-icon>
-                      </td>
-                    </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <button nbButton nbStepperPrevious>prev</button>
-        <button nbButton disabled nbStepperNext>next</button>
-      </nb-step>
-      <nb-step [label]="labelFive">
-        <ng-template #labelFive>Espece Pompistes et Operateurs</ng-template>
-        <div class="container">
-          <div class="row">
-            <div class="col-md-6">
-              <div class="card">
-                <div class="card-header">Espece Pompistes et Operateurs (NB : assurez-vous que vos données sont écrites correctement)</div>
-                <div class="card-body">
-                  <form [formGroup]="CarurantServiceEspeceForm">
-                    <mat-form-field appearance="outline">
-                      <mat-label>Employee</mat-label>
-                      <mat-select  formControlName="employe" placeholder="employe">
-                        <mat-option *ngFor="let data of pompistes | async" [value]="data.id">{{data.nom}} {{data.prenom}}</mat-option>
-                      </mat-select>
-                    </mat-form-field>
-
-                    <mat-form-field appearance="outline">
-                      <mat-label>Espece Carburant</mat-label>
-                      <input formControlName="especeRendu" matInput placeholder="Espece rendu" type="number">
-                    </mat-form-field>
-
-                    <div class="d-grid mb-3">
-                      <button class="btn btn-success" (click)="ValiderEspecesRendu()">Valider</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6" *ngIf="especeRendu.length!=0">
-              <div class="card">
-                <div class="card-header">Rendu employe en DH</div>
-                <div class="card-body">
-                  <!--<h3><b>Especes Lavage:</b> {{EspecesLavage}}</h3>-->
-                  <table class="table table-bordered">
-                    <thead>
-                    <tr>
-                      <th scope="col">Pompiste</th>
-                      <th scope="col">Rendu en DH</th>
-                      <th scope="col">Action</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr *ngFor="let data of especeRendu">
-                      <td>{{data.pompisteId}}</td>
-                      <td>{{data.montantRendu}}</td>
-                      <td>
-                        <nb-icon
-                          icon="delete-bin-5-fill"
-                          style="color: red; cursor: pointer"
-                        ></nb-icon>
-                      </td>
-                    </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="container">
-          <div class="row">
-            <div class="col-md-6">
-              <div class="card">
-                <div class="card-header">Avances Pompistes</div>
-                <div class="card-body">
-                  <form [formGroup]="formEmploye">
-                    <mat-form-field appearance="outline">
-                      <mat-label>Compte Employee</mat-label>
-                      <mat-select  formControlName="employe" placeholder="Choose employe">
-                        <mat-option *ngFor="let data of pompistes | async" [value]="data.id">{{data.nom}} {{data.prenom}}</mat-option>
-                      </mat-select>
-                    </mat-form-field>
-                    <mat-form-field appearance="outline">
-                      <mat-label>Montant</mat-label>
-                      <input formControlName="Montant" matInput placeholder="Montant" type="number">
-                    </mat-form-field>
-                    <mat-form-field appearance="outline">
-                      <mat-label>Description</mat-label>
-                      <input formControlName="desc" matInput placeholder="description">
-                    </mat-form-field>
-                    <div class="d-grid mb-3">
-                      <button class="btn btn-success" (click)="prepareAvanceEmp()">Valider</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6" *ngIf="avanceEmploye.length!=0">
-              <div class="card">
-                <div class="card-header">Avance Employe</div>
-                <div class="card-body">
-                  <table class="table table-bordered">
-                    <thead>
-                    <tr>
-                      <th scope="col">Compte N°</th>
-                      <th scope="col">Montant</th>
-                      <th scope="col">Description</th>
-                      <th scope="col">Action</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr *ngFor="let data of avanceEmploye">
-                      <td>{{data.compteId}}</td>
-                      <td>{{data.montant}}</td>
-                      <td>{{data.description}}</td>
-                      <td>
-                        <nb-icon
-                          icon="delete-bin-5-fill"
-                          style="color: red; cursor: pointer"
-                          (click)="handleDeleteRowAVE(data)"
-                        ></nb-icon>
-                      </td>
-                    </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <button mat-raised-button color="primary" (click)="ValiderFiche2()">Valider</button>
-        </div>
-        <button nbButton nbStepperPrevious>prev</button>
-      </nb-step>
-    </nb-stepper>
+      </nb-tab>
+    </nb-tabset>
   </nb-card-body>
+  <nb-card-footer>
+    <div class="d-flex justify-content-end">
+      <button nbButton status="basic" class="m-2">Renitiliser</button>
+      <button nbButton status="primary" class="m-2">Confirmer</button>
+    </div>
+  </nb-card-footer>
 </nb-card>
+
+
+<!--<nb-card>-->
+<!--  <nb-card-body>-->
+<!--    <nb-stepper orientation="horizontal">-->
+<!--      <nb-step [label]="labelOne">-->
+<!--        <ng-template #labelOne>Sorties Pompes</ng-template>-->
+<!--        <nb-card>-->
+<!--          <nb-card-header>Sortie pompes</nb-card-header>-->
+<!--          <nb-card-body>-->
+<!--            <div class="container ">-->
+<!--              <div class="row">-->
+<!--                <div class="col col-md-6">-->
+<!--                  <div class="card">-->
+<!--                    <div class="card-header">NB : assurez-vous que vos données sont écrites correctement</div>-->
+<!--                    <div class="card-body">-->
+<!--                      <form [formGroup]="sortiePompeFrom">-->
+<!--                        <mat-form-field appearance="outline">-->
+<!--                          <mat-label>Pompiste</mat-label>-->
+<!--                          <mat-select formControlName="pompiste" placeholder="Choose pompiste">-->
+<!--                            <mat-option *ngFor="let data of pompistes | async"-->
+<!--                                        value="{{data.id}} {{data.nom}}">{{data.nom}} {{data.prenom}}</mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+<!--                        <mat-form-field appearance="outline" hidden="true">-->
+<!--                          <mat-label>Pompiste</mat-label>-->
+<!--                          <mat-select formControlName="pompisteName" placeholder="Choose pompiste">-->
+<!--                            <mat-option *ngFor="let data of pompistes | async"-->
+<!--                                        value="{{data.nom}} {{data.prenom}}"></mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+
+<!--                        <mat-form-field appearance="outline" hidden="true">-->
+<!--                          <mat-label>Pompiste</mat-label>-->
+<!--                          <mat-select formControlName="pompeName" placeholder="Choose pompiste">-->
+<!--                            <mat-option *ngFor="let data of pompes | async" value="{{data.nom}}"></mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+
+<!--                        <mat-form-field appearance="outline">-->
+<!--                          <mat-label>Pompe</mat-label>-->
+<!--                          <mat-select formControlName="pompe" placeholder="Choose pompe" [(value)]="selectedPompe"-->
+<!--                                      (selectionChange)="onPompeChange($event.value)">-->
+<!--                            <mat-option *ngFor="let data of pompes | async "-->
+<!--                                        value="{{data.pompeId}} {{data.nom}}">{{data.nom}} ({{data.indiceMecanique}})-->
+<!--                            </mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+
+<!--                        <mat-form-field appearance="outline">-->
+<!--                          <mat-label>Indice Electronique</mat-label>-->
+<!--                          <input formControlName="IndiceEle" type="number" matInput placeholder="Indice Electronique"-->
+<!--                                 (keyup)="onKey($event)">-->
+<!--                          <mat-hint *ngIf="selectedPompe">Ecart: {{ecart}} </mat-hint>-->
+<!--                        </mat-form-field>-->
+<!--                        <button mat-raised-button color="primary" (click)="prepareSortiesPompes()">Valider</button>-->
+<!--                      </form>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--                <div class="col col-md-6" *ngIf="sortiePompeRequest.length!=0">-->
+<!--                  <div class="card">-->
+<!--                    <div class="card-header">List Sortie Pompes</div>-->
+<!--                    <div class="card-body">-->
+<!--                      <table class="table table-bordered">-->
+<!--                        <thead>-->
+<!--                        <tr>-->
+<!--                          <th scope="col">Pompiste</th>-->
+<!--                          <th scope="col">Pompe</th>-->
+<!--                          <th scope="col">indice</th>-->
+<!--                          <th scope="col">Action</th>-->
+<!--                        </tr>-->
+<!--                        </thead>-->
+<!--                        <tbody>-->
+<!--                        <tr *ngFor="let data of sortiePompeRequest">-->
+<!--                          <td>{{(data.pompisteId).substring(2, data.pompisteId.length)}}</td>-->
+<!--                          <td>{{(data.pompeId).substring(2, data.pompeId.length)}}</td>-->
+<!--                          <td>{{(data.indice)}}</td>-->
+<!--                          <td>-->
+<!--                            <nb-icon-->
+<!--                              icon="delete-bin-5-fill"-->
+<!--                              style="color: red; cursor: pointer"-->
+<!--                              (click)="handleDeleteSPRow(data)"-->
+<!--                            ></nb-icon>-->
+<!--                          </td>-->
+<!--                        </tr>-->
+<!--                        </tbody>-->
+<!--                      </table>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </nb-card-body>-->
+<!--        </nb-card>-->
+<!--        <button nbButton disabled nbStepperNext>prev</button>-->
+<!--        <button nbButton nbStepperNext>next</button>-->
+<!--      </nb-step>-->
+<!--      <nb-step [label]="labelTwo">-->
+<!--        <ng-template #labelTwo>Vente Huile et Pieces</ng-template>-->
+<!--        <nb-card>-->
+<!--          <nb-card-header>Vente Directe Huile</nb-card-header>-->
+<!--          <nb-card-body>-->
+<!--            <div class="container ">-->
+<!--              <div class="row">-->
+<!--                <div class="col col-md-6">-->
+<!--                  <div class="card">-->
+<!--                    <div class="card-header">NB : assurez-vous que vos données sont écrites correctement</div>-->
+<!--                    <div class="card-body">-->
+<!--                      <form [formGroup]="venteDirectFrom">-->
+<!--                        <mat-form-field appearance="outline">-->
+<!--                          <mat-label>Employee</mat-label>-->
+<!--                          <mat-select formControlName="employe" placeholder="Choose employe">-->
+<!--                            <mat-option *ngFor="let data of pompistes | async"-->
+<!--                                        [value]="data.id">{{data.nom}} {{data.prenom}}({{data.id}})-->
+<!--                            </mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+
+<!--                        <mat-form-field appearance="outline">-->
+<!--                          <mat-label>Compte Client</mat-label>-->
+<!--                          <mat-select formControlName="Compte" placeholder="Choose client account">-->
+<!--                            <mat-option *ngFor="let acc of account | async"-->
+<!--                                        [value]="acc.compteId">{{acc.client.nomComplet}}({{acc.compteId}})-->
+<!--                            </mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+
+<!--                        <div class="form-check form-check-inline">-->
+<!--                          <input class="form-check-input" type="radio" formControlName="operationType" value="DEBIT">-->
+<!--                          <label class="form-check-label">DEBIT:</label>-->
+<!--                        </div>-->
+<!--                        <div class="form-check form-check-inline">-->
+<!--                          <input class="form-check-input" type="radio" formControlName="operationType" value="CREDIT">-->
+<!--                          <label class="form-check-label">CREDIT:</label>-->
+<!--                        </div>-->
+
+<!--                        <mat-form-field appearance="outline">-->
+<!--                          <mat-label>type de Reglement</mat-label>-->
+<!--                          <mat-select formControlName="typePaiment" placeholder="Choose type of pay">-->
+<!--                            &lt;!&ndash;<mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="ESPECES">ESPECES</mat-option>&ndash;&gt;-->
+<!--                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="CARTE_GICHET">-->
+<!--                              CARTE_GICHET-->
+<!--                            </mat-option>-->
+<!--                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="CARTE_FIDELITE">-->
+<!--                              CARTE_FIDELITE-->
+<!--                            </mat-option>-->
+<!--                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="CHEQUE">CHEQUE-->
+<!--                            </mat-option>-->
+<!--                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="VIGNETTE">-->
+<!--                              VIGNETTE-->
+<!--                            </mat-option>-->
+<!--                            <mat-option *ngIf="venteDirectFrom.value.operationType=='CREDIT'" value="ESPECES">ESPECES-->
+<!--                            </mat-option>-->
+<!--                            <mat-option *ngIf="venteDirectFrom.value.operationType=='DEBIT'" value="CLIENT_EN_COMPTE">-->
+<!--                              CLIENT_EN_COMPTE-->
+<!--                            </mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+
+<!--                        <mat-form-field appearance="outline">-->
+<!--                          <mat-label>Depot</mat-label>-->
+<!--                          <mat-select formControlName="depot" placeholder="Choose Depot" [(value)]="selectedDepot"-->
+<!--                                      (selectionChange)="onDepotChange($event.value)">-->
+<!--                            <mat-option *ngFor="let data of depot | async"-->
+<!--                                        value="{{data.depotId}}    {{data.address}}">{{data.address}}</mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+<!--                        <mat-form-field appearance="outline" *ngIf="selectedDepot">-->
+<!--                          <mat-label>Produit</mat-label>-->
+<!--                          <mat-select formControlName="produit" placeholder="Choose Product">-->
+<!--                            <mat-option *ngFor="let data of produit | async"-->
+<!--                                        value="{{data.product.idProduit}}   {{data.product.nom}}">{{data.product.nom}}-->
+<!--                              (il reste {{data.quantite}} unitée(s))-->
+<!--                            </mat-option>-->
+<!--                          </mat-select>-->
+<!--                        </mat-form-field>-->
+
+<!--                        <mat-form-field appearance="outline" *ngIf="selectedDepot">-->
+<!--                          <mat-label>Quantite</mat-label>-->
+<!--                          <input formControlName="qte" type="number" matInput placeholder="Quantite">-->
+<!--                        </mat-form-field>-->
+<!--                        <button mat-raised-button color="primary" (click)="prepareVenteHuilePieceDirect()">Valider-->
+<!--                        </button>-->
+<!--                      </form>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--                <div class="col col-md-6" *ngIf="venteHuileRequestLocal.length!=0">-->
+<!--                  <div class="card">-->
+<!--                    <div class="card-header">List Vente</div>-->
+<!--                    <div class="card-body">-->
+<!--                      <table class="table table-bordered">-->
+<!--                        <thead>-->
+<!--                        <tr>-->
+<!--                          <th scope="col">employe</th>-->
+<!--                          <th scope="col">client</th>-->
+<!--                          <th scope="col">depot</th>-->
+<!--                          <th scope="col">Produit</th>-->
+<!--                          <th scope="col">quantite</th>-->
+<!--                          <th scope="col">Action</th>-->
+<!--                        </tr>-->
+<!--                        </thead>-->
+<!--                        <tbody>-->
+<!--                        <tr *ngFor="let data of venteHuileRequestLocal">-->
+<!--                          <td>{{data.employeId}}</td>-->
+<!--                          <td>{{data.compteId}}</td>-->
+<!--                          <td>{{(data.depotId).substring(5, data.depotId.length)}}</td>-->
+<!--                          <td>{{(data.productId).substring(4, data.productId.length)}}</td>-->
+<!--                          <td>{{data.quantite}}</td>-->
+<!--                          <td>-->
+<!--                            <nb-icon-->
+<!--                              icon="delete-bin-5-fill"-->
+<!--                              style="color: red; cursor: pointer"-->
+<!--                              (click)="handleDeleteVHRow(data)"-->
+<!--                            ></nb-icon>-->
+<!--                          </td>-->
+<!--                        </tr>-->
+<!--                        </tbody>-->
+<!--                      </table>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </nb-card-body>-->
+<!--        </nb-card>-->
+<!--        <button nbButton nbStepperPrevious>prev</button>-->
+<!--        <button nbButton nbStepperNext>next</button>-->
+<!--      </nb-step>-->
+<!--      <nb-step label="Bilan en matierre">-->
+<!--        <nb-card>-->
+<!--          <nb-card-header>Bilan En matiere (NB : assurez-vous que vos données sont écrites correctement)-->
+<!--          </nb-card-header>-->
+<!--          <nb-card-body>-->
+<!--            <div class="container ">-->
+<!--              <div class="row">-->
+<!--                <div class="col col-md-6">-->
+<!--                  <form [formGroup]="BilanForm">-->
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Reservoir</mat-label>-->
+<!--                      <mat-select formControlName="reservoir" placeholder="Choose reservoir">-->
+<!--                        <mat-option *ngFor="let data of reservoirs | async"-->
+<!--                                    value="{{data.reservoirId}} {{data.nom}}">{{data.nom}}</mat-option>-->
+<!--                      </mat-select>-->
+<!--                    </mat-form-field>-->
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Quantite Reel</mat-label>-->
+<!--                      <input formControlName="quantiteReel" type="number" matInput placeholder="Quantite Reel">-->
+<!--                    </mat-form-field>-->
+<!--                    <button mat-raised-button color="primary" (click)="prepareBilan()">Valider</button>-->
+<!--                  </form>-->
+<!--                </div>-->
+<!--                <div class="col col-md-6" *ngIf="bilanEnMatReq.length!=0">-->
+<!--                  <div class="card">-->
+<!--                    <div class="card-header">List des mesures</div>-->
+<!--                    <div class="card-body">-->
+<!--                      <table class="table table-bordered">-->
+<!--                        <thead>-->
+<!--                        <tr>-->
+<!--                          <th scope="col">Reservoir</th>-->
+<!--                          <th scope="col">Quantite Reel</th>-->
+<!--                          <th scope="col">Action</th>-->
+<!--                        </tr>-->
+<!--                        </thead>-->
+<!--                        <tbody>-->
+<!--                        <tr *ngFor="let data of bilanEnMatReq">-->
+<!--                          <td>{{(data.reservoirId).substring(2, data.reservoirId.length)}}</td>-->
+<!--                          <td>{{(data.quantiteReel)}}</td>-->
+<!--                          <td>-->
+<!--                            <nb-icon-->
+<!--                              icon="delete-bin-5-fill"-->
+<!--                              style="color: red; cursor: pointer"-->
+<!--                              (click)="handleDeleteBMRow(data)"-->
+<!--                            ></nb-icon>-->
+<!--                          </td>-->
+<!--                        </tr>-->
+<!--                        </tbody>-->
+<!--                      </table>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </nb-card-body>-->
+<!--        </nb-card>-->
+<!--        <button nbButton nbStepperPrevious>prev</button>-->
+<!--        <button nbButton nbStepperNext>next</button>-->
+<!--      </nb-step>-->
+<!--      <nb-step [label]="labelFour">-->
+<!--        <ng-template #labelFour>Operations Clients</ng-template>-->
+<!--        <div class="container ">-->
+<!--          <div class="row">-->
+<!--            <div class="col col-md-6">-->
+<!--              <div class="card">-->
+<!--                <div class="card-header">Operation client (NB : assurez-vous que vos données sont écrites-->
+<!--                  correctement)-->
+<!--                </div>-->
+<!--                <div class="card-body">-->
+<!--                  <form [formGroup]="operationFrom">-->
+
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Employee</mat-label>-->
+<!--                      <mat-select formControlName="employe" placeholder="Choose employe">-->
+<!--                        <mat-option *ngFor="let data of pompistes | async"-->
+<!--                                    [value]="data.id">{{data.nom}} {{data.prenom}}({{data.id}})-->
+<!--                        </mat-option>-->
+<!--                      </mat-select>-->
+<!--                    </mat-form-field>-->
+
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Compte Client</mat-label>-->
+<!--                      <mat-select formControlName="Compte" placeholder="Choose client account">-->
+<!--                        <mat-option *ngFor="let acc of account | async" [value]="acc.compteId">{{acc.client.nomComplet}}-->
+<!--                          ({{acc.compteId}})-->
+<!--                        </mat-option>-->
+<!--                      </mat-select>-->
+<!--                    </mat-form-field>-->
+
+<!--                    <div class="form-check form-check-inline">-->
+<!--                      <input class="form-check-input" type="radio" formControlName="operationType" value="DEBIT">-->
+<!--                      <label class="form-check-label">DEBIT:</label>-->
+<!--                    </div>-->
+<!--                    <div class="form-check form-check-inline">-->
+<!--                      <input class="form-check-input" type="radio" formControlName="operationType" value="CREDIT">-->
+<!--                      <label class="form-check-label">CREDIT:</label>-->
+<!--                    </div>-->
+
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>type de Reglement</mat-label>-->
+<!--                      <mat-select formControlName="typePaiment" placeholder="Choose type of pay">-->
+<!--                        &lt;!&ndash;<mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="ESPECES">ESPECES</mat-option>&ndash;&gt;-->
+<!--                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="CARTE_GICHET">-->
+<!--                          CARTE_GICHET-->
+<!--                        </mat-option>-->
+<!--                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="CARTE_FIDELITE">-->
+<!--                          CARTE_FIDELITE-->
+<!--                        </mat-option>-->
+<!--                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="CHEQUE">CHEQUE-->
+<!--                        </mat-option>-->
+<!--                        <mat-option *ngIf="operationFrom.value.operationType=='CREDIT'" value="VIGNETTE">VIGNETTE-->
+<!--                        </mat-option>-->
+<!--                        <mat-option *ngIf="operationFrom.value.operationType=='DEBIT'" value="CLIENT_EN_COMPTE">-->
+<!--                          CLIENT_EN_COMPTE-->
+<!--                        </mat-option>-->
+<!--                      </mat-select>-->
+<!--                    </mat-form-field>-->
+
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Montant</mat-label>-->
+<!--                      <input formControlName="amount" matInput placeholder="Montant" type="number">-->
+<!--                    </mat-form-field>-->
+
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Description</mat-label>-->
+<!--                      <input formControlName="description" matInput placeholder="description">-->
+<!--                    </mat-form-field>-->
+
+
+<!--                    <div class="d-grid mb-3">-->
+<!--                      <button class="btn btn-success" (click)="addOperation()">Ajouter</button>-->
+<!--                    </div>-->
+<!--                  </form>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="col col-md-6" *ngIf="tabOperation.length!=0">-->
+<!--              <div class="card">-->
+<!--                <div class="card-header">List Operations</div>-->
+<!--                <div class="card-body">-->
+<!--                  <table class="table table-bordered">-->
+<!--                    <thead>-->
+<!--                    <tr>-->
+<!--                      <th scope="col">Compte N°</th>-->
+<!--                      <th scope="col">Employe N°</th>-->
+<!--                      <th scope="col">Type de paiement</th>-->
+<!--                      <th scope="col">Montant</th>-->
+<!--                      <th scope="col">Description</th>-->
+<!--                      <th scope="col">Action</th>-->
+<!--                    </tr>-->
+<!--                    </thead>-->
+<!--                    <tbody>-->
+<!--                    <tr *ngFor="let data of tabOperation">-->
+<!--                      <td>{{data.compteId}}</td>-->
+<!--                      <td>{{data.employeId}}</td>-->
+<!--                      <td>{{data.typePaiement}}</td>-->
+<!--                      <td>{{data.montant}}</td>-->
+<!--                      <td>{{data.description}}</td>-->
+<!--                      <td>-->
+<!--                        <nb-icon-->
+<!--                          icon="delete-bin-5-fill"-->
+<!--                          style="color: red; cursor: pointer"-->
+<!--                          (click)="handleDeleteRow(data)"-->
+<!--                        ></nb-icon>-->
+<!--                      </td>-->
+<!--                    </tr>-->
+<!--                    </tbody>-->
+<!--                  </table>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <button nbButton nbStepperPrevious>prev</button>-->
+<!--        <button nbButton disabled nbStepperNext>next</button>-->
+<!--      </nb-step>-->
+<!--      <nb-step [label]="labelFive">-->
+<!--        <ng-template #labelFive>Espece Pompistes et Operateurs</ng-template>-->
+<!--        <div class="container">-->
+<!--          <div class="row">-->
+<!--            <div class="col-md-6">-->
+<!--              <div class="card">-->
+<!--                <div class="card-header">Espece Pompistes et Operateurs (NB : assurez-vous que vos données sont écrites-->
+<!--                  correctement)-->
+<!--                </div>-->
+<!--                <div class="card-body">-->
+<!--                  <form [formGroup]="CarurantServiceEspeceForm">-->
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Employee</mat-label>-->
+<!--                      <mat-select formControlName="employe" placeholder="employe">-->
+<!--                        <mat-option *ngFor="let data of pompistes | async"-->
+<!--                                    [value]="data.id">{{data.nom}} {{data.prenom}}</mat-option>-->
+<!--                      </mat-select>-->
+<!--                    </mat-form-field>-->
+
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Espece Carburant</mat-label>-->
+<!--                      <input formControlName="especeRendu" matInput placeholder="Espece rendu" type="number">-->
+<!--                    </mat-form-field>-->
+
+<!--                    <div class="d-grid mb-3">-->
+<!--                      <button class="btn btn-success" (click)="ValiderEspecesRendu()">Valider</button>-->
+<!--                    </div>-->
+<!--                  </form>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-6" *ngIf="especeRendu.length!=0">-->
+<!--              <div class="card">-->
+<!--                <div class="card-header">Rendu employe en DH</div>-->
+<!--                <div class="card-body">-->
+<!--                  &lt;!&ndash;<h3><b>Especes Lavage:</b> {{EspecesLavage}}</h3>&ndash;&gt;-->
+<!--                  <table class="table table-bordered">-->
+<!--                    <thead>-->
+<!--                    <tr>-->
+<!--                      <th scope="col">Pompiste</th>-->
+<!--                      <th scope="col">Rendu en DH</th>-->
+<!--                      <th scope="col">Action</th>-->
+<!--                    </tr>-->
+<!--                    </thead>-->
+<!--                    <tbody>-->
+<!--                    <tr *ngFor="let data of especeRendu">-->
+<!--                      <td>{{data.pompisteId}}</td>-->
+<!--                      <td>{{data.montantRendu}}</td>-->
+<!--                      <td>-->
+<!--                        <nb-icon-->
+<!--                          icon="delete-bin-5-fill"-->
+<!--                          style="color: red; cursor: pointer"-->
+<!--                        ></nb-icon>-->
+<!--                      </td>-->
+<!--                    </tr>-->
+<!--                    </tbody>-->
+<!--                  </table>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div class="container">-->
+<!--          <div class="row">-->
+<!--            <div class="col-md-6">-->
+<!--              <div class="card">-->
+<!--                <div class="card-header">Avances Pompistes</div>-->
+<!--                <div class="card-body">-->
+<!--                  <form [formGroup]="formEmploye">-->
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Compte Employee</mat-label>-->
+<!--                      <mat-select formControlName="employe" placeholder="Choose employe">-->
+<!--                        <mat-option *ngFor="let data of pompistes | async"-->
+<!--                                    [value]="data.id">{{data.nom}} {{data.prenom}}</mat-option>-->
+<!--                      </mat-select>-->
+<!--                    </mat-form-field>-->
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Montant</mat-label>-->
+<!--                      <input formControlName="Montant" matInput placeholder="Montant" type="number">-->
+<!--                    </mat-form-field>-->
+<!--                    <mat-form-field appearance="outline">-->
+<!--                      <mat-label>Description</mat-label>-->
+<!--                      <input formControlName="desc" matInput placeholder="description">-->
+<!--                    </mat-form-field>-->
+<!--                    <div class="d-grid mb-3">-->
+<!--                      <button class="btn btn-success" (click)="prepareAvanceEmp()">Valider</button>-->
+<!--                    </div>-->
+<!--                  </form>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="col-md-6" *ngIf="avanceEmploye.length!=0">-->
+<!--              <div class="card">-->
+<!--                <div class="card-header">Avance Employe</div>-->
+<!--                <div class="card-body">-->
+<!--                  <table class="table table-bordered">-->
+<!--                    <thead>-->
+<!--                    <tr>-->
+<!--                      <th scope="col">Compte N°</th>-->
+<!--                      <th scope="col">Montant</th>-->
+<!--                      <th scope="col">Description</th>-->
+<!--                      <th scope="col">Action</th>-->
+<!--                    </tr>-->
+<!--                    </thead>-->
+<!--                    <tbody>-->
+<!--                    <tr *ngFor="let data of avanceEmploye">-->
+<!--                      <td>{{data.compteId}}</td>-->
+<!--                      <td>{{data.montant}}</td>-->
+<!--                      <td>{{data.description}}</td>-->
+<!--                      <td>-->
+<!--                        <nb-icon-->
+<!--                          icon="delete-bin-5-fill"-->
+<!--                          style="color: red; cursor: pointer"-->
+<!--                          (click)="handleDeleteRowAVE(data)"-->
+<!--                        ></nb-icon>-->
+<!--                      </td>-->
+<!--                    </tr>-->
+<!--                    </tbody>-->
+<!--                  </table>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div>-->
+<!--          <button mat-raised-button color="primary" (click)="ValiderFiche2()">Valider</button>-->
+<!--        </div>-->
+<!--        <button nbButton nbStepperPrevious>prev</button>-->
+<!--      </nb-step>-->
+<!--    </nb-stepper>-->
+<!--  </nb-card-body>-->
+<!--</nb-card>-->
 <ng-container *ngIf="submited==true">
-    <easyy-station-loading></easyy-station-loading>
+  <easyy-station-loading></easyy-station-loading>
 </ng-container>
 
 

@@ -91,6 +91,11 @@ export class MenuService {
               icon:'arrow-right-s-line'
             },
             {
+              title: 'Gestion des ilots',
+              link: '/ilots',
+              icon:'arrow-right-s-line'
+            },
+            {
               title: 'Pompe',
               link: '/pompes',
               icon:'arrow-right-s-line'
