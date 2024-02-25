@@ -8,7 +8,7 @@ export const environment = {
     url: '/api/',
   },
   keycloak: {
-    url:'http://localhost:8080/',
+    url:'http://192.168.0.5:8080/',
     realm:'easy_station',
     clientId:'easy_station',
   }

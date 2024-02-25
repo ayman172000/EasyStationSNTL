@@ -12,8 +12,9 @@ services:
     volumes:
       - ./keycloak_data:/opt/jboss/keycloak/standalone/data
     networks:
-      - my-network
-
+      my-network:
+        ipv4_address: 172.20.0.10
+        
   angular:
     image: easy_station_front
     restart: always
@@ -75,3 +76,7 @@ services:
 networks:
   my-network:
     driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.20.0.0/16
