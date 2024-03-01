@@ -23,6 +23,8 @@ public class Pompe {
     private double indiceElectronique;
     private boolean melange;
     @ManyToOne
+    private Ilot ilot;
+    @ManyToOne
     private Reservoir reservoir;
     @OneToMany(mappedBy = "pompe")
     private List<SortiePompe> sortiePompes=new ArrayList<>();
