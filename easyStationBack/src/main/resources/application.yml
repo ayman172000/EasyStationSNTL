@@ -44,7 +44,7 @@ logging:
 keycloak:
   realm: easy_station
   resource: easy_station
-  auth-server-url: http://192.168.0.5:8080
+  auth-server-url: http://localhost:8080
   public-client: false
   bearer-only: true
   principal-attribute: name

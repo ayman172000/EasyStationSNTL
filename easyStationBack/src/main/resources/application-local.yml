@@ -57,5 +57,5 @@ easy_station:
     version: "@project.version@"
     timestamp: "@maven.build.timestamp@"
 
-CheminStockageFileSntl: "C:/Users/rahmani/Desktop/easyStation_Setup/template/fileSntl"
-file_gabariPath: "C:/Users/rahmani/Desktop/easyStation_Setup/template/FACTURE_AGREMENT_SNTL_GABARI.xlsx"
+CheminStockageFileSntl: "C:/Users/rahmani/Desktop/easyStation_Setup/apps/fileSntl"
+file_gabariPath: "C:/Users/rahmani/Desktop/easyStation_Setup/apps/template/FACTURE_AGREMENT_SNTL_GABARI.xlsx"
