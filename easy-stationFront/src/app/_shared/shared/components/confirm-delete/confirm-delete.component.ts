@@ -201,7 +201,7 @@ export class ConfirmDeleteComponent implements OnInit {
         })
         break;
       case 'vignette':
-        this.http.delete(environment.api.url+'/vignette/'+this.data.id).subscribe({
+        this.http.delete(environment.api.url+'vignette/'+this.data.id).subscribe({
           next:()=>{
             this.utilsService.displaySucess("Vignette Supprimé avec Succes","Succes")
             location.reload()

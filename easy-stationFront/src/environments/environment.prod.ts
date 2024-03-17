@@ -1,10 +1,10 @@
 export const environment = {
   production: true,
   api: {
-    url: 'http://192.168.0.5:9090/',
+    url: 'http://localhost:9090/',
   },
   keycloak: {
-    url:'http://192.168.0.5:8080/auth',
+    url:'http://localhost:8080/',
     realm:'easy_station',
     clientId:'easy_station',
   }

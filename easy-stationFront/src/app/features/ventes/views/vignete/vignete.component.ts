@@ -87,7 +87,7 @@ export class VigneteComponent implements OnInit {
   }
 
   private getVignette(vignetteId: number) {
-    this._http.get<Vignette>(environment.api.url+"/vignette/"+vignetteId).subscribe({
+    this._http.get<Vignette>(environment.api.url+"vignette/"+vignetteId).subscribe({
       next:(data)=>{
           this.formGroup.controls['NULERO_BON'].setValue(data.nulero_BON)
           this.formGroup.controls['DATE_BON'].setValue(data.date_BON)

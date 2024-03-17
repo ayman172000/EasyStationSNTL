@@ -43,7 +43,7 @@ logging:
     org.hibernate.SQL: INFO
 keycloak:
   realm: easy_station
-  resource: easy_station
+  resource: easy_station_bff
   auth-server-url: http://localhost:8080
   public-client: false
   bearer-only: true
