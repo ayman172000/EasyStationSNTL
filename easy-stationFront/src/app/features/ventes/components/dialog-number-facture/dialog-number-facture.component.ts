@@ -34,6 +34,12 @@ export class DialogNumberFactureComponent implements OnInit {
     this._http.post(environment.api.url+"vignette/generate-file",Number(this.formGroup.controls['numero'].value)).subscribe({
       next:()=>{
         this.utilsServiec.displaySucess("Fichiers generes avec succres","Fichiers SNTL")
+        this.utilsServiec.delayExecution(1000,()=>{
+          location.reload()
+        })
+      },
+      error:(err)=>{
+        this.utilsServiec.displayError("Une erreur est survenu",'Easy station')
       }
     })
   }

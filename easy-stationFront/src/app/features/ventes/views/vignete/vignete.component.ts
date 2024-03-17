@@ -111,7 +111,7 @@ export class VigneteComponent implements OnInit {
       fullScreen:false,
       close:false
     }
-    const windowRef=this.windowService.open(DialogNumberFactureComponent, {
+    this.windowService.open(DialogNumberFactureComponent, {
       hasBackdrop:true,
       closeOnEsc:true,
       buttons:buttonsConfig,

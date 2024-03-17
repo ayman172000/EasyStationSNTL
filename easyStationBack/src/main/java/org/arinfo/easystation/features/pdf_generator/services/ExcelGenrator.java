@@ -11,9 +11,11 @@ import org.arinfo.easystation.features.core.repository.ApplicationRepo;
 import org.arinfo.easystation.features.core.repository.ProduitRepo;
 import org.arinfo.easystation.features.core.repository.VignetteRepo;
 
+import org.arinfo.easystation.features.ventes.exceptions.VenteException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.DependsOn;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.*;
 import java.text.DecimalFormat;
@@ -25,6 +27,7 @@ import static com.fasterxml.jackson.databind.type.LogicalType.DateTime;
 
 @Service
 @Slf4j
+@Transactional
 public class ExcelGenrator {
 
     VignetteRepo vignetteRepo;
@@ -46,10 +49,12 @@ public class ExcelGenrator {
         this.applicationRepo = applicationRepo;
     }
 
-    public void invokeCreateFileSNTLInvoice(Long numeroFacture) throws IOException {
+    public void invokeCreateFileSNTLInvoice(Long numeroFacture) throws IOException, VenteException {
         this.params = applicationRepo.findById(1L).get();
         CreateDirectory(this.path+"/"+LocalDate.now());
         List<Vignette> allNotFactured = vignetteRepo.getAllNotFactured();
+        if(allNotFactured.isEmpty())
+            throw new VenteException("aucune vignette n'est disponible pour le moments");
         double ceil = Math.ceil(Double.valueOf(allNotFactured.size() / 25.0));
         numeroFacture--;
         for(int i=1;i<=ceil;i++)
@@ -271,8 +276,9 @@ public class ExcelGenrator {
             }
 
             writer.write("1"+params.getNumeroAgrementSntl()+addLeadingZeros(numeroFacture.toString(), 6)+addLeadingZeros(LocalDate.now().getMonthValue()+"",2)+""+LocalDate.now().getYear()+"\t\t\t\t\t\t\t\t\t\t");
-            DecimalFormat df = new DecimalFormat("#.##");
+            DecimalFormat df = new DecimalFormat("##.##");
             String formatted = df.format(montant);
+            formatted = formatted.replace(",", ".");
             writer.write(addLeadingZeros(String.valueOf(Double.valueOf(formatted)*100).substring(0,String.valueOf(Double.valueOf(formatted)*100).length()-2),15));
             //writer.write(addLeadingZeros(String.valueOf(montant),14));
             // Écrivez du contenu dans le fichier

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.arinfo.easystation.features.core.dto.request.VignetteReq;
 import org.arinfo.easystation.features.core.entities.Vignette;
 import org.arinfo.easystation.features.pdf_generator.services.ExcelGenrator;
+import org.arinfo.easystation.features.ventes.exceptions.VenteException;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
@@ -48,7 +49,7 @@ public class ExcelGeneratorController {
 
 
     @PostMapping("vignette/generate-file")
-    public void generateFile(@RequestBody Long numeroFacture) throws IOException {
+    public void generateFile(@RequestBody Long numeroFacture) throws IOException, VenteException {
         excelGenrator.invokeCreateFileSNTLInvoice(numeroFacture);
     }
 }
