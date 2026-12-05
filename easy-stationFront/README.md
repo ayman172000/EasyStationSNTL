@@ -37,6 +37,20 @@ POSTGRES_DOCKER_USER="$(id -u):$(id -g)" docker compose up -d
 
 Compose does not automatically import `conf/realm-export.json`.
 
+### Windows
+
+The shell scripts run inside Linux containers and must use LF line endings.
+The repository's `.gitattributes` enforces LF for Git checkouts. For an existing
+Windows copy with CRLF line endings, run this in PowerShell from the repository
+root before restarting PostgreSQL:
+
+```powershell
+$path = Join-Path (Get-Location).Path 'postgres-entrypoint.sh'
+$text = [System.IO.File]::ReadAllText($path)
+[System.IO.File]::WriteAllText($path, $text.Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
+docker compose up -d easy_station_db
+```
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
