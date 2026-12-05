@@ -32,15 +32,21 @@ run.bat
 ```
 
 The script builds the images, including the PostgreSQL image with its
-Linux-normalized entrypoint, and waits for database health and the API port.
+Linux-normalized entrypoint, and waits for database health, API health and
+the Keycloak realm.
 If startup fails, it displays commands for inspecting the service logs.
+On the first Windows start, PostgreSQL is copied from `conf/pg_data` into a
+Docker-managed volume. The original directory is read-only during the import;
+later database changes exist only in the Docker volume. Stop the services with
+`shutdown.bat`, which preserves that volume. Back up the volume before removing
+it: `docker compose down -v` deletes database data.
 
-Compose uses the existing `conf/pg_data` (PostgreSQL 16 on Debian Bookworm) and
-`conf/keycloak_data` (Keycloak 24.0.1) directories. Back up these directories
-before starting the services. The PostgreSQL entrypoint recreates directories
-omitted from the Git snapshot; use a complete backup if they contained data.
-On macOS or Linux, set `POSTGRES_DOCKER_USER` to
-the UID and GID owning `conf/pg_data`, for example:
+Compose uses PostgreSQL 16 on Debian Bookworm and the existing
+`conf/keycloak_data` directory (Keycloak 24.0.1). Back up the data before
+starting the services. The PostgreSQL entrypoint recreates directories omitted
+from the Git snapshot; use a complete backup if they contained data. On macOS
+or Linux, the default configuration uses `conf/pg_data` directly. Set
+`POSTGRES_DOCKER_USER` to the UID and GID owning that directory, for example:
 
 ```sh
 POSTGRES_DOCKER_USER="$(id -u):$(id -g)" docker compose up -d

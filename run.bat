@@ -32,39 +32,53 @@ if errorlevel 1 (
 )
 
 echo Construction des images et demarrage des services...
-docker compose up -d --build --wait --wait-timeout 180
+docker compose -f compose.yaml -f compose.windows.yaml up -d --build --wait --wait-timeout 180
 if errorlevel 1 goto compose_error
 
-echo Attente de l'API sur le port 9090...
-powershell.exe -NoProfile -NonInteractive -Command "$deadline=(Get-Date).AddSeconds(120); do { $tcp=[System.Net.Sockets.TcpClient]::new(); try { $tcp.Connect('127.0.0.1',9090); $tcp.Dispose(); exit 0 } catch { $message=$_.Exception.Message; $tcp.Dispose(); Start-Sleep -Seconds 2 } } while ((Get-Date) -lt $deadline); [Console]::Error.WriteLine($message); exit 1"
+echo Attente de la disponibilite de l'API...
+powershell.exe -NoProfile -NonInteractive -Command "$deadline=(Get-Date).AddSeconds(120); do { try { $health=Invoke-RestMethod -Uri 'http://127.0.0.1:9090/actuator/health' -TimeoutSec 5; if ($health.status -eq 'UP') { exit 0 }; $message='Etat de sante de l''API : ' + $health.status } catch { $message=$_.Exception.Message }; Start-Sleep -Seconds 2 } while ((Get-Date) -lt $deadline); [Console]::Error.WriteLine($message); exit 1"
 if errorlevel 1 goto api_error
 
-docker compose ps --status running --services | findstr /x /c:"spring-boot" >nul
+docker compose -f compose.yaml -f compose.windows.yaml ps --status running --services | findstr /x /c:"spring-boot" >nul
 if errorlevel 1 goto api_error
+
+echo Attente de la disponibilite de Keycloak...
+powershell.exe -NoProfile -NonInteractive -Command "$deadline=(Get-Date).AddSeconds(120); do { try { $realm=Invoke-RestMethod -Uri 'http://127.0.0.1:8080/realms/easy_station/.well-known/openid-configuration' -TimeoutSec 5; if ($realm.issuer -like '*/realms/easy_station') { exit 0 }; $message='Configuration du realm Keycloak invalide.' } catch { $message=$_.Exception.Message }; Start-Sleep -Seconds 2 } while ((Get-Date) -lt $deadline); [Console]::Error.WriteLine($message); exit 1"
+if errorlevel 1 goto keycloak_error
+
+docker compose -f compose.yaml -f compose.windows.yaml ps --status running --services | findstr /x /c:"keycloak" >nul
+if errorlevel 1 goto keycloak_error
 
 set "FRONTEND_PORT_ACTUAL="
-for /f "tokens=2 delims=:" %%P in ('docker compose port angular 80') do set "FRONTEND_PORT_ACTUAL=%%P"
+for /f "tokens=2 delims=:" %%P in ('docker compose -f compose.yaml -f compose.windows.yaml port angular 80') do set "FRONTEND_PORT_ACTUAL=%%P"
 if not defined FRONTEND_PORT_ACTUAL goto compose_error
 
-docker compose ps
+docker compose -f compose.yaml -f compose.windows.yaml ps
 if errorlevel 1 goto compose_error
 echo.
 echo Frontend : http://localhost:%FRONTEND_PORT_ACTUAL%
 echo API      : http://localhost:9090
 echo Keycloak : http://localhost:8080
-echo PostgreSQL est pret et le port de l'API repond.
+echo PostgreSQL, l'API et Keycloak sont prets.
 exit /b 0
 
 :compose_error
 echo.
 echo Le demarrage des conteneurs a echoue.
-docker compose ps --all
-echo Pour les details : docker compose logs --tail=50 easy_station_db spring-boot keycloak
+docker compose -f compose.yaml -f compose.windows.yaml ps --all
+echo Pour les details : docker compose -f compose.yaml -f compose.windows.yaml logs --tail=50 postgres_import easy_station_db spring-boot keycloak
 exit /b 1
 
 :api_error
 echo.
-echo L'API ne repond pas sur le port 9090 ou son conteneur est arrete.
-docker compose ps --all
-echo Pour les details : docker compose logs --tail=50 spring-boot
+echo L'API n'est pas prete ou son conteneur est arrete.
+docker compose -f compose.yaml -f compose.windows.yaml ps --all
+echo Pour les details : docker compose -f compose.yaml -f compose.windows.yaml logs --tail=50 spring-boot
+exit /b 1
+
+:keycloak_error
+echo.
+echo Keycloak ou le realm easy_station n'est pas pret.
+docker compose -f compose.yaml -f compose.windows.yaml ps --all
+echo Pour les details : docker compose -f compose.yaml -f compose.windows.yaml logs --tail=50 keycloak
 exit /b 1

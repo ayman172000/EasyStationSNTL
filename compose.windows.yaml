@@ -1,0 +1,29 @@
+services:
+  postgres_import:
+    image: easy_station_db:latest
+    build: ./easy_station_db
+    user: "0:0"
+    entrypoint: ["/usr/local/bin/easy-station-seed-postgres.sh"]
+    command: []
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ./conf/pg_data
+        target: /seed
+        read_only: true
+        bind:
+          create_host_path: false
+      - windows_pg_data:/var/lib/postgresql/data
+
+  easy_station_db:
+    user: postgres
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+    depends_on:
+      postgres_import:
+        condition: service_completed_successfully
+    volumes:
+      - windows_pg_data:/var/lib/postgresql/data
+
+volumes:
+  windows_pg_data:
