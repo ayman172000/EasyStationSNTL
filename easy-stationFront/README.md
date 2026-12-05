@@ -14,7 +14,7 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
-To build both container images from the repository root, run:
+To build the application and database images from the repository root, run:
 
 ```sh
 docker compose build
@@ -23,6 +23,17 @@ docker compose build
 Start the services with `docker compose up -d`. They bind to localhost; the
 frontend is available at `http://localhost:8081`. To use another frontend port,
 set `FRONTEND_PORT` when starting Compose.
+
+On Windows, start Docker Desktop, open Command Prompt in the repository root,
+and run:
+
+```bat
+run.bat
+```
+
+The script builds the images, including the PostgreSQL image with its
+Linux-normalized entrypoint, and waits for database health and the API port.
+If startup fails, it displays commands for inspecting the service logs.
 
 Compose uses the existing `conf/pg_data` (PostgreSQL 16 on Debian Bookworm) and
 `conf/keycloak_data` (Keycloak 24.0.1) directories. Back up these directories
@@ -36,20 +47,6 @@ POSTGRES_DOCKER_USER="$(id -u):$(id -g)" docker compose up -d
 ```
 
 Compose does not automatically import `conf/realm-export.json`.
-
-### Windows
-
-The shell scripts run inside Linux containers and must use LF line endings.
-The repository's `.gitattributes` enforces LF for Git checkouts. For an existing
-Windows copy with CRLF line endings, run this in PowerShell from the repository
-root before restarting PostgreSQL:
-
-```powershell
-$path = Join-Path (Get-Location).Path 'postgres-entrypoint.sh'
-$text = [System.IO.File]::ReadAllText($path)
-[System.IO.File]::WriteAllText($path, $text.Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
-docker compose up -d easy_station_db
-```
 
 ## Running unit tests
 

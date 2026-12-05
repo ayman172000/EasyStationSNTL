@@ -45,11 +45,11 @@ services:
     networks:
       - my-network
   easy_station_db:
-    image: 'postgres:16-bookworm'
+    image: easy_station_db:latest
+    build: ./easy_station_db
     user: "${POSTGRES_DOCKER_USER:-999:999}"
     group_add:
       - "999"
-    entrypoint: ["/bin/sh", "/usr/local/bin/easy-station-postgres-entrypoint.sh"]
     command: ["postgres"]
     environment:
       POSTGRES_DB: easyStation
@@ -65,7 +65,6 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - ./conf/pg_data:/var/lib/postgresql/data
-      - ./postgres-entrypoint.sh:/usr/local/bin/easy-station-postgres-entrypoint.sh:ro
     networks:
       - my-network
 
