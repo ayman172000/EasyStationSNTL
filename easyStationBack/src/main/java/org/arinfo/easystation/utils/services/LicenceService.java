@@ -24,7 +24,7 @@ public class LicenceService {
             log.info("pour plus d'information contactez-nous sur:");
             log.info("+212661562509");
             log.info("Arrêt forcé de l'application...");
-            context.close();
+//            context.close();
         }
         log.info("Scheduled end!!!!");
     }

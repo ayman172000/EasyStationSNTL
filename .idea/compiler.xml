@@ -23,7 +23,6 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="ConfService" target="1.8" />
-      <module name="EasyStation" target="1.8" />
     </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">

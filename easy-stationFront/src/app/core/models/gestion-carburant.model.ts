@@ -22,7 +22,7 @@ export interface CarburantDTO {
   service: boolean
   typeCarburant: string
   remiseSntl: number
- codeSntl:string
+  codeSntl:string
 }
 
 export interface SearchCarburantDTO {

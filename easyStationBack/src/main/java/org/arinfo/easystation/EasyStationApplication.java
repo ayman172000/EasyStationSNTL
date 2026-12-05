@@ -37,7 +37,7 @@ public class EasyStationApplication extends SpringBootServletInitializer {
     }
 
     public static void main(String[] args) {
-        LocalDate givenDate = LocalDate.of(2024, 12, 31);
+        LocalDate givenDate = LocalDate.of(2026, 8, 31);
         LocalDate currentDate = LocalDate.now();
         if(currentDate.isBefore(givenDate))
         {

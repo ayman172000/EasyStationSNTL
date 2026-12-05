@@ -1,29 +1,30 @@
+# =========================
 # Build stage
-FROM maven:3.8.5-openjdk-17 AS build
+# =========================
+FROM maven:3.9.6-eclipse-temurin-17 AS build
 
-# Set the working directory to /workspace
 WORKDIR /workspace
 
-# Copy the pom.xml and the source code
+# Copy only pom.xml first (better caching)
 COPY pom.xml .
-COPY src src
+RUN mvn dependency:go-offline
 
-# Build the application using Maven with -DskipTests
+# Copy source and build
+COPY src src
 RUN mvn package -DskipTests
 
-# Application stage
-FROM openjdk:8-jdk-alpine
 
-# Set the working directory to /app
+# =========================
+# Runtime stage
+# =========================
+FROM eclipse-temurin:17-jre-alpine
+
 WORKDIR /app
 
-# Copy the generated JAR from the build stage to /app
+# Copy the built JAR from build stage
 COPY --from=build /workspace/target/EasyStation-0.0.1-RC.jar app.jar
 
 EXPOSE 9090
 
-# Define the command to run the application
+# Run the application
 CMD ["java", "-jar", "app.jar"]
-
-
-

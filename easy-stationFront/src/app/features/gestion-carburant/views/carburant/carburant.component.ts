@@ -93,6 +93,8 @@ export class CarburantComponent implements OnInit {
       ref: this.fb.control(""),
       cout: this.fb.control(""),
       prix: this.fb.control(""),
+      remiseSntl: this.fb.control(""),
+      codeSntl: this.fb.control(""),
     });
     this.onSearch();
   }

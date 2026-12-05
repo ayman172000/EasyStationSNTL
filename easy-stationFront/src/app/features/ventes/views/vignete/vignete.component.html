@@ -11,22 +11,6 @@
         <form [formGroup]="formGroup">
             <div class="row">
               <div class="col-md-6">
-                <label><h3>NUMERO_BON:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>NUMERO_BON</mat-label>
-                  <input matInput placeholder="NUMERO_BON" formControlName="NULERO_BON">
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <label><h3>DATE_BON:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>DATE_BON</mat-label>
-                  <input matInput placeholder="DATE_BON" type="date" formControlName="DATE_BON">
-                </mat-form-field>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
                 <label><h3>MATRICULE:</h3></label>
                 <mat-form-field appearance="outline">
                   <mat-label>MATRICULE</mat-label>
@@ -34,30 +18,10 @@
                 </mat-form-field>
               </div>
               <div class="col-md-6">
-                <label><h3>KILOMETRAGE:</h3></label>
+                <label><h3>NUMERO_BON:</h3></label>
                 <mat-form-field appearance="outline">
-                  <mat-label>KILOMETRAGE</mat-label>
-                  <input matInput placeholder="KILOMETRAGE" formControlName="KILOMETRAGE">
-                </mat-form-field>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <label><h3>QUANTITE:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>QUANTITE</mat-label>
-                  <input matInput placeholder="QUANTITE"
-                         formControlName="QUANTITE" type="text">
-                </mat-form-field>
-              </div>
-              <div class="col-md-6">
-                <label><h3>Timber:</h3></label>
-                <mat-form-field appearance="outline">
-                  <mat-label>Timber</mat-label>
-                  <mat-select formControlName="avecTimber">
-                    <mat-option [value]="true">avec timber</mat-option>
-                    <mat-option [value]="false">sans timber</mat-option>
-                  </mat-select>
+                  <mat-label>NUMERO_BON</mat-label>
+                  <input matInput placeholder="NUMERO_BON" formControlName="NULERO_BON">
                 </mat-form-field>
               </div>
             </div>
@@ -73,14 +37,50 @@
                   </mat-select>
                 </mat-form-field>
               </div>
-                <div class="col-md-6">
-                  <label><h3>Prix unitaire:</h3></label>
-                  <mat-form-field appearance="outline">
-                    <mat-label>Prix unitaire</mat-label>
-                    <input matInput placeholder="PRIX_U"
-                           formControlName="PRIX_U" type="number">
-                  </mat-form-field>
-                </div>
+              <div class="col-md-6">
+                <label><h3>QUANTITE:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>QUANTITE</mat-label>
+                  <input matInput placeholder="QUANTITE"
+                         formControlName="QUANTITE" type="text">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <label><h3>Prix unitaire:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>Prix unitaire</mat-label>
+                  <input matInput placeholder="PRIX_U"
+                         formControlName="PRIX_U" type="number">
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <label><h3>DATE_BON:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>DATE_BON</mat-label>
+                  <input matInput placeholder="DATE_BON" type="date" formControlName="DATE_BON">
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <label><h3>KILOMETRAGE:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>KILOMETRAGE</mat-label>
+                  <input matInput placeholder="KILOMETRAGE" formControlName="KILOMETRAGE">
+                </mat-form-field>
+              </div>
+              <div class="col-md-6">
+                <label><h3>Timber:</h3></label>
+                <mat-form-field appearance="outline">
+                  <mat-label>Timber</mat-label>
+                  <mat-select formControlName="avecTimber">
+                    <mat-option [value]="true">avec timber</mat-option>
+                    <mat-option [value]="false">sans timber</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
             </div>
           <div class="d-grid mb-3">
             <button class="btn btn-success" (click)="save()">Valider</button>

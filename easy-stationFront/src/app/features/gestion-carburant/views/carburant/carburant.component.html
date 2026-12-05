@@ -89,6 +89,38 @@
 
               </div>
             </td>
+            <td (click)="sortBy('codeSntl')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Code Sntl
+                </div>
+                <div [ngClass]="(sortValue=='codeSntl')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
+            <td (click)="sortBy('remiseSntl')" class=" p-3 border border-end-white">
+              <div class="d-flex justify-content-between">
+                <div>
+                  Remise Sntl
+                </div>
+                <div [ngClass]="(sortValue=='remiseSntl')? 'text-white':'d-none'">
+                  <span *ngIf="sortDirection">
+                    <nb-icon icon="arrow-up-line"></nb-icon>
+                  </span>
+                  <span *ngIf="!sortDirection">
+                    <nb-icon icon="arrow-down-line"></nb-icon>
+                  </span>
+                </div>
+
+              </div>
+            </td>
             <td colspan="2" class=" p-3 border border-end-white">Actions</td>
           </tr>
           </thead>
@@ -130,6 +162,22 @@
                   placeholder="prix">
               </form>
             </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="codeSntl"
+                  class="form-control"
+                  placeholder="code Sntl">
+              </form>
+            </td>
+            <td>
+              <form [formGroup]="searchFormGroup">
+                <input
+                  formControlName="remiseSntl"
+                  class="form-control"
+                  placeholder="remise Sntl">
+              </form>
+            </td>
             <td colspan="2" (click)="addCarburant($event)"><span class="btn btn-primary text-white w-100 h-auto"><nb-icon
               icon="add-circle-fill" class="mt-2"></nb-icon></span>
             </td>
@@ -163,6 +211,8 @@
             <td class="px-4 text-center">{{c.ref}}</td>
             <td class="px-4 text-center">{{c.cout}}</td>
             <td class="px-4 text-capitalize text-center">{{c.prix}}</td>
+            <td class="px-4 text-capitalize text-center">{{c.codeSntl}}</td>
+            <td class="px-4 text-capitalize text-center">{{c.remiseSntl}}</td>
             <td (click)="editCarburant(c)" class="editIcon text-center">
               <nb-icon icon="edit-2-fill" style="color: darkorange;cursor: pointer"></nb-icon>
             </td>

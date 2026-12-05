@@ -15,7 +15,7 @@
     <name>EasyStation</name>
     <description>EasyStation</description>
     <properties>
-        <java.version>1.8</java.version>
+        <java.version>17</java.version>
         <spring-cloud.version>2021.0.8</spring-cloud.version>
         <jacoco-maven-plugin.version>0.8.2</jacoco-maven-plugin.version>
         <springdoc-openapi.version>1.2.34</springdoc-openapi.version>
@@ -174,8 +174,8 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <source>17</source>
+                    <target>17</target>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.mapstruct</groupId>

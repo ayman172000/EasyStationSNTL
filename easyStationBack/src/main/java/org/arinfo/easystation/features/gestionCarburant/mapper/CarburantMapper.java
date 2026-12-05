@@ -14,12 +14,16 @@ public class CarburantMapper {
     public CarburantDTO fromCarburant(Carburant carburant)
     {
         CarburantDTO carburantDTO=new CarburantDTO();
+        carburantDTO.setRemiseSntl(carburant.getRemiseSntl());
+        carburantDTO.setCodeSntl(carburant.getCodeSntl());
         BeanUtils.copyProperties(carburant, carburantDTO);
         return carburantDTO;
     }
     public Carburant fromCarburantDTO(CarburantDTO carburantDTO)
     {
         Carburant carburant=new Carburant();
+        carburant.setRemiseSntl(carburantDTO.getRemiseSntl());
+        carburant.setCodeSntl(carburantDTO.getCodeSntl());
         BeanUtils.copyProperties(carburantDTO, carburant);
         return carburant;
     }
