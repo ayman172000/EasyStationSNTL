@@ -39,14 +39,14 @@ echo Attente de la disponibilite de l'API...
 powershell.exe -NoProfile -NonInteractive -Command "$deadline=(Get-Date).AddSeconds(120); do { try { $health=Invoke-RestMethod -Uri 'http://127.0.0.1:9090/actuator/health' -TimeoutSec 5; if ($health.status -eq 'UP') { exit 0 }; $message='Etat de sante de l''API : ' + $health.status } catch { $message=$_.Exception.Message }; Start-Sleep -Seconds 2 } while ((Get-Date) -lt $deadline); [Console]::Error.WriteLine($message); exit 1"
 if errorlevel 1 goto api_error
 
-docker compose -f compose.yaml -f compose.windows.yaml ps --status running --services | findstr /x /c:"spring-boot" >nul
+powershell.exe -NoProfile -NonInteractive -Command "$ids=@(docker compose -f compose.yaml -f compose.windows.yaml ps --status running --quiet spring-boot); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; if ($ids.Count -eq 0) { [Console]::Error.WriteLine('Le conteneur de l''API n''est pas demarre.'); exit 1 }; exit 0"
 if errorlevel 1 goto api_error
 
 echo Attente de la disponibilite de Keycloak...
 powershell.exe -NoProfile -NonInteractive -Command "$deadline=(Get-Date).AddSeconds(120); do { try { $realm=Invoke-RestMethod -Uri 'http://127.0.0.1:8080/realms/easy_station/.well-known/openid-configuration' -TimeoutSec 5; if ($realm.issuer -like '*/realms/easy_station') { exit 0 }; $message='Configuration du realm Keycloak invalide.' } catch { $message=$_.Exception.Message }; Start-Sleep -Seconds 2 } while ((Get-Date) -lt $deadline); [Console]::Error.WriteLine($message); exit 1"
 if errorlevel 1 goto keycloak_error
 
-docker compose -f compose.yaml -f compose.windows.yaml ps --status running --services | findstr /x /c:"keycloak" >nul
+powershell.exe -NoProfile -NonInteractive -Command "$ids=@(docker compose -f compose.yaml -f compose.windows.yaml ps --status running --quiet keycloak); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; if ($ids.Count -eq 0) { [Console]::Error.WriteLine('Le conteneur Keycloak n''est pas demarre.'); exit 1 }; exit 0"
 if errorlevel 1 goto keycloak_error
 
 set "FRONTEND_PORT_ACTUAL="

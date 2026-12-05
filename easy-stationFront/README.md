@@ -33,7 +33,8 @@ run.bat
 
 The script builds the images, including the PostgreSQL image with its
 Linux-normalized entrypoint, and waits for database health, API health and
-the Keycloak realm.
+the Keycloak realm. It checks running container IDs rather than matching
+formatted service-list output.
 If startup fails, it displays commands for inspecting the service logs.
 On the first Windows start, PostgreSQL is copied from `conf/pg_data` into a
 Docker-managed volume. The original directory is read-only during the import;
