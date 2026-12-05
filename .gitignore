@@ -81,4 +81,5 @@ build/
 
 /pg_data
 /keycloak_data
+/.env
 .idea/

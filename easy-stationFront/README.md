@@ -14,6 +14,29 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
+To build both container images from the repository root, run:
+
+```sh
+docker compose build
+```
+
+Start the services with `docker compose up -d`. They bind to localhost; the
+frontend is available at `http://localhost:8081`. To use another frontend port,
+set `FRONTEND_PORT` when starting Compose.
+
+Compose uses the existing `conf/pg_data` (PostgreSQL 16 on Debian Bookworm) and
+`conf/keycloak_data` (Keycloak 24.0.1) directories. Back up these directories
+before starting the services. The PostgreSQL entrypoint recreates directories
+omitted from the Git snapshot; use a complete backup if they contained data.
+On macOS or Linux, set `POSTGRES_DOCKER_USER` to
+the UID and GID owning `conf/pg_data`, for example:
+
+```sh
+POSTGRES_DOCKER_USER="$(id -u):$(id -g)" docker compose up -d
+```
+
+Compose does not automatically import `conf/realm-export.json`.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).

@@ -1,6 +1,5 @@
 package org.arinfo.easystation;
 
-import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import org.arinfo.easystation.features.core.entities.ApplicationConst;
 import org.arinfo.easystation.features.core.repository.ApplicationRepo;
 import org.arinfo.easystation.features.gestionClient.entities.Client;
@@ -24,7 +23,8 @@ import org.springframework.boot.web.servlet.support.SpringBootServletInitializer
 import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import java.time.LocalDate;
+
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 
 @SpringBootApplication
 @OpenAPIDefinition
@@ -37,18 +37,7 @@ public class EasyStationApplication extends SpringBootServletInitializer {
     }
 
     public static void main(String[] args) {
-        LocalDate givenDate = LocalDate.of(2026, 8, 31);
-        LocalDate currentDate = LocalDate.now();
-        if(currentDate.isBefore(givenDate))
-        {
             SpringApplication.run(EasyStationApplication.class, args);
-        }
-        else
-        {
-            System.out.println("verifier votre license ou contacter votre fournisseur");
-            System.out.println("pour plus d'information contactez-nous sur:");
-            System.out.println("+212661562509");
-        }
     }
 
 
